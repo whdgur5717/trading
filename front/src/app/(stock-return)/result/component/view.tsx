@@ -47,10 +47,11 @@ export function ResultView({ result }: ResultViewProps) {
         : (stream.marketSession ?? "UNKNOWN")
     ]
   const currentPrice = stream.data?.price ?? Number(result.current.currentPrice)
-  const currentValue = currentPrice * result.buy.quantity
-  const profit = currentValue - result.result.buyAmount
-  const rate =
-    result.result.buyAmount === 0 ? 0 : (profit / result.result.buyAmount) * 100
+  const remainingCash = result.result.remainingCash ?? 0
+  const principal = result.result.buyAmount + remainingCash
+  const currentValue = currentPrice * result.buy.quantity + remainingCash
+  const profit = currentValue - principal
+  const rate = principal === 0 ? 0 : (profit / principal) * 100
   const status = statusOf(profit)
   const buyDateLabel = new Intl.DateTimeFormat("ko-KR", {
     dateStyle: "long",
@@ -106,7 +107,9 @@ export function ResultView({ result }: ResultViewProps) {
           <span className="font-semibold text-primary">
             {result.stock.name}
           </span>
-          를 샀다면
+          {result.buy.quantity === 0
+            ? " 한 주를 사기에 투자금액이 부족해요"
+            : "를 샀다면"}
         </p>
         <ResultCardValue profit={profit} rate={rate} />
       </div>
@@ -134,10 +137,26 @@ export function ResultView({ result }: ResultViewProps) {
           value={`${numberFormatter.format(Math.round(result.result.buyAmount))}원`}
         />
         <ResultCard.SummaryItem
-          label="현재 평가액"
+          label={
+            result.result.remainingCash === undefined
+              ? "현재 평가액"
+              : "잔액 포함 현재 총액"
+          }
           value={`${numberFormatter.format(Math.round(currentValue))}원`}
           caption={`현재가 ${numberFormatter.format(Math.round(currentPrice))}원`}
         />
+        {result.result.remainingCash !== undefined && (
+          <>
+            <ResultCard.SummaryItem
+              label="투자금액"
+              value={numberFormatter.format(principal) + "원"}
+            />
+            <ResultCard.SummaryItem
+              label="남은 현금"
+              value={numberFormatter.format(remainingCash) + "원"}
+            />
+          </>
+        )}
       </ResultCard.Summary>
     </ResultCard>
   )

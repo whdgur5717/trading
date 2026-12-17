@@ -1,4 +1,30 @@
+import type { Page } from "@playwright/test"
 import { expect, test } from "next/experimental/testmode/playwright"
+
+async function selectStockAndDate(page: Page) {
+  await page.goto("/")
+
+  const stock = page.getByRole("combobox", { name: "종목" })
+  await stock.click()
+  await expect(
+    page.getByRole("button", { name: "삼성전자", exact: true })
+  ).toBeVisible()
+  await stock.fill("삼성전자")
+  await page
+    .getByRole("option")
+    .filter({ hasText: "삼성전자" })
+    .filter({ hasText: "005930" })
+    .click()
+
+  await page.getByRole("button", { name: /날짜 선택/ }).click()
+  await page.getByRole("combobox", { name: "표시 연도" }).click()
+  await page.getByRole("option", { name: "2024년", exact: true }).click()
+  await page.getByRole("combobox", { name: "표시 월" }).click()
+  await page.getByRole("option", { name: "6월", exact: true }).click()
+  await page
+    .locator('button[data-year="2024"][data-month="6"][data-day="3"]')
+    .click()
+}
 
 test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page, next }) => {
   next.onFetch((request) => {
@@ -24,24 +50,7 @@ test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page,
     )
   })
 
-  await page.goto("/")
-
-  const stock = page.getByRole("combobox", { name: "종목" })
-  await stock.fill("삼성전자")
-  await page
-    .getByRole("option")
-    .filter({ hasText: "삼성전자" })
-    .filter({ hasText: "005930" })
-    .click()
-
-  await page.getByRole("button", { name: /날짜 선택/ }).click()
-  await page.getByRole("combobox", { name: "표시 연도" }).click()
-  await page.getByRole("option", { name: "2024년", exact: true }).click()
-  await page.getByRole("combobox", { name: "표시 월" }).click()
-  await page.getByRole("option", { name: "6월", exact: true }).click()
-  await page
-    .locator('button[data-year="2024"][data-month="6"][data-day="3"]')
-    .click()
+  await selectStockAndDate(page)
 
   await page.getByRole("spinbutton", { name: "수량" }).fill("10")
   await page.getByRole("button", { name: "계산하기", exact: true }).click()
@@ -55,4 +64,15 @@ test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page,
   await expect(
     error.getByRole("link", { name: "처음으로 돌아가기", exact: true })
   ).toHaveAttribute("href", "/")
+})
+
+test("투자금액을 입력해 온주 수량과 남은 현금을 확인한다", async ({ page }) => {
+  await selectStockAndDate(page)
+
+  await page.getByRole("button", { name: "투자금액", exact: true }).click()
+  await page.getByRole("spinbutton", { name: "투자금액" }).fill("1000000")
+  await page.getByRole("button", { name: "계산하기", exact: true }).click()
+  await expect(page).toHaveURL(/budget=1000000/)
+  await expect(page.getByText("잔액 포함 현재 총액")).toBeVisible()
+  await expect(page.getByText("남은 현금")).toBeVisible()
 })
