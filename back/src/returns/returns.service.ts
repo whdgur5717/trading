@@ -3,7 +3,7 @@ import { ResultAsync, err, ok } from "neverthrow"
 import { CandlesService } from "../candles/candles.service"
 import { PricesService } from "../prices/prices.service"
 import { StocksService } from "../stocks/stocks.service"
-import { calculateReturnResult } from "./returns-calculation"
+import { calculatePurchase, type PurchaseInput } from "./returns-calculation"
 import { returnsErrors } from "./returns.errors"
 import type { ReturnChart, ReturnSummary } from "./returns.schema"
 
@@ -15,7 +15,7 @@ export class ReturnsService {
     private readonly stocksService: StocksService
   ) {}
 
-  calculate(symbol: string, buyDate: string, quantity: number) {
+  calculate(symbol: string, buyDate: string, input: PurchaseInput) {
     return this.stocksService.getBySymbol(symbol).asyncAndThen((stock) =>
       ResultAsync.combine([
         this.candlesService.getCandles({
@@ -30,15 +30,18 @@ export class ReturnsService {
           candle.timestamp.startsWith(buyDate)
         )
 
-        if (!buyCandle) {
+        if (
+          !buyCandle ||
+          (input.mode === "budget" && !(Number(buyCandle.closePrice) > 0))
+        ) {
           return err(returnsErrors.buyPriceNotFound({ symbol, buyDate }))
         }
 
-        const result = calculateReturnResult({
-          buyPrice: Number(buyCandle.closePrice),
-          currentPrice: Number(current.currentPrice),
-          quantity,
-        })
+        const { quantity, result } = calculatePurchase(
+          Number(buyCandle.closePrice),
+          Number(current.currentPrice),
+          input
+        )
 
         return ok({
           stock,
@@ -56,7 +59,7 @@ export class ReturnsService {
     )
   }
 
-  chart(symbol: string, buyDate: string, quantity: number) {
+  chart(symbol: string, buyDate: string, input: PurchaseInput) {
     return this.stocksService.getBySymbol(symbol).asyncAndThen((stock) =>
       ResultAsync.combine([
         ResultAsync.fromSafePromise(
@@ -72,15 +75,18 @@ export class ReturnsService {
           candle.timestamp.startsWith(buyDate)
         )
 
-        if (!buyCandle) {
+        if (
+          !buyCandle ||
+          (input.mode === "budget" && !(Number(buyCandle.closePrice) > 0))
+        ) {
           return err(returnsErrors.buyPriceNotFound({ symbol, buyDate }))
         }
 
-        const result = calculateReturnResult({
-          buyPrice: Number(buyCandle.closePrice),
-          currentPrice: Number(current.currentPrice),
-          quantity,
-        })
+        const { quantity, result } = calculatePurchase(
+          Number(buyCandle.closePrice),
+          Number(current.currentPrice),
+          input
+        )
 
         return ok({
           stock,

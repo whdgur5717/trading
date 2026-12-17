@@ -92,6 +92,7 @@ function requestTarget(path, parameters, metadata) {
     }
 
     const value = exampleValue(parameter, metadata.request ?? {})
+    if (value === undefined) continue
 
     if (parameter.in === "path") {
       resolvedPath = resolvedPath.replace(
@@ -123,7 +124,7 @@ function exampleValue(parameter, requestOverride) {
   ]
   const value = candidates.find((candidate) => candidate !== undefined)
 
-  if (value === undefined) {
+  if (value === undefined && parameter.required) {
     throw new Error(`OpenAPI parameter example is missing: ${parameter.name}`)
   }
 
@@ -298,4 +299,31 @@ describe("OpenAPI API requests", () => {
       )
     })
   }
+})
+
+describe("투자금액 조회", () => {
+  it.each(["/returns", "/returns/chart"])(
+    "%s에서 잔액을 포함해 평가한다",
+    async (path) => {
+      const base = appUrl + path + "?symbol=005930&buyDate=2026-05-17"
+      const response = await fetch(base + "&budget=1000000")
+      expect(response.status).toBe(200)
+      const { data } = await response.json()
+      const quantity = Math.floor(1000000 / Number(data.buy.price))
+      const cash = 1000000 - quantity * Number(data.buy.price)
+      expect(data.buy.quantity).toBe(quantity)
+      expect(data.result.remainingCash).toBe(cash)
+      expect(data.result.currentValue).toBe(
+        quantity * Number(data.current.currentPrice) + cash
+      )
+      for (const invalid of [
+        "",
+        "&quantity=1&budget=100",
+        "&budget=0",
+        "&budget=1.5",
+      ]) {
+        expect((await fetch(base + invalid)).status).toBe(400)
+      }
+    }
+  )
 })
