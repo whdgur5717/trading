@@ -17,18 +17,19 @@ async function retry() {
 export async function generateMetadata({
   searchParams,
 }: PageProps<"/result">): Promise<Metadata> {
-  const { code, buyDate, quantity } =
+  const { code, buyDate, quantity, budget } =
     await stockReturnSearchParamsCache.parse(searchParams)
   const query = new URLSearchParams({
     code,
     buyDate,
-    quantity: String(quantity),
+    ...(quantity === null ? {} : { quantity: String(quantity) }),
+    ...(budget === null ? {} : { budget: String(budget) }),
   })
   const imageUrl = `/result/og?${query.toString()}`
   const title = "그때 샀다면"
   const description =
-    code && buyDate && quantity > 0
-      ? `${buyDate}에 ${code} ${quantity.toLocaleString("ko-KR")}주를 샀다면?`
+    code && buyDate && (budget ?? quantity ?? 0) > 0
+      ? `${buyDate}에 ${code} ${budget !== null ? budget.toLocaleString("ko-KR") + "원어치" : quantity?.toLocaleString("ko-KR") + "주"}를 샀다면?`
       : "그때 그 종목을 샀다면 지금 얼마였을지 계산해보세요."
 
   return {
@@ -58,13 +59,14 @@ export async function generateMetadata({
 export default async function ResultPage({
   searchParams,
 }: PageProps<"/result">) {
-  const { code, buyDate, quantity } =
+  const { code, buyDate, quantity, budget } =
     await stockReturnSearchParamsCache.parse(searchParams)
 
   return RETURNS_CONTROLLER_CHART({
     symbol: code,
     buyDate,
-    quantity,
+    quantity: quantity ?? undefined,
+    budget: budget ?? undefined,
   }).match(
     (response) => <ResultView result={response.body.data} />,
     (response) => {

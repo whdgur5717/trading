@@ -13,6 +13,7 @@ const serializeResultUrl = createSerializer({
   code: parseAsString,
   buyDate: parseAsString,
   quantity: parseAsInteger,
+  budget: parseAsInteger,
 })
 
 function formatApiDate(value: Date) {
@@ -25,13 +26,23 @@ export default function Home() {
   const [selectedDate, setSelectedDate] = useState<Date>()
   const [quantity, setQuantity] = useState(0)
 
+  const [budget, setBudget] = useState(0)
+  const [mode, setMode] = useState<"quantity" | "budget">("quantity")
+  const isBudget = mode === "budget"
+  const value = isBudget ? budget : quantity
+  const setValue = isBudget ? setBudget : setQuantity
+  const unit = isBudget ? "원" : "주"
+
   const stockCode = selectedStock?.symbol
   const resultUrl =
-    stockCode !== undefined && selectedDate !== undefined && quantity > 0
+    stockCode !== undefined &&
+    selectedDate !== undefined &&
+    Number.isSafeInteger(value) &&
+    value > 0
       ? serializeResultUrl("/result", {
           code: stockCode,
           buyDate: formatApiDate(selectedDate),
-          quantity,
+          [mode]: value,
         })
       : undefined
 
@@ -56,32 +67,53 @@ export default function Home() {
             }}
           />
 
+          <div className="flex gap-2" role="group" aria-label="계산 기준">
+            <Chip
+              selected={!isBudget}
+              aria-pressed={!isBudget}
+              onClick={() => setMode("quantity")}
+            >
+              수량
+            </Chip>
+            <Chip
+              selected={isBudget}
+              aria-pressed={isBudget}
+              onClick={() => setMode("budget")}
+            >
+              투자금액
+            </Chip>
+          </div>
           <Input
-            aria-label="수량"
+            aria-label={isBudget ? "투자금액" : "수량"}
             inputMode="numeric"
             min={1}
             onChange={(event) => {
-              setQuantity(Number(event.currentTarget.value))
+              setValue(Number(event.currentTarget.value))
             }}
-            placeholder="수량을 입력해주세요"
+            placeholder={
+              isBudget ? "투자금액을 입력해주세요" : "수량을 입력해주세요"
+            }
             step={1}
-            trailing="주"
+            trailing={unit}
             type="number"
-            value={quantity || ""}
+            value={value || ""}
           />
 
-          <div className="flex flex-wrap gap-2" aria-label="빠른 수량 선택">
-            {quickQuantities.map((value) => (
-              <Chip
-                key={value}
-                onClick={() => {
-                  setQuantity(value)
-                }}
-                selected={quantity === value}
-              >
-                {value.toLocaleString("ko-KR")}주
-              </Chip>
-            ))}
+          <div className="flex flex-wrap gap-2" aria-label="빠른 입력">
+            {(isBudget ? [100000, 1000000, 10000000] : quickQuantities).map(
+              (preset) => (
+                <Chip
+                  key={preset}
+                  onClick={() => {
+                    setValue(preset)
+                  }}
+                  selected={value === preset}
+                >
+                  {preset.toLocaleString("ko-KR")}
+                  {unit}
+                </Chip>
+              )
+            )}
           </div>
         </div>
 

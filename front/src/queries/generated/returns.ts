@@ -22,7 +22,8 @@ import {
 export type ReturnsControllerCalculateParams = {
   symbol: string
   buyDate: string
-  quantity: number
+  quantity?: number
+  budget?: number
 }
 
 export type ReturnsControllerCalculateSuccess = {
@@ -63,6 +64,7 @@ export function RETURNS_CONTROLLER_CALCULATE(
           symbol: params.symbol,
           buyDate: params.buyDate,
           quantity: params.quantity,
+          budget: params.budget,
         },
       })
       const body: unknown = await response.json()
@@ -158,7 +160,8 @@ export function RETURNS_CONTROLLER_CALCULATE(
 export type ReturnsControllerChartParams = {
   symbol: string
   buyDate: string
-  quantity: number
+  quantity?: number
+  budget?: number
 }
 
 export type ReturnsControllerChartSuccess = {
@@ -193,6 +196,7 @@ export function RETURNS_CONTROLLER_CHART(
           symbol: params.symbol,
           buyDate: params.buyDate,
           quantity: params.quantity,
+          budget: params.budget,
         },
       })
       const body: unknown = await response.json()

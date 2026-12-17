@@ -179,6 +179,7 @@ export const ReturnSummaryDtoSchema = z.object({
   result: z.object({
     buyAmount: z.number(),
     currentValue: z.number(),
+    remainingCash: z.number().optional(),
     profit: z.number(),
     profitRate: z.number(),
   }),
@@ -240,6 +241,7 @@ export const ReturnChartDtoSchema = z.object({
   result: z.object({
     buyAmount: z.number(),
     currentValue: z.number(),
+    remainingCash: z.number().optional(),
     profit: z.number(),
     profitRate: z.number(),
   }),

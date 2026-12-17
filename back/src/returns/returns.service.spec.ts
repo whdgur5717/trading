@@ -81,7 +81,10 @@ describe("ReturnsService", () => {
       })
     )
 
-    const result = await service.calculate("005930", "2026-05-07", 10)
+    const result = await service.calculate("005930", "2026-05-07", {
+      mode: "quantity",
+      quantity: 10,
+    })
 
     const value = result.match(
       (value) => value,

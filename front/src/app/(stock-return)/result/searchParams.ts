@@ -7,5 +7,6 @@ import {
 export const stockReturnSearchParamsCache = createSearchParamsCache({
   code: parseAsString.withDefault(""),
   buyDate: parseAsString.withDefault(""),
-  quantity: parseAsInteger.withDefault(0),
+  quantity: parseAsInteger,
+  budget: parseAsInteger,
 })

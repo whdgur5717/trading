@@ -4,11 +4,32 @@ import { pastOrTodayIsoDateSchema } from "../common/validation/date"
 import { priceSchema } from "../prices/prices.schema"
 import { stockSchema } from "../stocks/stock.schema"
 
-export const returnsQuerySchema = z.object({
-  symbol: stockSchema.shape.symbol,
-  buyDate: pastOrTodayIsoDateSchema.meta({ example: "2026-05-17" }),
-  quantity: z.coerce.number().int().positive().meta({ example: 10 }),
-})
+export const returnsQuerySchema = z
+  .object({
+    symbol: stockSchema.shape.symbol,
+    buyDate: pastOrTodayIsoDateSchema.meta({ example: "2026-05-17" }),
+    quantity: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .meta({ example: 10 }),
+    budget: z.coerce
+      .number()
+      .int()
+      .positive()
+      .optional()
+      .describe(
+        "Whole won investment. Supply exactly one of budget or quantity."
+      ),
+  })
+  .refine(
+    ({ quantity, budget }) =>
+      (quantity === undefined) !== (budget === undefined),
+    {
+      message: "Provide exactly one of quantity or budget",
+    }
+  )
 
 export const returnBuySchema = z.object({
   date: z.string().meta({ example: "2026-05-17" }),
@@ -23,6 +44,7 @@ export const returnCurrentSchema = priceSchema.pick({
 export const returnCalculationSchema = z.object({
   buyAmount: z.number().meta({ example: 700000 }),
   currentValue: z.number().meta({ example: 800000 }),
+  remainingCash: z.number().optional().meta({ example: 20000 }),
   profit: z.number().meta({ example: 100000 }),
   profitRate: z.number().meta({ example: 14.29 }),
 })

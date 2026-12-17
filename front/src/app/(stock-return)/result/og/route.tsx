@@ -27,12 +27,14 @@ export async function GET(request: NextRequest) {
   const buyDate = searchParams.get("buyDate") ?? ""
   const quantity = Number(searchParams.get("quantity") ?? 0) || 0
 
+  const budget = Number(searchParams.get("budget"))
   const result =
-    code && buyDate && quantity > 0
+    code && buyDate && (quantity > 0 || budget > 0)
       ? await RETURNS_CONTROLLER_CHART({
           symbol: code,
           buyDate,
-          quantity,
+          quantity: quantity || undefined,
+          budget: budget || undefined,
         })
           .match(
             (response) => response.body.data,
@@ -161,7 +163,9 @@ export async function GET(request: NextRequest) {
               "$1.$2.$3"
             )}{" "}
             · {result?.stock.name ?? code}{" "}
-            {numberFormatter.format(result?.buy.quantity ?? quantity)}주
+            {budget
+              ? numberFormatter.format(budget) + "원어치"
+              : numberFormatter.format(result?.buy.quantity ?? quantity) + "주"}
           </span>
         </div>
       </div>

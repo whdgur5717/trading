@@ -262,6 +262,15 @@ function requestTemplate(
       continue
     }
 
+    if (
+      !parameter.required &&
+      parameter.example === undefined &&
+      isPlainObject(parameter.schema) &&
+      parameter.schema.example === undefined &&
+      parameter.schema.default === undefined
+    )
+      continue
+
     const value =
       "example" in parameter
         ? parameter.example
