@@ -1340,12 +1340,23 @@
           },
           {
             "name": "quantity",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "maximum": 9007199254740991,
               "exclusiveMinimum": 0,
               "example": 10,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "budget",
+            "required": false,
+            "in": "query",
+            "description": "Whole won investment. Supply exactly one of budget or quantity.",
+            "schema": {
+              "maximum": 9007199254740991,
+              "exclusiveMinimum": 0,
               "type": "integer"
             }
           }
@@ -1941,12 +1952,23 @@
           },
           {
             "name": "quantity",
-            "required": true,
+            "required": false,
             "in": "query",
             "schema": {
               "maximum": 9007199254740991,
               "exclusiveMinimum": 0,
               "example": 10,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "budget",
+            "required": false,
+            "in": "query",
+            "description": "Whole won investment. Supply exactly one of budget or quantity.",
+            "schema": {
+              "maximum": 9007199254740991,
+              "exclusiveMinimum": 0,
               "type": "integer"
             }
           }
@@ -3454,6 +3476,10 @@
                 "type": "number",
                 "example": 800000
               },
+              "remainingCash": {
+                "example": 20000,
+                "type": "number"
+              },
               "profit": {
                 "type": "number",
                 "example": 100000
@@ -3672,6 +3698,10 @@
               "currentValue": {
                 "type": "number",
                 "example": 800000
+              },
+              "remainingCash": {
+                "example": 20000,
+                "type": "number"
               },
               "profit": {
                 "type": "number",

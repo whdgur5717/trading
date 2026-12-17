@@ -192,10 +192,14 @@ function operationModels(document) {
       )
       const functionName = constantCase(operationId)
       const exampleParams = Object.fromEntries(
-        parameters.map((parameter) => [
-          parameter.name,
-          example(parameter.schema),
-        ])
+        parameters
+          .filter(
+            (parameter) =>
+              parameter.required ||
+              parameter.schema?.example !== undefined ||
+              parameter.schema?.default !== undefined
+          )
+          .map((parameter) => [parameter.name, example(parameter.schema)])
       )
 
       if (bodySchema) {
