@@ -26,7 +26,7 @@ export async function generateMetadata({
     ...(budget === null ? {} : { budget: String(budget) }),
   })
   const imageUrl = `/result/og?${query.toString()}`
-  const title = "그때 샀다면"
+  const title = "이때살걸"
   const description =
     code && buyDate && (budget ?? quantity ?? 0) > 0
       ? `${buyDate}에 ${code} ${budget !== null ? budget.toLocaleString("ko-KR") + "원어치" : quantity?.toLocaleString("ko-KR") + "주"}를 샀다면?`
@@ -43,7 +43,7 @@ export async function generateMetadata({
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: "그때 샀다면 결과 카드",
+          alt: "이때살걸 결과 카드",
         },
       ],
     },
