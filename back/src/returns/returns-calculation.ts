@@ -8,23 +8,24 @@ export function calculatePurchase(
   input: PurchaseInput
 ) {
   const quantity =
-    input.mode === "quantity"
-      ? input.quantity
-      : Math.floor(input.budget / buyPrice)
-  const buyAmount = buyPrice * quantity
-  const principal = input.mode === "budget" ? input.budget : buyAmount
-  const remainingCash = principal - buyAmount
-  const currentValue = currentPrice * quantity + remainingCash
-  const profit = currentValue - principal
+    input.mode === "quantity" ? input.quantity : input.budget / buyPrice
+  const buyAmount = input.mode === "budget" ? input.budget : buyPrice * quantity
+  const currentValue =
+    input.mode === "budget"
+      ? Math.round((input.budget * currentPrice) / buyPrice)
+      : currentPrice * quantity
+  const profit = currentValue - buyAmount
   const profitRate =
-    principal === 0 ? 0 : Number(((profit / principal) * 100).toFixed(2))
+    buyPrice === 0
+      ? 0
+      : Number((((currentPrice - buyPrice) / buyPrice) * 100).toFixed(2))
 
   return {
     quantity,
     result: {
       buyAmount,
       currentValue,
-      ...(input.mode === "budget" ? { remainingCash } : {}),
+      ...(input.mode === "budget" ? { remainingCash: 0 } : {}),
       profit,
       profitRate,
     },

@@ -66,13 +66,14 @@ test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page,
   ).toHaveAttribute("href", "/")
 })
 
-test("투자금액을 입력해 온주 수량과 남은 현금을 확인한다", async ({ page }) => {
+test("투자금액을 입력해 소수점 수량과 평가액을 확인한다", async ({ page }) => {
   await selectStockAndDate(page)
 
   await page.getByRole("button", { name: "투자금액", exact: true }).click()
-  await page.getByRole("spinbutton", { name: "투자금액" }).fill("1000000")
+  await page.getByRole("spinbutton", { name: "투자금액" }).fill("10000")
   await page.getByRole("button", { name: "계산하기", exact: true }).click()
-  await expect(page).toHaveURL(/budget=1000000/)
-  await expect(page.getByText("잔액 포함 현재 총액")).toBeVisible()
-  await expect(page.getByText("남은 현금")).toBeVisible()
+  await expect(page).toHaveURL(/budget=10000/)
+  await expect(page.getByText(/^0\.\d{1,4}주$/)).toBeVisible()
+  await expect(page.getByText("현재 평가액")).toBeVisible()
+  await expect(page.getByText("남은 현금")).toHaveCount(0)
 })
