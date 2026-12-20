@@ -13,6 +13,7 @@ import { useMemo } from "react"
 import { numberFormatter } from "../../components/formatter"
 import { ResultCard, type ResultCardStatus } from "./resultCard"
 import { ResultCardValue } from "./resultCard/value"
+import { ShareButton } from "./shareButton"
 
 type ResultViewProps = {
   result: ReturnChartDto
@@ -143,6 +144,7 @@ export function ResultView({ result }: ResultViewProps) {
           caption={`현재가 ${numberFormatter.format(Math.round(currentPrice))}원`}
         />
       </ResultCard.Summary>
+      <ShareButton />
     </ResultCard>
   )
 }
