@@ -73,6 +73,9 @@ test("투자금액을 입력해 소수점 수량과 평가액을 확인한다", 
   await page.getByRole("spinbutton", { name: "투자금액" }).fill("10000")
   await page.getByRole("button", { name: "계산하기", exact: true }).click()
   await expect(page).toHaveURL(/budget=10000/)
+  await expect(page).toHaveTitle(
+    "2024년 6월 3일 삼성전자에 1만원 넣었다면? | 이때살걸"
+  )
   await expect(page.getByText(/^0\.\d{1,4}주$/)).toBeVisible()
   await expect(page.getByText("현재 평가액")).toBeVisible()
   await expect(page.getByText("남은 현금")).toHaveCount(0)
@@ -97,6 +100,13 @@ test("메인 질문에서 해당 종목과 날짜의 100만원 투자 결과로 
   await active.click()
   await expect(page).toHaveURL(
     "/result?code=005930&buyDate=2024-11-14&budget=1000000"
+  )
+  await expect(page).toHaveTitle(
+    "4만전자 때 삼성전자에 100만원 넣었다면? | 이때살걸"
+  )
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    await page.title()
   )
   await expect(page.getByText("현재 평가액")).toBeVisible()
 })
