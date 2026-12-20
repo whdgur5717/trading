@@ -1,0 +1,26 @@
+.loop {
+  --offset: 1em;
+  display: grid;
+  overflow: hidden;
+}
+
+.loop[data-preset="roll-down"] {
+  --offset: -1em;
+}
+
+.loop[data-preset="fade"] {
+  --offset: 0em;
+}
+
+.loop > div {
+  grid-area: 1 / 1;
+  min-width: 0;
+  align-self: center;
+  visibility: hidden;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+.loop:is(:hover, :focus-within) > div {
+  animation-play-state: paused;
+}

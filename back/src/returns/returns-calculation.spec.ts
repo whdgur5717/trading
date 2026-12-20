@@ -26,18 +26,19 @@ describe("calculateReturnResult", () => {
 
 describe("투자금액으로 수익률 계산", () => {
   it.each([
-    [10000, 3, 1000, 13000, 30],
-    [9000, 3, 0, 12000, 33.33],
-    [2500, 0, 2500, 2500, 0],
-  ])(
-    "투자금 %i원으로 살 수 있는 온주와 잔액을 평가한다",
-    (budget, quantity, remainingCash, currentValue, profitRate) => {
-      expect(
-        calculatePurchase(3000, 4000, { mode: "budget", budget })
-      ).toMatchObject({
-        quantity,
-        result: { remainingCash, currentValue, profitRate },
-      })
-    }
-  )
+    [10000, 13333],
+    [9000, 12000],
+    [2500, 3333],
+  ])("투자금 %i원 전액을 소수점 매수한다", (budget, currentValue) => {
+    expect(calculatePurchase(3000, 4000, { mode: "budget", budget })).toEqual({
+      quantity: budget / 3000,
+      result: {
+        buyAmount: budget,
+        remainingCash: 0,
+        currentValue,
+        profit: currentValue - budget,
+        profitRate: 33.33,
+      },
+    })
+  })
 })

@@ -1,131 +1,49 @@
-"use client"
+import type { Metadata } from "next"
+import Calculator from "./calculator"
 
-import { Chip } from "@/components/chip"
-import { Input } from "@/components/input"
-import { useRouter } from "next/navigation"
-import { createSerializer, parseAsInteger, parseAsString } from "nuqs"
-import { useState } from "react"
-import { PurchaseDatePicker } from "./components/purchaseDatePicker"
-import { StockPicker, type Stock } from "./components/stockPicker"
-
-const quickQuantities = [1, 10, 50, 100]
-const serializeResultUrl = createSerializer({
-  code: parseAsString,
-  buyDate: parseAsString,
-  quantity: parseAsInteger,
-  budget: parseAsInteger,
-})
-
-function formatApiDate(value: Date) {
-  return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`
+export const metadata: Metadata = {
+  title: "이때살걸 | 과거 주식 수익률 계산기",
+  description:
+    "그때 삼성전자, SK하이닉스를 샀다면 지금 얼마일까? 과거 주가와 현재가를 비교해 투자 수익률을 계산해보세요.",
 }
 
 export default function Home() {
-  const router = useRouter()
-  const [selectedStock, setSelectedStock] = useState<Stock>()
-  const [selectedDate, setSelectedDate] = useState<Date>()
-  const [quantity, setQuantity] = useState(0)
-
-  const [budget, setBudget] = useState(0)
-  const [mode, setMode] = useState<"quantity" | "budget">("quantity")
-  const isBudget = mode === "budget"
-  const value = isBudget ? budget : quantity
-  const setValue = isBudget ? setBudget : setQuantity
-  const unit = isBudget ? "원" : "주"
-
-  const stockCode = selectedStock?.symbol
-  const resultUrl =
-    stockCode !== undefined &&
-    selectedDate !== undefined &&
-    Number.isSafeInteger(value) &&
-    value > 0
-      ? serializeResultUrl("/result", {
-          code: stockCode,
-          buyDate: formatApiDate(selectedDate),
-          [mode]: value,
-        })
-      : undefined
+  const url = new URL("/", process.env.APP_ORIGIN).href
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${url}#website`,
+        name: "이때살걸",
+        url,
+        inLanguage: "ko-KR",
+      },
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#calculator`,
+        isPartOf: { "@id": `${url}#website` },
+        name: "이때살걸",
+        url,
+        description:
+          "국내 주식의 과거 매수일과 투자금액 또는 수량을 입력하면 현재 평가액과 수익률을 계산해 주는 서비스입니다.",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web",
+        inLanguage: "ko-KR",
+      },
+    ],
+  }
 
   return (
-    <div className="grid w-full max-w-form gap-6">
-      <section
-        className="grid gap-5 rounded-2xl bg-surface-card p-xl shadow-surface inset-shadow-surface"
-        aria-label="계산 입력"
-      >
-        <div className="grid gap-4">
-          <StockPicker
-            value={selectedStock}
-            onChange={(stock) => {
-              setSelectedStock(stock)
-            }}
-          />
-
-          <PurchaseDatePicker
-            value={selectedDate}
-            onChange={(date) => {
-              setSelectedDate(date)
-            }}
-          />
-
-          <div className="flex gap-2" role="group" aria-label="계산 기준">
-            <Chip
-              selected={!isBudget}
-              aria-pressed={!isBudget}
-              onClick={() => setMode("quantity")}
-            >
-              수량
-            </Chip>
-            <Chip
-              selected={isBudget}
-              aria-pressed={isBudget}
-              onClick={() => setMode("budget")}
-            >
-              투자금액
-            </Chip>
-          </div>
-          <Input
-            aria-label={isBudget ? "투자금액" : "수량"}
-            inputMode="numeric"
-            min={1}
-            onChange={(event) => {
-              setValue(Number(event.currentTarget.value))
-            }}
-            placeholder={
-              isBudget ? "투자금액을 입력해주세요" : "수량을 입력해주세요"
-            }
-            step={1}
-            trailing={unit}
-            type="number"
-            value={value || ""}
-          />
-
-          <div className="flex flex-wrap gap-2" aria-label="빠른 입력">
-            {(isBudget ? [100000, 1000000, 10000000] : quickQuantities).map(
-              (preset) => (
-                <Chip
-                  key={preset}
-                  onClick={() => {
-                    setValue(preset)
-                  }}
-                  selected={value === preset}
-                >
-                  {preset.toLocaleString("ko-KR")}
-                  {unit}
-                </Chip>
-              )
-            )}
-          </div>
-        </div>
-
-        <button
-          className="min-h-touch cursor-pointer rounded-xl bg-primary px-5 py-3 type-body text-primary-foreground transition-colors duration-150 ease-standard hover:bg-primary/90 active:bg-primary/80 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground"
-          disabled={resultUrl === undefined}
-          onClick={resultUrl ? () => router.push(resultUrl) : undefined}
-          type="button"
-        >
-          계산하기
-        </button>
-      </section>
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <h1 className="sr-only">이때살걸 - 과거 주식 수익률 계산기</h1>
+      <Calculator />
+    </>
   )
 }

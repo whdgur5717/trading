@@ -84,7 +84,7 @@ export async function GET(request: NextRequest) {
             fontWeight: 700,
           }}
         >
-          <span>그때 샀다면</span>
+          <span>이때살걸</span>
           <span style={{ color: colors.primary }}>ittaesalgeol.com</span>
         </div>
 

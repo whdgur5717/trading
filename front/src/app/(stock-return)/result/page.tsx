@@ -4,9 +4,26 @@ import { CircleAlert } from "lucide-react"
 import type { Metadata } from "next"
 import { refresh } from "next/cache"
 import Link from "next/link"
+import { cache } from "react"
+import { moments } from "../moments"
 import { stockReturnSearchParamsCache } from "./searchParams"
 import { Calendar } from "./component/calendar"
 import { ResultView } from "./component/view"
+
+const getChart = cache(
+  (
+    code: string,
+    buyDate: string,
+    quantity: number | null,
+    budget: number | null
+  ) =>
+    RETURNS_CONTROLLER_CHART({
+      symbol: code,
+      buyDate,
+      quantity: quantity ?? undefined,
+      budget: budget ?? undefined,
+    })
+)
 
 async function retry() {
   "use server"
@@ -19,23 +36,40 @@ export async function generateMetadata({
 }: PageProps<"/result">): Promise<Metadata> {
   const { code, buyDate, quantity, budget } =
     await stockReturnSearchParamsCache.parse(searchParams)
+  const result = await getChart(code, buyDate, quantity, budget)
+  if (result.isErr()) {
+    return { title: "계산 결과 | 이때살걸", alternates: null, openGraph: null }
+  }
+
+  const { stock, buy } = result.value.body.data
+  const moment = moments.find(
+    ([, , symbol, date]) => symbol === code && date === buyDate
+  )
+  const date = new Intl.DateTimeFormat("ko-KR", {
+    dateStyle: "long",
+    timeZone: "Asia/Seoul",
+  }).format(new Date(buy.date))
+  const name = moment?.[1] ?? stock.name
+  const question =
+    budget !== null
+      ? `${name}에 ${budget % 10000 === 0 ? (budget / 10000).toLocaleString("ko-KR") + "만" : budget.toLocaleString("ko-KR")}원 넣었다면?`
+      : `${name} ${quantity?.toLocaleString("ko-KR")}주를 샀다면?`
+  const title = `${moment?.[0] ?? date} ${question} | 이때살걸`
+  const description = `${date} ${name} 종가 ${Number(buy.price).toLocaleString("ko-KR")}원으로 매수했을 때의 현재 평가액과 수익률을 확인해 보세요.`
   const query = new URLSearchParams({
     code,
     buyDate,
     ...(quantity === null ? {} : { quantity: String(quantity) }),
     ...(budget === null ? {} : { budget: String(budget) }),
   })
+  const canonical = `/result?${query}`
   const imageUrl = `/result/og?${query.toString()}`
-  const title = "그때 샀다면"
-  const description =
-    code && buyDate && (budget ?? quantity ?? 0) > 0
-      ? `${buyDate}에 ${code} ${budget !== null ? budget.toLocaleString("ko-KR") + "원어치" : quantity?.toLocaleString("ko-KR") + "주"}를 샀다면?`
-      : "그때 그 종목을 샀다면 지금 얼마였을지 계산해보세요."
-
   return {
     title,
     description,
+    alternates: { canonical },
     openGraph: {
+      url: canonical,
       title,
       description,
       images: [
@@ -43,7 +77,7 @@ export async function generateMetadata({
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: "그때 샀다면 결과 카드",
+          alt: title,
         },
       ],
     },
@@ -62,12 +96,7 @@ export default async function ResultPage({
   const { code, buyDate, quantity, budget } =
     await stockReturnSearchParamsCache.parse(searchParams)
 
-  return RETURNS_CONTROLLER_CHART({
-    symbol: code,
-    buyDate,
-    quantity: quantity ?? undefined,
-    budget: budget ?? undefined,
-  }).match(
+  return getChart(code, buyDate, quantity, budget).match(
     (response) => <ResultView result={response.body.data} />,
     (response) => {
       const message = (() => {

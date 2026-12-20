@@ -303,18 +303,18 @@ describe("OpenAPI API requests", () => {
 
 describe("투자금액 조회", () => {
   it.each(["/returns", "/returns/chart"])(
-    "%s에서 잔액을 포함해 평가한다",
+    "%s에서 투자금 전액을 소수점 매수한다",
     async (path) => {
       const base = appUrl + path + "?symbol=005930&buyDate=2026-05-17"
       const response = await fetch(base + "&budget=1000000")
       expect(response.status).toBe(200)
       const { data } = await response.json()
-      const quantity = Math.floor(1000000 / Number(data.buy.price))
-      const cash = 1000000 - quantity * Number(data.buy.price)
-      expect(data.buy.quantity).toBe(quantity)
-      expect(data.result.remainingCash).toBe(cash)
+      const price = Number(data.buy.price)
+      expect(data.buy.quantity).toBe(1000000 / price)
+      expect(data.result.buyAmount).toBe(1000000)
+      expect(data.result.remainingCash).toBe(0)
       expect(data.result.currentValue).toBe(
-        quantity * Number(data.current.currentPrice) + cash
+        Math.round((1000000 * Number(data.current.currentPrice)) / price)
       )
       for (const invalid of [
         "",

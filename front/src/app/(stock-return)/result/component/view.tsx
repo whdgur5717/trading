@@ -47,11 +47,14 @@ export function ResultView({ result }: ResultViewProps) {
         : (stream.marketSession ?? "UNKNOWN")
     ]
   const currentPrice = stream.data?.price ?? Number(result.current.currentPrice)
-  const remainingCash = result.result.remainingCash ?? 0
-  const principal = result.result.buyAmount + remainingCash
-  const currentValue = currentPrice * result.buy.quantity + remainingCash
+  const buyPrice = Number(result.buy.price)
+  const principal = result.result.buyAmount
+  const currentValue =
+    result.result.remainingCash === undefined
+      ? currentPrice * result.buy.quantity
+      : Math.round((principal * currentPrice) / buyPrice)
   const profit = currentValue - principal
-  const rate = principal === 0 ? 0 : (profit / principal) * 100
+  const rate = buyPrice === 0 ? 0 : ((currentPrice - buyPrice) / buyPrice) * 100
   const status = statusOf(profit)
   const buyDateLabel = new Intl.DateTimeFormat("ko-KR", {
     dateStyle: "long",
@@ -107,9 +110,7 @@ export function ResultView({ result }: ResultViewProps) {
           <span className="font-semibold text-primary">
             {result.stock.name}
           </span>
-          {result.buy.quantity === 0
-            ? " 한 주를 사기에 투자금액이 부족해요"
-            : "를 샀다면"}
+          를 샀다면
         </p>
         <ResultCardValue profit={profit} rate={rate} />
       </div>
@@ -130,33 +131,17 @@ export function ResultView({ result }: ResultViewProps) {
         />
         <ResultCard.SummaryItem
           label="수량"
-          value={`${numberFormatter.format(result.buy.quantity)}주`}
+          value={`${result.buy.quantity.toLocaleString("ko-KR", { maximumFractionDigits: 4 })}주`}
         />
         <ResultCard.SummaryItem
           label="매수 금액"
           value={`${numberFormatter.format(Math.round(result.result.buyAmount))}원`}
         />
         <ResultCard.SummaryItem
-          label={
-            result.result.remainingCash === undefined
-              ? "현재 평가액"
-              : "잔액 포함 현재 총액"
-          }
+          label="현재 평가액"
           value={`${numberFormatter.format(Math.round(currentValue))}원`}
           caption={`현재가 ${numberFormatter.format(Math.round(currentPrice))}원`}
         />
-        {result.result.remainingCash !== undefined && (
-          <>
-            <ResultCard.SummaryItem
-              label="투자금액"
-              value={numberFormatter.format(principal) + "원"}
-            />
-            <ResultCard.SummaryItem
-              label="남은 현금"
-              value={numberFormatter.format(remainingCash) + "원"}
-            />
-          </>
-        )}
       </ResultCard.Summary>
     </ResultCard>
   )

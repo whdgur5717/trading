@@ -1,5 +1,5 @@
 ---
-name: "If I Bought Then"
+name: "이때살걸"
 description: "공유하기 좋은 주식 회고 결과를 만드는 검은 캔버스 기반 인터페이스."
 colors:
   bg: "oklch(0.055 0 0)"
