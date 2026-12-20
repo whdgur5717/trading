@@ -2,6 +2,11 @@ import type { Metadata } from "next"
 import Calculator from "./calculator"
 
 export const metadata: Metadata = {
+  verification: {
+    other: {
+      "naver-site-verification": "82bdd03d4c98402c9ce8b3b23b4ecb21ccdcc877",
+    },
+  },
   title: "이때살걸 | 과거 주식 수익률 계산기",
   description:
     "그때 삼성전자, SK하이닉스를 샀다면 지금 얼마일까? 과거 주가와 현재가를 비교해 투자 수익률을 계산해보세요.",

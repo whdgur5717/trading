@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "opennextjs-cloudflare build",
+    "build": "opennextjs-cloudflare build && cp .next/server/app/opengraph-image.body .open-next/assets/opengraph-image",
     "deploy": "opennextjs-cloudflare deploy",
     "start": "next start",
     "test": "vitest run",
