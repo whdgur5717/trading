@@ -8,7 +8,8 @@ import {
   type PriceTrendData,
 } from "@/components/priceTrendChart"
 import { StatusIndicator } from "@/components/status-indicator"
-import { useMemo } from "react"
+import { completeCalculation, track } from "../../analytics"
+import { useEffect, useMemo } from "react"
 
 import { numberFormatter } from "../../components/formatter"
 import { ResultCard, type ResultCardStatus } from "./resultCard"
@@ -36,6 +37,10 @@ function statusOf(value: number): ResultCardStatus {
 }
 
 export function ResultView({ result }: ResultViewProps) {
+  useEffect(() => {
+    track("page_view")
+    completeCalculation()
+  }, [])
   const stream = useEventStream(result.stock.symbol)
   const marketSessionUnavailable =
     stream.error !== null &&

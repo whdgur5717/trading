@@ -1,3 +1,4 @@
+import { track } from "../../analytics"
 import { Button } from "@/components/button"
 import { useState } from "react"
 
@@ -15,8 +16,10 @@ export function ShareButton() {
     try {
       if (navigator.share) {
         await navigator.share({ title: document.title, url: url.href })
+        track("share", { method: "web_share" })
       } else {
         await navigator.clipboard.writeText(url.href)
+        track("share", { method: "copy_link" })
         setLabel("링크를 복사했어요")
       }
     } catch (error) {
