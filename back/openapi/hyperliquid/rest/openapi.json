@@ -1,0 +1,122 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hyperliquid",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.hyperliquid.xyz"
+    }
+  ],
+  "paths": {
+    "/info": {
+      "post": {
+        "operationId": "hyperliquidMetaAndAssetCtxs",
+        "summary": "무기한 선물 종목 정보와 시세 조회",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["type"],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "metaAndAssetCtxs"
+                  },
+                  "dex": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "종목 목록과 같은 순서로 정렬된 시세 목록",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HyperliquidMetaAndAssetCtxsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "요청 본문 형식 오류",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "존재하지 않는 시장을 조회했을 때의 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HyperliquidErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HyperliquidMetaAndAssetCtxsResponse": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": false,
+        "prefixItems": [
+          {
+            "type": "object",
+            "required": ["universe"],
+            "properties": {
+              "universe": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name"],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "isDelisted": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["markPx"],
+              "properties": {
+                "markPx": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "HyperliquidErrorResponse": {
+        "type": "null"
+      }
+    }
+  }
+}

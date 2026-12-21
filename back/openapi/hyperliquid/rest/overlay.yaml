@@ -1,0 +1,24 @@
+overlay: 1.1.0
+info:
+  title: Hyperliquid REST mock examples
+  version: 1.0.0
+extends: ./openapi.json
+actions:
+  - target: $.paths['/info'].post.responses['200'].content['application/json']
+    update:
+      examples:
+        success:
+          value:
+            - universe:
+                - name: xyz:SMSN
+                - name: xyz:SKHX
+                - name: xyz:HYUNDAI
+                - name: xyz:KR200
+            - - markPx: "139.95"
+              - markPx: "941.35"
+              - markPx: "232.78"
+              - markPx: "815.22"
+
+  - target: $.paths['/info'].post.responses.default.content['application/json']
+    update:
+      example: null
