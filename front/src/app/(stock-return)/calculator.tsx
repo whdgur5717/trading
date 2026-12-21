@@ -122,6 +122,7 @@ export default function Calculator() {
 
         <button
           className="min-h-touch cursor-pointer rounded-xl bg-primary px-5 py-3 type-body text-primary-foreground transition-colors duration-150 ease-standard hover:bg-primary/90 active:bg-primary/80 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground"
+          data-attr="calculate"
           disabled={resultUrl === undefined}
           onClick={resultUrl ? () => router.push(resultUrl) : undefined}
           type="button"
