@@ -1,0 +1,64 @@
+overlay: 1.1.0
+info:
+  title: Binance REST mock examples
+  version: 1.0.0
+extends: ./openapi.json
+actions:
+  - target: $.paths['/fapi/v1/exchangeInfo'].get.responses['200'].content['application/json']
+    update:
+      examples:
+        success:
+          value:
+            symbols:
+              - symbol: SAMSUNGUSDT
+                status: TRADING
+                underlyingType: KR_EQUITY
+                contractType: TRADIFI_PERPETUAL
+              - symbol: SKHYNIXUSDT
+                status: TRADING
+                underlyingType: KR_EQUITY
+                contractType: TRADIFI_PERPETUAL
+              - symbol: BTCUSDT
+                status: TRADING
+                underlyingType: COIN
+                contractType: PERPETUAL
+
+  - target: $.paths['/fapi/v1/exchangeInfo'].get.responses.default.content['application/json']
+    update:
+      example:
+        code: -1000
+        msg: An unknown error occurred while processing the request.
+
+  - target: $.paths['/fapi/v1/premiumIndex'].get.responses['200'].content['application/json']
+    update:
+      examples:
+        success:
+          value:
+            - symbol: SAMSUNGUSDT
+              markPrice: "140.19821048"
+              time: 1797829960204
+            - symbol: SKHYNIXUSDT
+              markPrice: "942.85384365"
+              time: 1797829960204
+            - symbol: BTCUSDT
+              markPrice: "85000.00000000"
+              time: 1797829960204
+        single:
+          value:
+            symbol: SAMSUNGUSDT
+            markPrice: "140.19821048"
+            time: 1797829960204
+
+  - target: $.paths['/fapi/v1/premiumIndex'].get.responses['400'].content['application/json']
+    update:
+      examples:
+        error/invalid-symbol:
+          value:
+            code: -1121
+            msg: Invalid symbol.
+
+  - target: $.paths['/fapi/v1/premiumIndex'].get.responses.default.content['application/json']
+    update:
+      example:
+        code: -1000
+        msg: An unknown error occurred while processing the request.
