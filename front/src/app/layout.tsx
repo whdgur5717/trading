@@ -1,7 +1,6 @@
 import "./globals.css"
 import { DevelopmentTools } from "./development-tools"
 import { Providers } from "./providers"
-import Script from "next/script"
 import localFont from "next/font/local"
 import type { Metadata } from "next"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
@@ -36,23 +35,6 @@ export default function RootLayout({
   return (
     <html className={pretendard.variable} lang="ko">
       <body>
-        {new URL(process.env.APP_ORIGIN!).origin ===
-          "https://ittaesalgeol.com" && (
-          <>
-            <Script id="ga4" strategy="beforeInteractive">{`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments)}
-              gtag('js', new Date());
-              gtag('config', 'G-4KPV066Q0X', {
-                send_page_view: false,
-                page_location: location.origin + location.pathname,
-                page_referrer: document.referrer.split('?')[0],
-                page_title: location.pathname === '/' ? '이때살걸' : '계산 결과'
-              });
-            `}</Script>
-            <Script src="https://www.googletagmanager.com/gtag/js?id=G-4KPV066Q0X" />
-          </>
-        )}
         <NuqsAdapter>
           <Providers>
             {children}

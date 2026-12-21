@@ -1,18 +1,6 @@
 import type { Page } from "@playwright/test"
 import { expect, test } from "next/experimental/testmode/playwright"
 
-async function recordEvents(page: Page) {
-  await page.addInitScript(() => {
-    window.gtag = (_, name, params) =>
-      console.info("GA4", name, JSON.stringify(params))
-  })
-  const events: string[] = []
-  page.on("console", (message) => {
-    if (message.text().startsWith("GA4 ")) events.push(message.text())
-  })
-  return events
-}
-
 async function selectStockAndDate(page: Page) {
   await page.goto("/")
 
@@ -62,7 +50,6 @@ test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page,
     )
   })
 
-  const events = await recordEvents(page)
   await selectStockAndDate(page)
 
   await page.getByRole("spinbutton", { name: "수량" }).fill("10")
@@ -71,7 +58,6 @@ test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page,
   const error = page.getByRole("region", { name: "결과 오류" })
 
   await expect(error).toBeVisible()
-  expect(events.join()).not.toContain("calculation_complete")
   await expect(
     error.getByRole("button", { name: "다시 시도하기", exact: true })
   ).toBeVisible()
@@ -81,7 +67,6 @@ test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page,
 })
 
 test("투자금액을 입력해 소수점 수량과 평가액을 확인한다", async ({ page }) => {
-  const events = await recordEvents(page)
   await selectStockAndDate(page)
 
   await page.getByRole("button", { name: "투자금액", exact: true }).click()
@@ -94,40 +79,11 @@ test("투자금액을 입력해 소수점 수량과 평가액을 확인한다", 
   await expect(page.getByText(/^0\.\d{1,4}주$/)).toBeVisible()
   await expect(page.getByText("현재 평가액")).toBeVisible()
   await expect(page.getByText("남은 현금")).toHaveCount(0)
-  await expect
-    .poll(() => events.filter((e) => e.includes("calculation_complete")))
-    .toHaveLength(1)
-  expect(events.join()).not.toContain("10000")
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, "share", {
-      configurable: true,
-      value: async () => {
-        throw new DOMException("cancel", "AbortError")
-      },
-    })
-  })
-  const share = page.getByRole("button", { name: "결과 공유하기" })
-  await share.click()
-  expect(events.join()).not.toContain("GA4 share")
-  await page.evaluate(() => {
-    Object.defineProperty(navigator, "share", { value: undefined })
-    Object.defineProperty(navigator, "clipboard", {
-      value: {
-        writeText: async (url: string) => {
-          if (url !== location.href) throw Error("공유 주소 불일치")
-        },
-      },
-    })
-  })
-  await share.click()
-  await expect(page.getByText("링크를 복사했어요")).toBeVisible()
-  expect(events.join()).toContain("copy_link")
 })
 
 test("메인 질문에서 해당 종목과 날짜의 100만원 투자 결과로 이동한다", async ({
   page,
 }) => {
-  const events = await recordEvents(page)
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto("/")
   const questions = page.locator('a[href^="/result?"]')
@@ -153,6 +109,4 @@ test("메인 질문에서 해당 종목과 날짜의 100만원 투자 결과로 
     await page.title()
   )
   await expect(page.getByText("현재 평가액")).toBeVisible()
-  expect(events.join()).toContain("moment_click")
-  expect(events.join()).not.toContain("calculation_complete")
 })

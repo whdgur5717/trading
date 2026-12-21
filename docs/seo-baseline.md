@@ -67,8 +67,6 @@ Search Console 날짜 기준으로 배포 당일을 제외하고, 데이터 집�
 
 [Google 검색 실적 보고서 안내](https://support.google.com/webmasters/answer/7576553?hl=ko) · [클릭, 노출, 게재순위 집계 기준](https://support.google.com/webmasters/answer/7042828?hl=ko)
 
-## GA4 이용 지표
+## 측정 이력
 
-- 주요 사건 클릭률은 홈을 본 세션 중 `moment_click`이 발생한 세션의 비율이다.
-- 직접 계산 완료율은 `calculation_start` 이후 `calculation_complete`가 발생한 세션의 비율이다. 사건 링크나 외부 링크로 결과를 열면 직접 계산에 포함하지 않는다.
-- 공유율은 결과를 본 세션 중 `share`가 발생한 세션의 비율이다. `method`로 시스템 공유와 링크 복사를 구분한다. 상대방에게 전달됐는지는 알 수 없다.
+2026-12-20에 [GA4 이벤트와 결과 공유 버튼](https://github.com/whdgur5717/trading/pull/32)을 배포한 뒤 원복했다. 당시 링크 복사와 시스템 공유를 모두 `share`로 기록하도록 설정했다. 실제 수집 여부는 확인하지 못했으며 이 기간의 이벤트를 공유 성과의 기준값으로 쓰지 않는다.

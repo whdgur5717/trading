@@ -6,8 +6,7 @@ import { TextLoop } from "@/components/textLoop"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { createSerializer, parseAsInteger, parseAsString } from "nuqs"
-import { startCalculation, track } from "./analytics"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { PurchaseDatePicker } from "./components/purchaseDatePicker"
 import { StockPicker, type Stock } from "./components/stockPicker"
 import { moments } from "./moments"
@@ -26,9 +25,6 @@ function formatApiDate(value: Date) {
 
 export default function Calculator() {
   const router = useRouter()
-  useEffect(() => {
-    track("page_view")
-  }, [])
   const [selectedStock, setSelectedStock] = useState<Stock>()
   const [selectedDate, setSelectedDate] = useState<Date>()
   const [quantity, setQuantity] = useState(0)
@@ -127,14 +123,7 @@ export default function Calculator() {
         <button
           className="min-h-touch cursor-pointer rounded-xl bg-primary px-5 py-3 type-body text-primary-foreground transition-colors duration-150 ease-standard hover:bg-primary/90 active:bg-primary/80 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground"
           disabled={resultUrl === undefined}
-          onClick={
-            resultUrl
-              ? () => {
-                  startCalculation(resultUrl)
-                  router.push(resultUrl)
-                }
-              : undefined
-          }
+          onClick={resultUrl ? () => router.push(resultUrl) : undefined}
           type="button"
         >
           계산하기
@@ -149,7 +138,6 @@ export default function Calculator() {
               buyDate,
               budget: 1_000_000,
             })}
-            onClick={() => track("moment_click", { moment: event })}
             prefetch={false}
             className="block rounded-xl py-2 break-keep focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
           >
