@@ -268,7 +268,7 @@
             }
           },
           "404": {
-            "description": "The requested stock symbol is not supported by this service.\nThe requested market data point is required for this operation but was not available from the provider.",
+            "description": "The requested stock symbol is not supported by this service.",
             "content": {
               "application/json": {
                 "schema": {
@@ -309,86 +309,6 @@
                                 }
                               },
                               "required": ["symbol"],
-                              "additionalProperties": false
-                            }
-                          },
-                          "required": ["status", "type", "message", "data"],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": ["success", "error"],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "success": {
-                          "type": "boolean",
-                          "const": false,
-                          "example": false
-                        },
-                        "error": {
-                          "type": "object",
-                          "properties": {
-                            "status": {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991,
-                              "example": 404,
-                              "enum": [404]
-                            },
-                            "type": {
-                              "type": "string",
-                              "example": "market.data_not_found",
-                              "enum": ["market.data_not_found"]
-                            },
-                            "message": {
-                              "type": "string",
-                              "example": "Market data was not found"
-                            },
-                            "data": {
-                              "type": "object",
-                              "properties": {
-                                "provider": {
-                                  "type": "string",
-                                  "enum": ["kis", "fsc", "opendart"],
-                                  "example": "kis"
-                                },
-                                "endpoint": {
-                                  "type": "string",
-                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
-                                },
-                                "upstreamStatus": {
-                                  "anyOf": [
-                                    {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": 502
-                                },
-                                "upstreamCode": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": "EGW00123"
-                                }
-                              },
-                              "required": [
-                                "provider",
-                                "endpoint",
-                                "upstreamStatus",
-                                "upstreamCode"
-                              ],
                               "additionalProperties": false
                             }
                           },
@@ -830,7 +750,7 @@
             }
           },
           "404": {
-            "description": "The requested stock symbol is not supported by this service.\nThe requested market data point is required for this operation but was not available from the provider.",
+            "description": "The requested stock symbol is not supported by this service.",
             "content": {
               "application/json": {
                 "schema": {
@@ -871,86 +791,6 @@
                                 }
                               },
                               "required": ["symbol"],
-                              "additionalProperties": false
-                            }
-                          },
-                          "required": ["status", "type", "message", "data"],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": ["success", "error"],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "success": {
-                          "type": "boolean",
-                          "const": false,
-                          "example": false
-                        },
-                        "error": {
-                          "type": "object",
-                          "properties": {
-                            "status": {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991,
-                              "example": 404,
-                              "enum": [404]
-                            },
-                            "type": {
-                              "type": "string",
-                              "example": "market.data_not_found",
-                              "enum": ["market.data_not_found"]
-                            },
-                            "message": {
-                              "type": "string",
-                              "example": "Market data was not found"
-                            },
-                            "data": {
-                              "type": "object",
-                              "properties": {
-                                "provider": {
-                                  "type": "string",
-                                  "enum": ["kis", "fsc", "opendart"],
-                                  "example": "kis"
-                                },
-                                "endpoint": {
-                                  "type": "string",
-                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
-                                },
-                                "upstreamStatus": {
-                                  "anyOf": [
-                                    {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": 502
-                                },
-                                "upstreamCode": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": "EGW00123"
-                                }
-                              },
-                              "required": [
-                                "provider",
-                                "endpoint",
-                                "upstreamStatus",
-                                "upstreamCode"
-                              ],
                               "additionalProperties": false
                             }
                           },
@@ -1392,7 +1232,7 @@
             }
           },
           "404": {
-            "description": "The requested stock symbol is not supported by this service.\nThe requested market data point is required for this operation but was not available from the provider.\nThe requested buy date does not have the market data required to calculate returns.",
+            "description": "The requested stock symbol is not supported by this service.\nThe requested buy date does not have the market data required to calculate returns.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1433,86 +1273,6 @@
                                 }
                               },
                               "required": ["symbol"],
-                              "additionalProperties": false
-                            }
-                          },
-                          "required": ["status", "type", "message", "data"],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": ["success", "error"],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "success": {
-                          "type": "boolean",
-                          "const": false,
-                          "example": false
-                        },
-                        "error": {
-                          "type": "object",
-                          "properties": {
-                            "status": {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991,
-                              "example": 404,
-                              "enum": [404]
-                            },
-                            "type": {
-                              "type": "string",
-                              "example": "market.data_not_found",
-                              "enum": ["market.data_not_found"]
-                            },
-                            "message": {
-                              "type": "string",
-                              "example": "Market data was not found"
-                            },
-                            "data": {
-                              "type": "object",
-                              "properties": {
-                                "provider": {
-                                  "type": "string",
-                                  "enum": ["kis", "fsc", "opendart"],
-                                  "example": "kis"
-                                },
-                                "endpoint": {
-                                  "type": "string",
-                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
-                                },
-                                "upstreamStatus": {
-                                  "anyOf": [
-                                    {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": 502
-                                },
-                                "upstreamCode": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": "EGW00123"
-                                }
-                              },
-                              "required": [
-                                "provider",
-                                "endpoint",
-                                "upstreamStatus",
-                                "upstreamCode"
-                              ],
                               "additionalProperties": false
                             }
                           },
@@ -2004,7 +1764,7 @@
             }
           },
           "404": {
-            "description": "The requested stock symbol is not supported by this service.\nThe requested market data point is required for this operation but was not available from the provider.\nThe requested buy date does not have the market data required to calculate returns.",
+            "description": "The requested stock symbol is not supported by this service.\nThe requested buy date does not have the market data required to calculate returns.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2045,86 +1805,6 @@
                                 }
                               },
                               "required": ["symbol"],
-                              "additionalProperties": false
-                            }
-                          },
-                          "required": ["status", "type", "message", "data"],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": ["success", "error"],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "success": {
-                          "type": "boolean",
-                          "const": false,
-                          "example": false
-                        },
-                        "error": {
-                          "type": "object",
-                          "properties": {
-                            "status": {
-                              "type": "integer",
-                              "minimum": -9007199254740991,
-                              "maximum": 9007199254740991,
-                              "example": 404,
-                              "enum": [404]
-                            },
-                            "type": {
-                              "type": "string",
-                              "example": "market.data_not_found",
-                              "enum": ["market.data_not_found"]
-                            },
-                            "message": {
-                              "type": "string",
-                              "example": "Market data was not found"
-                            },
-                            "data": {
-                              "type": "object",
-                              "properties": {
-                                "provider": {
-                                  "type": "string",
-                                  "enum": ["kis", "fsc", "opendart"],
-                                  "example": "kis"
-                                },
-                                "endpoint": {
-                                  "type": "string",
-                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
-                                },
-                                "upstreamStatus": {
-                                  "anyOf": [
-                                    {
-                                      "type": "integer",
-                                      "minimum": -9007199254740991,
-                                      "maximum": 9007199254740991
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": 502
-                                },
-                                "upstreamCode": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "null"
-                                    }
-                                  ],
-                                  "example": "EGW00123"
-                                }
-                              },
-                              "required": [
-                                "provider",
-                                "endpoint",
-                                "upstreamStatus",
-                                "upstreamCode"
-                              ],
                               "additionalProperties": false
                             }
                           },

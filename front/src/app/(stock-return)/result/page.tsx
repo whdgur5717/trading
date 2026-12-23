@@ -106,12 +106,6 @@ export default async function ResultPage({
               title: "지원하지 않는 종목이에요",
               description: "현재 계산할 수 있는 다른 종목을 선택해주세요.",
             }
-          case "market.data_not_found":
-            return {
-              title: "시세 데이터를 찾지 못했어요",
-              description:
-                "선택한 조건에 필요한 가격 기록이 없습니다. 날짜를 바꿔 다시 계산해주세요.",
-            }
           case "returns.buy_price_not_found":
             return {
               title: "매수가를 찾지 못했어요",
