@@ -3,10 +3,8 @@ import { err, ok, type Result } from "neverthrow"
 import { rest } from "#generated/kis/rest/api"
 import { externalErrors, type ExternalError } from "../../../error"
 import type {
-  Candle,
   CandlesQuery,
   MarketDay,
-  Price,
   PriceQuery,
   TradingDate,
 } from "../../../schema"
@@ -18,7 +16,7 @@ import { candlesMapper, marketDayMapper, priceMapper } from "./schema"
 export class KisRestClient {
   constructor(private readonly requestProvider: KisRestRequest) {}
 
-  price(query: PriceQuery): Promise<Result<Price, ExternalError>> {
+  price(query: PriceQuery) {
     return this.requestProvider.get(
       rest.domesticStockInquirePrice,
       {
@@ -29,7 +27,7 @@ export class KisRestClient {
     )
   }
 
-  async candles(query: CandlesQuery): Promise<Result<Candle[], ExternalError>> {
+  async candles(query: CandlesQuery) {
     const startDate = this.tradingDateDaysBefore(
       query.before,
       Math.max(30, query.count * 3)

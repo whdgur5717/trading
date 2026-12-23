@@ -376,36 +376,17 @@ export type PricesControllerPriceResponse200 = z.infer<
   typeof PricesControllerPriceResponse200Schema
 >
 
-export const PricesControllerPriceResponse404Schema = z.union([
-  z.object({
-    success: z.literal(false),
-    error: z.object({
-      status: z.literal(404),
-      type: z.literal("stock.unsupported"),
-      message: z.string(),
-      data: z.object({
-        symbol: z.string(),
-      }),
+export const PricesControllerPriceResponse404Schema = z.object({
+  success: z.literal(false),
+  error: z.object({
+    status: z.literal(404),
+    type: z.literal("stock.unsupported"),
+    message: z.string(),
+    data: z.object({
+      symbol: z.string(),
     }),
   }),
-  z.object({
-    success: z.literal(false),
-    error: z.object({
-      status: z.literal(404),
-      type: z.literal("market.data_not_found"),
-      message: z.string(),
-      data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
-        endpoint: z.string(),
-        upstreamStatus: z.union([
-          z.number().int().min(-9007199254740991).max(9007199254740991),
-          z.null(),
-        ]),
-        upstreamCode: z.union([z.string(), z.null()]),
-      }),
-    }),
-  }),
-])
+})
 export type PricesControllerPriceResponse404 = z.infer<
   typeof PricesControllerPriceResponse404Schema
 >
@@ -497,36 +478,17 @@ export type CandlesControllerCandlesResponse200 = z.infer<
   typeof CandlesControllerCandlesResponse200Schema
 >
 
-export const CandlesControllerCandlesResponse404Schema = z.union([
-  z.object({
-    success: z.literal(false),
-    error: z.object({
-      status: z.literal(404),
-      type: z.literal("stock.unsupported"),
-      message: z.string(),
-      data: z.object({
-        symbol: z.string(),
-      }),
+export const CandlesControllerCandlesResponse404Schema = z.object({
+  success: z.literal(false),
+  error: z.object({
+    status: z.literal(404),
+    type: z.literal("stock.unsupported"),
+    message: z.string(),
+    data: z.object({
+      symbol: z.string(),
     }),
   }),
-  z.object({
-    success: z.literal(false),
-    error: z.object({
-      status: z.literal(404),
-      type: z.literal("market.data_not_found"),
-      message: z.string(),
-      data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
-        endpoint: z.string(),
-        upstreamStatus: z.union([
-          z.number().int().min(-9007199254740991).max(9007199254740991),
-          z.null(),
-        ]),
-        upstreamCode: z.union([z.string(), z.null()]),
-      }),
-    }),
-  }),
-])
+})
 export type CandlesControllerCandlesResponse404 = z.infer<
   typeof CandlesControllerCandlesResponse404Schema
 >
@@ -627,23 +589,6 @@ export const ReturnsControllerCalculateResponse404Schema = z.union([
       message: z.string(),
       data: z.object({
         symbol: z.string(),
-      }),
-    }),
-  }),
-  z.object({
-    success: z.literal(false),
-    error: z.object({
-      status: z.literal(404),
-      type: z.literal("market.data_not_found"),
-      message: z.string(),
-      data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
-        endpoint: z.string(),
-        upstreamStatus: z.union([
-          z.number().int().min(-9007199254740991).max(9007199254740991),
-          z.null(),
-        ]),
-        upstreamCode: z.union([z.string(), z.null()]),
       }),
     }),
   }),
@@ -760,23 +705,6 @@ export const ReturnsControllerChartResponse404Schema = z.union([
       message: z.string(),
       data: z.object({
         symbol: z.string(),
-      }),
-    }),
-  }),
-  z.object({
-    success: z.literal(false),
-    error: z.object({
-      status: z.literal(404),
-      type: z.literal("market.data_not_found"),
-      message: z.string(),
-      data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
-        endpoint: z.string(),
-        upstreamStatus: z.union([
-          z.number().int().min(-9007199254740991).max(9007199254740991),
-          z.null(),
-        ]),
-        upstreamCode: z.union([z.string(), z.null()]),
       }),
     }),
   }),
@@ -968,36 +896,6 @@ export const ApiErrorDtoSchema = z.union([
     z.object({
       success: z.literal(false),
       error: z.object({
-        status: z.literal(404),
-        type: z.literal("stock.unsupported"),
-        message: z.string(),
-        data: z.object({
-          symbol: z.string(),
-        }),
-      }),
-    }),
-    z.object({
-      success: z.literal(false),
-      error: z.object({
-        status: z.literal(404),
-        type: z.literal("market.data_not_found"),
-        message: z.string(),
-        data: z.object({
-          provider: z.enum(["kis", "fsc", "opendart"]),
-          endpoint: z.string(),
-          upstreamStatus: z.union([
-            z.number().int().min(-9007199254740991).max(9007199254740991),
-            z.null(),
-          ]),
-          upstreamCode: z.union([z.string(), z.null()]),
-        }),
-      }),
-    }),
-  ]),
-  z.union([
-    z.object({
-      success: z.literal(false),
-      error: z.object({
         status: z.literal(502),
         type: z.literal("market.provider_unavailable"),
         message: z.string(),
@@ -1073,23 +971,6 @@ export const ApiErrorDtoSchema = z.union([
         message: z.string(),
         data: z.object({
           symbol: z.string(),
-        }),
-      }),
-    }),
-    z.object({
-      success: z.literal(false),
-      error: z.object({
-        status: z.literal(404),
-        type: z.literal("market.data_not_found"),
-        message: z.string(),
-        data: z.object({
-          provider: z.enum(["kis", "fsc", "opendart"]),
-          endpoint: z.string(),
-          upstreamStatus: z.union([
-            z.number().int().min(-9007199254740991).max(9007199254740991),
-            z.null(),
-          ]),
-          upstreamCode: z.union([z.string(), z.null()]),
         }),
       }),
     }),
