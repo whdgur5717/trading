@@ -64,6 +64,6 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "4.1.6",
     "vitest-browser-react": "^2.2.0",
-    "wrangler": "^4.106.0"
+    "wrangler": "^4.134.0"
   }
 }

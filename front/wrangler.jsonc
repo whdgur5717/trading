@@ -5,6 +5,13 @@
   "keep_vars": true,
   "compatibility_date": "2026-07-02",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": true },
+    "traces": { "enabled": true },
+    "issues": { "enabled": true },
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
