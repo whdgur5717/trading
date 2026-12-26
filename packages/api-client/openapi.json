@@ -221,6 +221,947 @@
         "tags": ["Stocks"]
       }
     },
+    "/prices/indicator": {
+      "get": {
+        "operationId": "PricesController_indicator",
+        "parameters": [
+          {
+            "name": "symbol",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "USDKRW",
+              "type": "string",
+              "enum": [
+                "KOSPI",
+                "KOSPI200_NIGHT",
+                "USDKRW",
+                "SOX",
+                "NQ",
+                "NVDA",
+                "MU",
+                "TSM",
+                "SOXX",
+                "SKHY"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true,
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/IndicatorDto"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["success", "data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested market data point is required for this operation but was not available from the provider.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 404,
+                              "enum": [404]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.data_not_found",
+                              "enum": ["market.data_not_found"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data was not found"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The upstream market data provider could not complete the request.\nThe upstream market data provider rejected or failed authorization.\nThe upstream market data provider returned a response that does not match the expected contract.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_unavailable",
+                              "enum": ["market.provider_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_auth_unavailable",
+                              "enum": ["market.provider_auth_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data authorization is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_invalid_response",
+                              "enum": ["market.provider_invalid_response"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider response is invalid"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The upstream market data request exceeded its time limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 504,
+                              "enum": [504]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_timeout",
+                              "enum": ["market.provider_timeout"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider timed out"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Prices"]
+      }
+    },
+    "/prices/marks": {
+      "get": {
+        "operationId": "PricesController_marks",
+        "parameters": [
+          {
+            "name": "source",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "binance",
+              "type": "string",
+              "enum": ["binance", "hyperliquid"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true,
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MarkPriceDto"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["success", "data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The upstream market data provider could not complete the request.\nThe upstream market data provider rejected or failed authorization.\nThe upstream market data provider returned a response that does not match the expected contract.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_unavailable",
+                              "enum": ["market.provider_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_auth_unavailable",
+                              "enum": ["market.provider_auth_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data authorization is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_invalid_response",
+                              "enum": ["market.provider_invalid_response"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider response is invalid"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The upstream market data request exceeded its time limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 504,
+                              "enum": [504]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_timeout",
+                              "enum": ["market.provider_timeout"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider timed out"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Prices"]
+      }
+    },
     "/prices": {
       "get": {
         "operationId": "PricesController_price",
@@ -692,6 +1633,997 @@
           }
         },
         "tags": ["Prices"]
+      }
+    },
+    "/candles/intraday": {
+      "get": {
+        "operationId": "CandlesController_intraday",
+        "parameters": [
+          {
+            "name": "symbol",
+            "required": true,
+            "in": "query",
+            "description": "Listed stock symbol",
+            "schema": {
+              "pattern": "^[A-Z0-9]{1,9}$",
+              "example": "005930",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+              "example": "2026-05-07",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true,
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/IntradayCandleDto"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["success", "data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested stock symbol is not supported by this service.\nThe requested market data point is required for this operation but was not available from the provider.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 404,
+                              "enum": [404]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "stock.unsupported",
+                              "enum": ["stock.unsupported"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Unsupported stock symbol"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "symbol": {
+                                  "type": "string",
+                                  "example": "005930"
+                                }
+                              },
+                              "required": ["symbol"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 404,
+                              "enum": [404]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.data_not_found",
+                              "enum": ["market.data_not_found"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data was not found"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The upstream market data provider could not complete the request.\nThe upstream market data provider rejected or failed authorization.\nThe upstream market data provider returned a response that does not match the expected contract.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_unavailable",
+                              "enum": ["market.provider_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_auth_unavailable",
+                              "enum": ["market.provider_auth_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data authorization is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_invalid_response",
+                              "enum": ["market.provider_invalid_response"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider response is invalid"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The upstream market data request exceeded its time limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 504,
+                              "enum": [504]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_timeout",
+                              "enum": ["market.provider_timeout"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider timed out"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Candles"]
+      }
+    },
+    "/candles/marks": {
+      "get": {
+        "operationId": "CandlesController_marks",
+        "parameters": [
+          {
+            "name": "symbol",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "005930",
+              "type": "string",
+              "enum": ["005930", "000660"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true,
+                      "example": true
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MarkCandleDto"
+                      }
+                    },
+                    "meta": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["success", "data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The upstream market data provider could not complete the request.\nThe upstream market data provider rejected or failed authorization.\nThe upstream market data provider returned a response that does not match the expected contract.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_unavailable",
+                              "enum": ["market.provider_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_auth_unavailable",
+                              "enum": ["market.provider_auth_unavailable"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data authorization is unavailable"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 502,
+                              "enum": [502]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_invalid_response",
+                              "enum": ["market.provider_invalid_response"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider response is invalid"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "The upstream market data request exceeded its time limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "success": {
+                          "type": "boolean",
+                          "const": false,
+                          "example": false
+                        },
+                        "error": {
+                          "type": "object",
+                          "properties": {
+                            "status": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991,
+                              "example": 504,
+                              "enum": [504]
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "market.provider_timeout",
+                              "enum": ["market.provider_timeout"]
+                            },
+                            "message": {
+                              "type": "string",
+                              "example": "Market data provider timed out"
+                            },
+                            "data": {
+                              "type": "object",
+                              "properties": {
+                                "provider": {
+                                  "type": "string",
+                                  "enum": [
+                                    "kis",
+                                    "fsc",
+                                    "opendart",
+                                    "binance",
+                                    "hyperliquid"
+                                  ],
+                                  "example": "kis"
+                                },
+                                "endpoint": {
+                                  "type": "string",
+                                  "example": "/uapi/domestic-stock/v1/quotations/inquire-price"
+                                },
+                                "upstreamStatus": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": -9007199254740991,
+                                      "maximum": 9007199254740991
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": 502
+                                },
+                                "upstreamCode": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "example": "EGW00123"
+                                }
+                              },
+                              "required": [
+                                "provider",
+                                "endpoint",
+                                "upstreamStatus",
+                                "upstreamCode"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["status", "type", "message", "data"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["success", "error"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Candles"]
       }
     },
     "/candles": {
@@ -2918,6 +4850,115 @@
         },
         "required": ["symbol", "name", "marketName", "quotationMarket"]
       },
+      "IndicatorDto": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "enum": [
+              "KOSPI",
+              "KOSPI200_NIGHT",
+              "USDKRW",
+              "SOX",
+              "NQ",
+              "NVDA",
+              "MU",
+              "TSM",
+              "SOXX",
+              "SKHY"
+            ],
+            "example": "USDKRW"
+          },
+          "currentPrice": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "changeRate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contract": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "symbol",
+          "currentPrice",
+          "changeRate",
+          "date",
+          "time",
+          "contract"
+        ]
+      },
+      "MarkPriceDto": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "markPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "observedAtMs": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["symbol", "markPrice", "observedAtMs"],
+        "additionalProperties": false
+      },
       "PriceDto": {
         "type": "object",
         "properties": {
@@ -2973,6 +5014,88 @@
           "changePrice",
           "changeRate"
         ]
+      },
+      "IntradayCandleDto": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "example": "2026-05-17T09:00:00+09:00"
+          },
+          "openPrice": {
+            "type": "string",
+            "minLength": 1,
+            "example": "69000"
+          },
+          "highPrice": {
+            "type": "string",
+            "minLength": 1,
+            "example": "71000"
+          },
+          "lowPrice": {
+            "type": "string",
+            "minLength": 1,
+            "example": "68000"
+          },
+          "closePrice": {
+            "type": "string",
+            "minLength": 1,
+            "example": "70000"
+          },
+          "volume": {
+            "type": "string",
+            "minLength": 1,
+            "example": "12345678"
+          }
+        },
+        "required": [
+          "timestamp",
+          "openPrice",
+          "highPrice",
+          "lowPrice",
+          "closePrice",
+          "volume"
+        ]
+      },
+      "MarkCandleDto": {
+        "type": "object",
+        "properties": {
+          "openTimeMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "closeTimeMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "openPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "highPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "lowPrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "closePrice": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "openTimeMs",
+          "closeTimeMs",
+          "openPrice",
+          "highPrice",
+          "lowPrice",
+          "closePrice"
+        ],
+        "additionalProperties": false
       },
       "CandlesDto": {
         "type": "object",

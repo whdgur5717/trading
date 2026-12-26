@@ -39,3 +39,21 @@ export const candlesSchema = z.object({
 export type CandlesQuery = z.infer<typeof candlesQuerySchema>
 export type Candle = z.infer<typeof candleSchema>
 export type Candles = z.infer<typeof candlesSchema>
+
+export const intradayQuerySchema = z.object({
+  symbol: stockSymbolSchema,
+  date: pastOrTodayIsoDateSchema.meta({ example: "2026-05-07" }),
+})
+
+export const markCandlesQuerySchema = z.object({
+  symbol: z.enum(["005930", "000660"]).meta({ example: "005930" }),
+})
+
+export const markCandleSchema = z.strictObject({
+  openTimeMs: z.number().int().nonnegative(),
+  closeTimeMs: z.number().int().nonnegative(),
+  openPrice: z.number().positive(),
+  highPrice: z.number().positive(),
+  lowPrice: z.number().positive(),
+  closePrice: z.number().positive(),
+})

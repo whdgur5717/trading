@@ -10,6 +10,7 @@ import { StocksService } from "../stocks/stocks.service"
 import { CandlesService } from "./candles.service"
 
 class ExternalServiceMock {
+  intradayCandles = vi.fn<ExternalService["intradayCandles"]>()
   candles = vi.fn<ExternalService["candles"]>()
 }
 
@@ -37,6 +38,48 @@ describe("CandlesService", () => {
 
   afterEach(() => {
     vi.useRealTimers()
+  })
+
+  it("분봉은 이전 거래일을 제외하고 한 번에 조회할 수 있는 범위를 넘어도 중복 없이 연결한다", async () => {
+    stocksService.getBySymbol.mockReturnValue(
+      ok({
+        symbol: "005930",
+        name: "삼성전자",
+        marketName: "KOSPI",
+        quotationMarket: "KRX",
+      })
+    )
+    const date = "2026-05-07"
+    const row = {
+      date,
+      openPrice: 1,
+      closePrice: 1,
+      highPrice: 1,
+      lowPrice: 1,
+      volume: 0,
+    }
+    const page = Array.from({ length: 120 }, (_, i) => ({
+      ...row,
+      time: new Date(Date.UTC(2026, 4, 7, 15, 30 - i))
+        .toISOString()
+        .slice(11, 19),
+    }))
+    externalService.intradayCandles
+      .mockResolvedValueOnce(ok(page))
+      .mockResolvedValueOnce(
+        ok([
+          page[119],
+          { ...row, time: "13:30:00" },
+          { ...row, date: "2026-05-06", time: "09:00:00" },
+        ])
+      )
+    const result = (await service.getIntraday("005930", date))._unsafeUnwrap()
+    expect(externalService.intradayCandles).toHaveBeenLastCalledWith(
+      expect.objectContaining({ time: "13:30:00" })
+    )
+    expect(result).toHaveLength(121)
+    expect(result[0].timestamp).toBe("2026-05-07T13:30:00+09:00")
+    expect(result.at(-1)?.timestamp).toBe("2026-05-07T15:30:00+09:00")
   })
 
   it("returns candles for the requested stock symbol and interval", async () => {
