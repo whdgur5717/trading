@@ -95,6 +95,30 @@ export const StockDtoSchema = z.object({
 })
 export type StockDto = z.infer<typeof StockDtoSchema>
 
+export const MarketStatusDtoSchema = z.object({
+  kind: z.enum(["OPEN", "BREAK", "CLOSED"]),
+  statuses: z.array(
+    z.enum([
+      "장전시간외종가",
+      "시가단일가",
+      "데이마켓",
+      "데이마켓종료",
+      "프리마켓",
+      "프리마켓종료",
+      "정규장",
+      "정규장종료",
+      "종가단일가",
+      "애프터마켓시가단일가",
+      "애프터마켓",
+      "애프터마켓종료",
+      "장후시간외종가",
+      "장마감",
+    ])
+  ),
+  isHoliday: z.boolean(),
+})
+export type MarketStatusDto = z.infer<typeof MarketStatusDtoSchema>
+
 export const IndicatorDtoSchema = z.object({
   symbol: z.enum([
     "KOSPI",
@@ -458,6 +482,15 @@ export const StocksControllerGetResponse404Schema = z.object({
 })
 export type StocksControllerGetResponse404 = z.infer<
   typeof StocksControllerGetResponse404Schema
+>
+
+export const MarketsControllerGetStatusResponse200Schema = z.object({
+  success: z.literal(true),
+  data: MarketStatusDtoSchema,
+  meta: z.record(z.string(), z.unknown()).optional(),
+})
+export type MarketsControllerGetStatusResponse200 = z.infer<
+  typeof MarketsControllerGetStatusResponse200Schema
 >
 
 export const PricesControllerIndicatorResponse200Schema = z.object({

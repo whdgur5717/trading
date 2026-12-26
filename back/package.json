@@ -32,6 +32,7 @@
     "start:prod": "NODE_ENV=production node dist/src/main.js"
   },
   "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1",
     "@nestjs/axios": "^4.0.1",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.4",

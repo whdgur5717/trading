@@ -221,6 +221,55 @@
         "tags": ["Stocks"]
       }
     },
+    "/markets/{venue}/status": {
+      "get": {
+        "operationId": "MarketsController_getStatus",
+        "parameters": [
+          {
+            "name": "venue",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "NXT",
+              "type": "string",
+              "enum": ["KRX", "NXT", "US"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true,
+                      "example": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MarketStatusDto"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["success", "data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "tags": ["Markets"]
+      }
+    },
     "/prices/indicator": {
       "get": {
         "operationId": "PricesController_indicator",
@@ -5841,6 +5890,44 @@
           }
         },
         "required": ["symbol", "name", "marketName", "quotationMarket"]
+      },
+      "MarketStatusDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["OPEN", "BREAK", "CLOSED"],
+            "example": "BREAK"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "장전시간외종가",
+                "시가단일가",
+                "데이마켓",
+                "데이마켓종료",
+                "프리마켓",
+                "프리마켓종료",
+                "정규장",
+                "정규장종료",
+                "종가단일가",
+                "애프터마켓시가단일가",
+                "애프터마켓",
+                "애프터마켓종료",
+                "장후시간외종가",
+                "장마감"
+              ]
+            },
+            "example": ["프리마켓종료"]
+          },
+          "isHoliday": {
+            "type": "boolean",
+            "example": false
+          }
+        },
+        "required": ["kind", "statuses", "isHoliday"]
       },
       "IndicatorDto": {
         "type": "object",
