@@ -6,6 +6,15 @@ import type {
   DomesticStockInquireDailyItemChartPriceResponse,
   DomesticStockInquireViStatusResponse,
   DomesticStockChkHolidayResponse,
+  DomesticStockInquireTimeDailyChartPriceResponse,
+  DomesticStockInquireIndexPriceResponse,
+  DomesticStockInquireInvestorResponse,
+  OverseasPriceInquireTimeIndexChartPriceResponse,
+  OverseasStockDailyPriceResponse,
+  OverseasFutureInquirePriceResponse,
+  DomesticFutureInquirePriceResponse,
+  DomesticFutureInquireDailyFuopChartPriceResponse,
+  DomesticFutureInquireTimeFuopChartPriceResponse,
 } from "./api"
 
 /**
@@ -529,6 +538,950 @@ export const getDomesticStockChkHolidayResponseMock = () => ({
   ],
 })
 
+export const getDomesticStockInquireTimeDailyChartPriceResponseDomesticStockInquireTimeDailyChartPriceResponseMock =
+  (
+    overrideResponse: Partial<DomesticStockInquireTimeDailyChartPriceResponse> = {}
+  ): DomesticStockInquireTimeDailyChartPriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output1: {
+        prdy_vrss: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_vrss_sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_ctrt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_prdy_clpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        hts_kor_isnm: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      },
+      output2: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+      ).map(() => ({
+        stck_bsop_date: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_cntg_hour: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_oprc: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_hgpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_lwpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        cntg_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      })),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticStockInquireTimeDailyChartPriceResponseKisRestErrorResponseMock =
+  (
+    overrideResponse: Partial<KisRestErrorResponse> = {}
+  ): KisRestErrorResponse => ({
+    ...{
+      rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticStockInquireTimeDailyChartPriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output1: {
+    prdy_vrss: "1000",
+    prdy_vrss_sign: "2",
+    prdy_ctrt: "1.27",
+    stck_prdy_clpr: "79000",
+    acml_vol: "12345678",
+    acml_tr_pbmn: "987654321000",
+    hts_kor_isnm: "삼성전자",
+    stck_prpr: "80000",
+  },
+  output2: [
+    {
+      stck_bsop_date: "20260507",
+      stck_cntg_hour: "140000",
+      stck_prpr: "80000",
+      stck_oprc: "79900",
+      stck_hgpr: "80100",
+      stck_lwpr: "79900",
+      cntg_vol: "2400",
+      acml_tr_pbmn: "987654321000",
+    },
+    {
+      stck_bsop_date: "20260507",
+      stck_cntg_hour: "135900",
+      stck_prpr: "79900",
+      stck_oprc: "79800",
+      stck_hgpr: "79900",
+      stck_lwpr: "79700",
+      cntg_vol: "1800",
+      acml_tr_pbmn: "987462321000",
+    },
+  ],
+})
+
+export const getDomesticStockInquireIndexPriceResponseDomesticStockInquireIndexPriceResponseMock =
+  (
+    overrideResponse: Partial<DomesticStockInquireIndexPriceResponse> = {}
+  ): DomesticStockInquireIndexPriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output: {
+        bstp_nmix_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        bstp_nmix_prdy_vrss: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        prdy_vrss_sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        bstp_nmix_prdy_ctrt: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        acml_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        bstp_nmix_oprc: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_nmix_vrss_nmix_oprc: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        oprc_vrss_prpr_sign: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        bstp_nmix_oprc_prdy_ctrt: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        bstp_nmix_hgpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_nmix_vrss_nmix_hgpr: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        hgpr_vrss_prpr_sign: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        bstp_nmix_hgpr_prdy_ctrt: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        bstp_nmix_lwpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_clpr_vrss_lwpr: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        lwpr_vrss_prpr_sign: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        prdy_clpr_vrss_lwpr_rate: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        ascn_issu_cnt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        uplm_issu_cnt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stnr_issu_cnt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        down_issu_cnt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        lslm_issu_cnt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        dryy_bstp_nmix_hgpr: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        dryy_hgpr_vrss_prpr_rate: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        dryy_bstp_nmix_hgpr_date: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        dryy_bstp_nmix_lwpr: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        dryy_lwpr_vrss_prpr_rate: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        dryy_bstp_nmix_lwpr_date: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        total_askp_rsqn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        total_bidp_rsqn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        seln_rsqn_rate: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        shnu_rsqn_rate: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        ntby_rsqn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      },
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticStockInquireIndexPriceResponseKisRestErrorResponseMock =
+  (
+    overrideResponse: Partial<KisRestErrorResponse> = {}
+  ): KisRestErrorResponse => ({
+    ...{
+      rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticStockInquireIndexPriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output: {
+    bstp_nmix_prpr: "3024.00",
+    bstp_nmix_prdy_vrss: "24.00",
+    prdy_vrss_sign: "2",
+    bstp_nmix_prdy_ctrt: "0.80",
+    acml_vol: "328000",
+    prdy_vol: "352000",
+    acml_tr_pbmn: "8950000",
+    prdy_tr_pbmn: "9150000",
+    bstp_nmix_oprc: "3006.00",
+    prdy_nmix_vrss_nmix_oprc: "6.00",
+    oprc_vrss_prpr_sign: "2",
+    bstp_nmix_oprc_prdy_ctrt: "0.20",
+    bstp_nmix_hgpr: "3030.00",
+    prdy_nmix_vrss_nmix_hgpr: "30.00",
+    hgpr_vrss_prpr_sign: "2",
+    bstp_nmix_hgpr_prdy_ctrt: "1.00",
+    bstp_nmix_lwpr: "2997.00",
+    prdy_clpr_vrss_lwpr: "-3.00",
+    lwpr_vrss_prpr_sign: "5",
+    prdy_clpr_vrss_lwpr_rate: "-0.10",
+    ascn_issu_cnt: "483",
+    uplm_issu_cnt: "1",
+    stnr_issu_cnt: "63",
+    down_issu_cnt: "369",
+    lslm_issu_cnt: "0",
+    dryy_bstp_nmix_hgpr: "3100.00",
+    dryy_hgpr_vrss_prpr_rate: "-2.45",
+    dryy_bstp_nmix_hgpr_date: "20260310",
+    dryy_bstp_nmix_lwpr: "2700.00",
+    dryy_lwpr_vrss_prpr_rate: "12.00",
+    dryy_bstp_nmix_lwpr_date: "20260102",
+    total_askp_rsqn: "128000",
+    total_bidp_rsqn: "132000",
+    seln_rsqn_rate: "49.23",
+    shnu_rsqn_rate: "50.77",
+    ntby_rsqn: "4000",
+  },
+})
+
+export const getDomesticStockInquireInvestorResponseDomesticStockInquireInvestorResponseMock =
+  (
+    overrideResponse: Partial<DomesticStockInquireInvestorResponse> = {}
+  ): DomesticStockInquireInvestorResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+      ).map(() => ({
+        stck_bsop_date: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_clpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_vrss: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_vrss_sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prsn_ntby_qty: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        frgn_ntby_qty: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        orgn_ntby_qty: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prsn_ntby_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        frgn_ntby_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        orgn_ntby_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prsn_shnu_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        frgn_shnu_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        orgn_shnu_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prsn_shnu_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        frgn_shnu_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        orgn_shnu_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prsn_seln_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        frgn_seln_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        orgn_seln_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prsn_seln_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        frgn_seln_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        orgn_seln_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      })),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticStockInquireInvestorResponseKisRestErrorResponseMock = (
+  overrideResponse: Partial<KisRestErrorResponse> = {}
+): KisRestErrorResponse => ({
+  ...{
+    rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+    msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  },
+  ...overrideResponse,
+})
+
+export const getDomesticStockInquireInvestorResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output: [
+    {
+      stck_bsop_date: "20260507",
+      stck_clpr: "80000",
+      prdy_vrss: "1000",
+      prdy_vrss_sign: "2",
+      prsn_ntby_qty: "-100000",
+      frgn_ntby_qty: "120000",
+      orgn_ntby_qty: "-20000",
+      prsn_ntby_tr_pbmn: "-8000",
+      frgn_ntby_tr_pbmn: "9600",
+      orgn_ntby_tr_pbmn: "-1600",
+      prsn_shnu_vol: "300000",
+      frgn_shnu_vol: "420000",
+      orgn_shnu_vol: "180000",
+      prsn_shnu_tr_pbmn: "24000",
+      frgn_shnu_tr_pbmn: "33600",
+      orgn_shnu_tr_pbmn: "14400",
+      prsn_seln_vol: "400000",
+      frgn_seln_vol: "300000",
+      orgn_seln_vol: "200000",
+      prsn_seln_tr_pbmn: "32000",
+      frgn_seln_tr_pbmn: "24000",
+      orgn_seln_tr_pbmn: "16000",
+    },
+  ],
+})
+
+export const getOverseasPriceInquireTimeIndexChartPriceResponseOverseasPriceInquireTimeIndexChartPriceResponseMock =
+  (
+    overrideResponse: Partial<OverseasPriceInquireTimeIndexChartPriceResponse> = {}
+  ): OverseasPriceInquireTimeIndexChartPriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output1: {
+        ovrs_nmix_prdy_vrss: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        prdy_vrss_sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        hts_kor_isnm: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_ctrt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        ovrs_nmix_prdy_clpr: faker.string.alpha({
+          length: { min: 10, max: 20 },
+        }),
+        acml_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        ovrs_nmix_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_shrn_iscd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        ovrs_prod_oprc: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        ovrs_prod_hgpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        ovrs_prod_lwpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      },
+      output2: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+      ).map(() => ({
+        stck_bsop_date: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_cntg_hour: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        optn_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        optn_oprc: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        optn_hgpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        optn_lwpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        cntg_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      })),
+    },
+    ...overrideResponse,
+  })
+
+export const getOverseasPriceInquireTimeIndexChartPriceResponseKisRestErrorResponseMock =
+  (
+    overrideResponse: Partial<KisRestErrorResponse> = {}
+  ): KisRestErrorResponse => ({
+    ...{
+      rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    },
+    ...overrideResponse,
+  })
+
+export const getOverseasPriceInquireTimeIndexChartPriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output1: {
+    ovrs_nmix_prdy_vrss: "30.00",
+    prdy_vrss_sign: "2",
+    hts_kor_isnm: "S&P500",
+    prdy_ctrt: "0.50",
+    ovrs_nmix_prdy_clpr: "6000.00",
+    acml_vol: "0",
+    ovrs_nmix_prpr: "6030.00",
+    stck_shrn_iscd: "SPX",
+    ovrs_prod_oprc: "6010.00",
+    ovrs_prod_hgpr: "6040.00",
+    ovrs_prod_lwpr: "5990.00",
+  },
+  output2: [
+    {
+      stck_bsop_date: "20260506",
+      stck_cntg_hour: "160000",
+      optn_prpr: "6030.00",
+      optn_oprc: "6028.00",
+      optn_hgpr: "6031.00",
+      optn_lwpr: "6028.00",
+      cntg_vol: "0",
+    },
+    {
+      stck_bsop_date: "20260506",
+      stck_cntg_hour: "155900",
+      optn_prpr: "6028.00",
+      optn_oprc: "6026.00",
+      optn_hgpr: "6029.00",
+      optn_lwpr: "6025.00",
+      cntg_vol: "0",
+    },
+  ],
+})
+
+export const getOverseasStockDailyPriceResponseOverseasStockDailyPriceResponseMock =
+  (
+    overrideResponse: Partial<OverseasStockDailyPriceResponse> = {}
+  ): OverseasStockDailyPriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output1: {
+        rsym: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        zdiv: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        nrec: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      },
+      output2: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+      ).map(() => ({
+        xymd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        clos: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        diff: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        rate: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        open: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        high: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        low: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        tvol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        tamt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        pbid: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        vbid: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        pask: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        vask: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      })),
+    },
+    ...overrideResponse,
+  })
+
+export const getOverseasStockDailyPriceResponseKisRestErrorResponseMock = (
+  overrideResponse: Partial<KisRestErrorResponse> = {}
+): KisRestErrorResponse => ({
+  ...{
+    rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+    msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  },
+  ...overrideResponse,
+})
+
+export const getOverseasStockDailyPriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output1: { rsym: "DNASNVDA", zdiv: "4", nrec: "2" },
+  output2: [
+    {
+      xymd: "20260506",
+      clos: "153.0000",
+      sign: "2",
+      diff: "3.0000",
+      rate: "2.00",
+      open: "151.0000",
+      high: "154.0000",
+      low: "149.0000",
+      tvol: "1200000",
+      tamt: "181200000",
+      pbid: "152.9900",
+      vbid: "200",
+      pask: "153.0100",
+      vask: "100",
+    },
+    {
+      xymd: "20260505",
+      clos: "150.0000",
+      sign: "5",
+      diff: "1.0000",
+      rate: "-0.66",
+      open: "151.0000",
+      high: "152.0000",
+      low: "148.0000",
+      tvol: "1300000",
+      tamt: "195000000",
+      pbid: "149.9900",
+      vbid: "100",
+      pask: "150.0100",
+      vask: "300",
+    },
+  ],
+})
+
+export const getOverseasFutureInquirePriceResponseOverseasFutureInquirePriceResponseMock =
+  (
+    overrideResponse: Partial<OverseasFutureInquirePriceResponse> = {}
+  ): OverseasFutureInquirePriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output1: faker.helpers.arrayElement([
+        {
+          proc_date: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          high_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          proc_time: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          open_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          trst_mgn: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          low_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          last_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          vol: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          prev_diff_flag: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          prev_diff_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          prev_diff_rate: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          bid_qntt: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          bid_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          ask_qntt: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          ask_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          prev_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          exch_cd: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          crc_cd: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          trd_fr_date: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          expr_date: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          trd_to_date: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          remn_cnt: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          last_qntt: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          tot_ask_qntt: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          tot_bid_qntt: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          tick_size: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          open_date: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          open_time: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          close_date: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          close_time: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          sbsnsdate: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+          sttl_price: faker.helpers.arrayElement([
+            faker.string.alpha({ length: { min: 10, max: 20 } }),
+            undefined,
+          ]),
+        },
+        undefined,
+      ]),
+    },
+    ...overrideResponse,
+  })
+
+export const getOverseasFutureInquirePriceResponseKisRestErrorResponseMock = (
+  overrideResponse: Partial<KisRestErrorResponse> = {}
+): KisRestErrorResponse => ({
+  ...{
+    rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+    msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  },
+  ...overrideResponse,
+})
+
+export const getOverseasFutureInquirePriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output1: {
+    proc_date: "20260507",
+    high_price: "22100.00",
+    proc_time: "140000",
+    open_price: "22020.00",
+    trst_mgn: "25000",
+    low_price: "21980.00",
+    last_price: "       22055.00",
+    vol: "36500",
+    prev_diff_flag: "2",
+    prev_diff_price: "55.00",
+    prev_diff_rate: "0.25",
+    bid_qntt: "7",
+    bid_price: "22054.75",
+    ask_qntt: "4",
+    ask_price: "22055.00",
+    prev_price: "22000.00",
+    exch_cd: "CME",
+    crc_cd: "USD",
+    trd_fr_date: "20250321",
+    expr_date: "20260618",
+    trd_to_date: "20260618",
+    remn_cnt: "42",
+    last_qntt: "1",
+    tot_ask_qntt: "115",
+    tot_bid_qntt: "157",
+    tick_size: "0.25",
+    open_date: "20260507",
+    open_time: "070000",
+    close_date: "20260508",
+    close_time: "060000",
+    sbsnsdate: "20260507",
+    sttl_price: "22000.00",
+  },
+})
+
+export const getDomesticFutureInquirePriceResponseDomesticFutureInquirePriceResponseMock =
+  (
+    overrideResponse: Partial<DomesticFutureInquirePriceResponse> = {}
+  ): DomesticFutureInquirePriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output1: {
+        hts_kor_isnm: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prdy_clpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prdy_vrss: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        prdy_vrss_sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prdy_ctrt: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_sdpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_last_tr_date: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      },
+      output2: faker.helpers.arrayElement([
+        {
+          bstp_cls_code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          hts_kor_isnm: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          bstp_nmix_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          prdy_vrss_sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          bstp_nmix_prdy_vrss: faker.string.alpha({
+            length: { min: 10, max: 20 },
+          }),
+          bstp_nmix_prdy_ctrt: faker.string.alpha({
+            length: { min: 10, max: 20 },
+          }),
+        },
+        undefined,
+      ]),
+      output3: faker.helpers.arrayElement([
+        {
+          bstp_cls_code: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          hts_kor_isnm: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          bstp_nmix_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          prdy_vrss_sign: faker.string.alpha({ length: { min: 10, max: 20 } }),
+          bstp_nmix_prdy_vrss: faker.string.alpha({
+            length: { min: 10, max: 20 },
+          }),
+          bstp_nmix_prdy_ctrt: faker.string.alpha({
+            length: { min: 10, max: 20 },
+          }),
+        },
+        undefined,
+      ]),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticFutureInquirePriceResponseKisRestErrorResponseMock = (
+  overrideResponse: Partial<KisRestErrorResponse> = {}
+): KisRestErrorResponse => ({
+  ...{
+    rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+    msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+  },
+  ...overrideResponse,
+})
+
+export const getDomesticFutureInquirePriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output1: {
+    hts_kor_isnm: "F 202703",
+    futs_prpr: "402.50",
+    futs_prdy_clpr: "399.50",
+    futs_prdy_vrss: "3.00",
+    prdy_vrss_sign: "2",
+    futs_prdy_ctrt: "0.75",
+    futs_sdpr: "400.00",
+    futs_last_tr_date: "20270311",
+    acml_vol: "9815",
+  },
+  output2: {
+    bstp_cls_code: "0001",
+    hts_kor_isnm: "종합",
+    bstp_nmix_prpr: "3024.00",
+    prdy_vrss_sign: "2",
+    bstp_nmix_prdy_vrss: "24.00",
+    bstp_nmix_prdy_ctrt: "0.80",
+  },
+  output3: {
+    bstp_cls_code: "2001",
+    hts_kor_isnm: "KOSPI200",
+    bstp_nmix_prpr: "400.00",
+    prdy_vrss_sign: "2",
+    bstp_nmix_prdy_vrss: "1.00",
+    bstp_nmix_prdy_ctrt: "0.25",
+  },
+})
+
+export const getDomesticFutureInquireDailyFuopChartPriceResponseDomesticFutureInquireDailyFuopChartPriceResponseMock =
+  (
+    overrideResponse: Partial<DomesticFutureInquireDailyFuopChartPriceResponse> = {}
+  ): DomesticFutureInquireDailyFuopChartPriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output1: {
+        hts_kor_isnm: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prdy_clpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_shrn_iscd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      },
+      output2: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+      ).map(() => ({
+        stck_bsop_date: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_oprc: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_hgpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_lwpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        mod_yn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      })),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticFutureInquireDailyFuopChartPriceResponseKisRestErrorResponseMock =
+  (
+    overrideResponse: Partial<KisRestErrorResponse> = {}
+  ): KisRestErrorResponse => ({
+    ...{
+      rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticFutureInquireDailyFuopChartPriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output1: {
+    hts_kor_isnm: "F 202703",
+    futs_prpr: "402.50",
+    futs_prdy_clpr: "399.50",
+    futs_shrn_iscd: "A01703",
+  },
+  output2: [
+    {
+      stck_bsop_date: "20261224",
+      futs_oprc: "400.00",
+      futs_hgpr: "403.50",
+      futs_lwpr: "399.00",
+      futs_prpr: "402.50",
+      acml_vol: "9815",
+      acml_tr_pbmn: "984000000",
+      mod_yn: "N",
+    },
+    {
+      stck_bsop_date: "20261223",
+      futs_oprc: "399.00",
+      futs_hgpr: "400.50",
+      futs_lwpr: "398.00",
+      futs_prpr: "399.50",
+      acml_vol: "9200",
+      acml_tr_pbmn: "917700000",
+      mod_yn: "N",
+    },
+  ],
+})
+
+export const getDomesticFutureInquireTimeFuopChartPriceResponseDomesticFutureInquireTimeFuopChartPriceResponseMock =
+  (
+    overrideResponse: Partial<DomesticFutureInquireTimeFuopChartPriceResponse> = {}
+  ): DomesticFutureInquireTimeFuopChartPriceResponse => ({
+    ...{
+      rt_cd: "0",
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      output1: {
+        hts_kor_isnm: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prdy_clpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_shrn_iscd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      },
+      output2: Array.from(
+        { length: faker.number.int({ min: 1, max: 10 }) },
+        (_, i) => i + 1
+      ).map(() => ({
+        stck_bsop_date: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        stck_cntg_hour: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_oprc: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_hgpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_lwpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        futs_prpr: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        cntg_vol: faker.string.alpha({ length: { min: 10, max: 20 } }),
+        acml_tr_pbmn: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      })),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticFutureInquireTimeFuopChartPriceResponseKisRestErrorResponseMock =
+  (
+    overrideResponse: Partial<KisRestErrorResponse> = {}
+  ): KisRestErrorResponse => ({
+    ...{
+      rt_cd: faker.helpers.fromRegExp("^(?!0$)[\\s\\S]*$"),
+      msg_cd: faker.string.alpha({ length: { min: 10, max: 20 } }),
+      msg1: faker.string.alpha({ length: { min: 10, max: 20 } }),
+    },
+    ...overrideResponse,
+  })
+
+export const getDomesticFutureInquireTimeFuopChartPriceResponseMock = () => ({
+  rt_cd: "0",
+  msg_cd: "MCA00000",
+  msg1: "정상처리 되었습니다.",
+  output1: {
+    hts_kor_isnm: "F 202703",
+    futs_prpr: "402.50",
+    futs_prdy_clpr: "399.50",
+    futs_shrn_iscd: "A01703",
+  },
+  output2: [
+    {
+      stck_bsop_date: "20261224",
+      stck_cntg_hour: "253000",
+      futs_oprc: "402.00",
+      futs_hgpr: "402.50",
+      futs_lwpr: "402.00",
+      futs_prpr: "402.50",
+      cntg_vol: "5",
+      acml_tr_pbmn: "984000000",
+    },
+    {
+      stck_bsop_date: "20261224",
+      stck_cntg_hour: "240000",
+      futs_oprc: "401.00",
+      futs_hgpr: "401.00",
+      futs_lwpr: "401.00",
+      futs_prpr: "401.00",
+      cntg_vol: "0",
+      acml_tr_pbmn: "970000000",
+    },
+    {
+      stck_bsop_date: "20261224",
+      stck_cntg_hour: "235900",
+      futs_oprc: "400.50",
+      futs_hgpr: "401.00",
+      futs_lwpr: "400.50",
+      futs_prpr: "401.00",
+      cntg_vol: "3",
+      acml_tr_pbmn: "970000000",
+    },
+  ],
+})
+
 export const getAuthTokenMockHandler = (
   overrideResponse?:
     | AuthTokenResponse
@@ -691,6 +1644,270 @@ export const getDomesticStockChkHolidayMockHandler = (
     options
   )
 }
+
+export const getDomesticStockInquireTimeDailyChartPriceMockHandler = (
+  overrideResponse?:
+    | DomesticStockInquireTimeDailyChartPriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<
+            | DomesticStockInquireTimeDailyChartPriceResponse
+            | KisRestErrorResponse
+          >
+        | DomesticStockInquireTimeDailyChartPriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getDomesticStockInquireTimeDailyChartPriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getDomesticStockInquireIndexPriceMockHandler = (
+  overrideResponse?:
+    | DomesticStockInquireIndexPriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<DomesticStockInquireIndexPriceResponse | KisRestErrorResponse>
+        | DomesticStockInquireIndexPriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/domestic-stock/v1/quotations/inquire-index-price",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getDomesticStockInquireIndexPriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getDomesticStockInquireInvestorMockHandler = (
+  overrideResponse?:
+    | DomesticStockInquireInvestorResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<DomesticStockInquireInvestorResponse | KisRestErrorResponse>
+        | DomesticStockInquireInvestorResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/domestic-stock/v1/quotations/inquire-investor",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getDomesticStockInquireInvestorResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getOverseasPriceInquireTimeIndexChartPriceMockHandler = (
+  overrideResponse?:
+    | OverseasPriceInquireTimeIndexChartPriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<
+            | OverseasPriceInquireTimeIndexChartPriceResponse
+            | KisRestErrorResponse
+          >
+        | OverseasPriceInquireTimeIndexChartPriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/overseas-price/v1/quotations/inquire-time-indexchartprice",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getOverseasPriceInquireTimeIndexChartPriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getOverseasStockDailyPriceMockHandler = (
+  overrideResponse?:
+    | OverseasStockDailyPriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<OverseasStockDailyPriceResponse | KisRestErrorResponse>
+        | OverseasStockDailyPriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/overseas-price/v1/quotations/dailyprice",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getOverseasStockDailyPriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getOverseasFutureInquirePriceMockHandler = (
+  overrideResponse?:
+    | OverseasFutureInquirePriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<OverseasFutureInquirePriceResponse | KisRestErrorResponse>
+        | OverseasFutureInquirePriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/overseas-futureoption/v1/quotations/inquire-price",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getOverseasFutureInquirePriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getDomesticFutureInquirePriceMockHandler = (
+  overrideResponse?:
+    | DomesticFutureInquirePriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<DomesticFutureInquirePriceResponse | KisRestErrorResponse>
+        | DomesticFutureInquirePriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/domestic-futureoption/v1/quotations/inquire-price",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getDomesticFutureInquirePriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getDomesticFutureInquireDailyFuopChartPriceMockHandler = (
+  overrideResponse?:
+    | DomesticFutureInquireDailyFuopChartPriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<
+            | DomesticFutureInquireDailyFuopChartPriceResponse
+            | KisRestErrorResponse
+          >
+        | DomesticFutureInquireDailyFuopChartPriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/domestic-futureoption/v1/quotations/inquire-daily-fuopchartprice",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getDomesticFutureInquireDailyFuopChartPriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
+
+export const getDomesticFutureInquireTimeFuopChartPriceMockHandler = (
+  overrideResponse?:
+    | DomesticFutureInquireTimeFuopChartPriceResponse
+    | KisRestErrorResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<
+            | DomesticFutureInquireTimeFuopChartPriceResponse
+            | KisRestErrorResponse
+          >
+        | DomesticFutureInquireTimeFuopChartPriceResponse
+        | KisRestErrorResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/uapi/domestic-futureoption/v1/quotations/inquire-time-fuopchartprice",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getDomesticFutureInquireTimeFuopChartPriceResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
 export const getKisRestApiMock = () => [
   getAuthTokenMockHandler(),
   getAuthWsTokenMockHandler(),
@@ -698,4 +1915,13 @@ export const getKisRestApiMock = () => [
   getDomesticStockInquireDailyItemChartPriceMockHandler(),
   getDomesticStockInquireViStatusMockHandler(),
   getDomesticStockChkHolidayMockHandler(),
+  getDomesticStockInquireTimeDailyChartPriceMockHandler(),
+  getDomesticStockInquireIndexPriceMockHandler(),
+  getDomesticStockInquireInvestorMockHandler(),
+  getOverseasPriceInquireTimeIndexChartPriceMockHandler(),
+  getOverseasStockDailyPriceMockHandler(),
+  getOverseasFutureInquirePriceMockHandler(),
+  getDomesticFutureInquirePriceMockHandler(),
+  getDomesticFutureInquireDailyFuopChartPriceMockHandler(),
+  getDomesticFutureInquireTimeFuopChartPriceMockHandler(),
 ]
