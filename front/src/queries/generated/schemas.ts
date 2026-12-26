@@ -154,6 +154,32 @@ export const PriceDtoSchema = z.object({
 })
 export type PriceDto = z.infer<typeof PriceDtoSchema>
 
+export const InvestorTradingDtoSchema = z.object({
+  date: z
+    .string()
+    .regex(
+      new RegExp(
+        "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+      )
+    ),
+  foreignNetQuantity: z.union([
+    z.number().int().min(-9007199254740991).max(9007199254740991),
+    z.null(),
+  ]),
+  institutionalNetQuantity: z.union([
+    z.number().int().min(-9007199254740991).max(9007199254740991),
+    z.null(),
+  ]),
+})
+export type InvestorTradingDto = z.infer<typeof InvestorTradingDtoSchema>
+
+export const DisclosureDtoSchema = z.object({
+  receiptNo: z.string().min(1),
+  reportName: z.string().min(1),
+  receiptDate: z.string().regex(new RegExp("^\\d{8}$")),
+})
+export type DisclosureDto = z.infer<typeof DisclosureDtoSchema>
+
 export const IntradayCandleDtoSchema = z.object({
   timestamp: z.string(),
   openPrice: z.string().min(1),
@@ -729,6 +755,216 @@ export const PricesControllerPriceResponse504Schema = z.object({
 })
 export type PricesControllerPriceResponse504 = z.infer<
   typeof PricesControllerPriceResponse504Schema
+>
+
+export const InvestorsControllerTradingResponse200Schema = z.object({
+  success: z.literal(true),
+  data: z.array(InvestorTradingDtoSchema),
+  meta: z.record(z.string(), z.unknown()).optional(),
+})
+export type InvestorsControllerTradingResponse200 = z.infer<
+  typeof InvestorsControllerTradingResponse200Schema
+>
+
+export const InvestorsControllerTradingResponse404Schema = z.object({
+  success: z.literal(false),
+  error: z.object({
+    status: z.literal(404),
+    type: z.literal("stock.unsupported"),
+    message: z.string(),
+    data: z.object({
+      symbol: z.string(),
+    }),
+  }),
+})
+export type InvestorsControllerTradingResponse404 = z.infer<
+  typeof InvestorsControllerTradingResponse404Schema
+>
+
+export const InvestorsControllerTradingResponse502Schema = z.union([
+  z.object({
+    success: z.literal(false),
+    error: z.object({
+      status: z.literal(502),
+      type: z.literal("market.provider_unavailable"),
+      message: z.string(),
+      data: z.object({
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+        endpoint: z.string(),
+        upstreamStatus: z.union([
+          z.number().int().min(-9007199254740991).max(9007199254740991),
+          z.null(),
+        ]),
+        upstreamCode: z.union([z.string(), z.null()]),
+      }),
+    }),
+  }),
+  z.object({
+    success: z.literal(false),
+    error: z.object({
+      status: z.literal(502),
+      type: z.literal("market.provider_auth_unavailable"),
+      message: z.string(),
+      data: z.object({
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+        endpoint: z.string(),
+        upstreamStatus: z.union([
+          z.number().int().min(-9007199254740991).max(9007199254740991),
+          z.null(),
+        ]),
+        upstreamCode: z.union([z.string(), z.null()]),
+      }),
+    }),
+  }),
+  z.object({
+    success: z.literal(false),
+    error: z.object({
+      status: z.literal(502),
+      type: z.literal("market.provider_invalid_response"),
+      message: z.string(),
+      data: z.object({
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+        endpoint: z.string(),
+        upstreamStatus: z.union([
+          z.number().int().min(-9007199254740991).max(9007199254740991),
+          z.null(),
+        ]),
+        upstreamCode: z.union([z.string(), z.null()]),
+      }),
+    }),
+  }),
+])
+export type InvestorsControllerTradingResponse502 = z.infer<
+  typeof InvestorsControllerTradingResponse502Schema
+>
+
+export const InvestorsControllerTradingResponse504Schema = z.object({
+  success: z.literal(false),
+  error: z.object({
+    status: z.literal(504),
+    type: z.literal("market.provider_timeout"),
+    message: z.string(),
+    data: z.object({
+      provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+      endpoint: z.string(),
+      upstreamStatus: z.union([
+        z.number().int().min(-9007199254740991).max(9007199254740991),
+        z.null(),
+      ]),
+      upstreamCode: z.union([z.string(), z.null()]),
+    }),
+  }),
+})
+export type InvestorsControllerTradingResponse504 = z.infer<
+  typeof InvestorsControllerTradingResponse504Schema
+>
+
+export const DisclosuresControllerRecentResponse200Schema = z.object({
+  success: z.literal(true),
+  data: z.array(DisclosureDtoSchema),
+  meta: z.record(z.string(), z.unknown()).optional(),
+})
+export type DisclosuresControllerRecentResponse200 = z.infer<
+  typeof DisclosuresControllerRecentResponse200Schema
+>
+
+export const DisclosuresControllerRecentResponse404Schema = z.object({
+  success: z.literal(false),
+  error: z.object({
+    status: z.literal(404),
+    type: z.literal("market.data_not_found"),
+    message: z.string(),
+    data: z.object({
+      provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+      endpoint: z.string(),
+      upstreamStatus: z.union([
+        z.number().int().min(-9007199254740991).max(9007199254740991),
+        z.null(),
+      ]),
+      upstreamCode: z.union([z.string(), z.null()]),
+    }),
+  }),
+})
+export type DisclosuresControllerRecentResponse404 = z.infer<
+  typeof DisclosuresControllerRecentResponse404Schema
+>
+
+export const DisclosuresControllerRecentResponse502Schema = z.union([
+  z.object({
+    success: z.literal(false),
+    error: z.object({
+      status: z.literal(502),
+      type: z.literal("market.provider_unavailable"),
+      message: z.string(),
+      data: z.object({
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+        endpoint: z.string(),
+        upstreamStatus: z.union([
+          z.number().int().min(-9007199254740991).max(9007199254740991),
+          z.null(),
+        ]),
+        upstreamCode: z.union([z.string(), z.null()]),
+      }),
+    }),
+  }),
+  z.object({
+    success: z.literal(false),
+    error: z.object({
+      status: z.literal(502),
+      type: z.literal("market.provider_auth_unavailable"),
+      message: z.string(),
+      data: z.object({
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+        endpoint: z.string(),
+        upstreamStatus: z.union([
+          z.number().int().min(-9007199254740991).max(9007199254740991),
+          z.null(),
+        ]),
+        upstreamCode: z.union([z.string(), z.null()]),
+      }),
+    }),
+  }),
+  z.object({
+    success: z.literal(false),
+    error: z.object({
+      status: z.literal(502),
+      type: z.literal("market.provider_invalid_response"),
+      message: z.string(),
+      data: z.object({
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+        endpoint: z.string(),
+        upstreamStatus: z.union([
+          z.number().int().min(-9007199254740991).max(9007199254740991),
+          z.null(),
+        ]),
+        upstreamCode: z.union([z.string(), z.null()]),
+      }),
+    }),
+  }),
+])
+export type DisclosuresControllerRecentResponse502 = z.infer<
+  typeof DisclosuresControllerRecentResponse502Schema
+>
+
+export const DisclosuresControllerRecentResponse504Schema = z.object({
+  success: z.literal(false),
+  error: z.object({
+    status: z.literal(504),
+    type: z.literal("market.provider_timeout"),
+    message: z.string(),
+    data: z.object({
+      provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
+      endpoint: z.string(),
+      upstreamStatus: z.union([
+        z.number().int().min(-9007199254740991).max(9007199254740991),
+        z.null(),
+      ]),
+      upstreamCode: z.union([z.string(), z.null()]),
+    }),
+  }),
+})
+export type DisclosuresControllerRecentResponse504 = z.infer<
+  typeof DisclosuresControllerRecentResponse504Schema
 >
 
 export const CandlesControllerIntradayResponse200Schema = z.object({
