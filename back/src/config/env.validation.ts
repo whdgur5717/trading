@@ -14,6 +14,8 @@ const envSchema = z.object({
     .default("ws://ops.koreainvestment.com:21000/tryitout"),
   FSC_REST_BASE_URL: z.url().default("https://apis.data.go.kr"),
   OPENDART_REST_BASE_URL: z.url().default("https://opendart.fss.or.kr"),
+  BINANCE_REST_BASE_URL: z.url().default("https://fapi.binance.com"),
+  HYPERLIQUID_REST_BASE_URL: z.url().default("https://api.hyperliquid.xyz"),
   PUBLIC_DATA_SERVICE_KEY: z.string().min(1),
   DART_API_KEY: z.string().min(1),
 })

@@ -9,13 +9,14 @@ import { scenarios as kisScenarios } from "#generated/kis/rest/api.scenarios"
 import { getOpenDARTMock } from "#generated/opendart/rest/api.msw"
 import { scenarios as opendartScenarios } from "#generated/opendart/rest/api.scenarios"
 import { kisOverrides } from "./kis.overrides"
+import { stockOverrides, binanceChartOverride } from "./market.overrides"
 import { scenarioHandlers } from "./scenario.handlers"
 
 export function restHandlers() {
   return [
     ...scenarioHandlers({
       scenarios: kisScenarios,
-      handlers: [...kisOverrides, ...getKisRestApiMock()],
+      handlers: [...kisOverrides, ...stockOverrides, ...getKisRestApiMock()],
     }),
     ...scenarioHandlers({
       scenarios: opendartScenarios,
@@ -31,7 +32,7 @@ export function restHandlers() {
     }),
     ...scenarioHandlers({
       scenarios: binanceScenarios,
-      handlers: getBinanceMock(),
+      handlers: [binanceChartOverride, ...getBinanceMock()],
     }),
   ]
 }

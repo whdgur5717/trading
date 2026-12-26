@@ -399,7 +399,7 @@ export const PricesControllerPriceResponse502Schema = z.union([
       type: z.literal("market.provider_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -416,7 +416,7 @@ export const PricesControllerPriceResponse502Schema = z.union([
       type: z.literal("market.provider_auth_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -433,7 +433,7 @@ export const PricesControllerPriceResponse502Schema = z.union([
       type: z.literal("market.provider_invalid_response"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -455,7 +455,7 @@ export const PricesControllerPriceResponse504Schema = z.object({
     type: z.literal("market.provider_timeout"),
     message: z.string(),
     data: z.object({
-      provider: z.enum(["kis", "fsc", "opendart"]),
+      provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
       endpoint: z.string(),
       upstreamStatus: z.union([
         z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -501,7 +501,7 @@ export const CandlesControllerCandlesResponse502Schema = z.union([
       type: z.literal("market.provider_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -518,7 +518,7 @@ export const CandlesControllerCandlesResponse502Schema = z.union([
       type: z.literal("market.provider_auth_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -535,7 +535,7 @@ export const CandlesControllerCandlesResponse502Schema = z.union([
       type: z.literal("market.provider_invalid_response"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -557,7 +557,7 @@ export const CandlesControllerCandlesResponse504Schema = z.object({
     type: z.literal("market.provider_timeout"),
     message: z.string(),
     data: z.object({
-      provider: z.enum(["kis", "fsc", "opendart"]),
+      provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
       endpoint: z.string(),
       upstreamStatus: z.union([
         z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -617,7 +617,7 @@ export const ReturnsControllerCalculateResponse502Schema = z.union([
       type: z.literal("market.provider_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -634,7 +634,7 @@ export const ReturnsControllerCalculateResponse502Schema = z.union([
       type: z.literal("market.provider_auth_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -651,7 +651,7 @@ export const ReturnsControllerCalculateResponse502Schema = z.union([
       type: z.literal("market.provider_invalid_response"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -673,7 +673,7 @@ export const ReturnsControllerCalculateResponse504Schema = z.object({
     type: z.literal("market.provider_timeout"),
     message: z.string(),
     data: z.object({
-      provider: z.enum(["kis", "fsc", "opendart"]),
+      provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
       endpoint: z.string(),
       upstreamStatus: z.union([
         z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -733,7 +733,7 @@ export const ReturnsControllerChartResponse502Schema = z.union([
       type: z.literal("market.provider_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -750,7 +750,7 @@ export const ReturnsControllerChartResponse502Schema = z.union([
       type: z.literal("market.provider_auth_unavailable"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -767,7 +767,7 @@ export const ReturnsControllerChartResponse502Schema = z.union([
       type: z.literal("market.provider_invalid_response"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -789,7 +789,7 @@ export const ReturnsControllerChartResponse504Schema = z.object({
     type: z.literal("market.provider_timeout"),
     message: z.string(),
     data: z.object({
-      provider: z.enum(["kis", "fsc", "opendart"]),
+      provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
       endpoint: z.string(),
       upstreamStatus: z.union([
         z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -900,7 +900,13 @@ export const ApiErrorDtoSchema = z.union([
         type: z.literal("market.provider_unavailable"),
         message: z.string(),
         data: z.object({
-          provider: z.enum(["kis", "fsc", "opendart"]),
+          provider: z.enum([
+            "kis",
+            "fsc",
+            "opendart",
+            "binance",
+            "hyperliquid",
+          ]),
           endpoint: z.string(),
           upstreamStatus: z.union([
             z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -917,7 +923,13 @@ export const ApiErrorDtoSchema = z.union([
         type: z.literal("market.provider_auth_unavailable"),
         message: z.string(),
         data: z.object({
-          provider: z.enum(["kis", "fsc", "opendart"]),
+          provider: z.enum([
+            "kis",
+            "fsc",
+            "opendart",
+            "binance",
+            "hyperliquid",
+          ]),
           endpoint: z.string(),
           upstreamStatus: z.union([
             z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -934,7 +946,13 @@ export const ApiErrorDtoSchema = z.union([
         type: z.literal("market.provider_invalid_response"),
         message: z.string(),
         data: z.object({
-          provider: z.enum(["kis", "fsc", "opendart"]),
+          provider: z.enum([
+            "kis",
+            "fsc",
+            "opendart",
+            "binance",
+            "hyperliquid",
+          ]),
           endpoint: z.string(),
           upstreamStatus: z.union([
             z.number().int().min(-9007199254740991).max(9007199254740991),
@@ -952,7 +970,7 @@ export const ApiErrorDtoSchema = z.union([
       type: z.literal("market.provider_timeout"),
       message: z.string(),
       data: z.object({
-        provider: z.enum(["kis", "fsc", "opendart"]),
+        provider: z.enum(["kis", "fsc", "opendart", "binance", "hyperliquid"]),
         endpoint: z.string(),
         upstreamStatus: z.union([
           z.number().int().min(-9007199254740991).max(9007199254740991),
