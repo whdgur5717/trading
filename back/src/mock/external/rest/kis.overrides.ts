@@ -1,11 +1,64 @@
+import { strToU8, zipSync } from "fflate"
+import { http, HttpResponse } from "msw"
 import {
+  getOverseasPriceInquireTimeIndexChartPriceMockHandler,
+  getOverseasPriceInquireTimeIndexChartPriceResponseMock,
   getDomesticStockChkHolidayMockHandler,
   getDomesticStockChkHolidayResponseMock,
   getDomesticStockInquireDailyItemChartPriceMockHandler,
   getDomesticStockInquireDailyItemChartPriceResponseMock,
 } from "#generated/kis/rest/api.msw"
+import {
+  nightFutureMaster,
+  nasdaqFutureMaster,
+} from "../../../external/provider/kis/night-future-contract"
+
+export function nightFutureMasterResponse(rows: string[]) {
+  const archive = zipSync({
+    "fo_cme_code.mst": strToU8(rows.join("\r\n")),
+  })
+  return new HttpResponse(Uint8Array.from(archive).buffer)
+}
 
 export const kisOverrides = [
+  getOverseasPriceInquireTimeIndexChartPriceMockHandler(({ request }) => {
+    const symbol = new URL(request.url).searchParams.get("FID_INPUT_ISCD")
+    const response = getOverseasPriceInquireTimeIndexChartPriceResponseMock()
+    if (symbol !== "FX@KRW" && symbol !== "SOX" && symbol !== "USD")
+      return response
+    const [price, previous, rate] =
+      symbol === "SOX"
+        ? ["9831.27", "9662.18", "1.75"]
+        : ["1335.21", "1338.81", "-0.27"]
+    return {
+      ...response,
+      output1: {
+        ...response.output1,
+        stck_shrn_iscd: symbol,
+        ovrs_nmix_prpr: price,
+        ovrs_nmix_prdy_clpr: previous,
+        prdy_ctrt: rate,
+      },
+      output2: response.output2.map((row) => ({ ...row, optn_prpr: price })),
+    }
+  }),
+  http.get(nasdaqFutureMaster.baseUrl + nasdaqFutureMaster.api.path, () => {
+    const row =
+      "NQH27".padEnd(132) +
+      "CME".padEnd(10) +
+      "NQ".padEnd(10) +
+      "003    2   -2".padEnd(65) +
+      "11NN50"
+    return new HttpResponse(
+      Uint8Array.from(zipSync({ "ffcode.mst": strToU8(row) })).buffer
+    )
+  }),
+  http.get(nightFutureMaster.baseUrl + nightFutureMaster.api.path, () =>
+    nightFutureMasterResponse([
+      "1A01703   KR4A01730006F 202703                                 00000.0012001     KOSPI200",
+      "1A01706   KR4A01760003F 202706                                 00000.0022001     KOSPI200",
+    ])
+  ),
   // 고정된 장 운영일 응답을 요청 날짜 기준으로 평일은 개장일, 주말은 휴장일인 응답으로 대체한다.
   getDomesticStockChkHolidayMockHandler(({ request }) => {
     const query = new URL(request.url).searchParams

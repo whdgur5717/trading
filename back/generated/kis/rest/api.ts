@@ -324,6 +324,363 @@ export type DomesticStockChkHolidayResponse = zod.input<
 export type DomesticStockChkHolidayResponseOutput = zod.output<
   typeof DomesticStockChkHolidayResponse
 >
+
+export const DomesticStockInquireTimeDailyChartPriceResponse =
+  /*#__PURE__*/ zod.object({
+    rt_cd: /*#__PURE__*/ zod.literal("0"),
+    msg_cd: /*#__PURE__*/ zod.string(),
+    msg1: /*#__PURE__*/ zod.string(),
+    output1: /*#__PURE__*/ zod.object({
+      prdy_vrss: /*#__PURE__*/ zod.string(),
+      prdy_vrss_sign: /*#__PURE__*/ zod.string(),
+      prdy_ctrt: /*#__PURE__*/ zod.string(),
+      stck_prdy_clpr: /*#__PURE__*/ zod.string(),
+      acml_vol: /*#__PURE__*/ zod.string(),
+      acml_tr_pbmn: /*#__PURE__*/ zod.string(),
+      hts_kor_isnm: /*#__PURE__*/ zod.string(),
+      stck_prpr: /*#__PURE__*/ zod.string(),
+    }),
+    output2: /*#__PURE__*/ zod.array(
+      /*#__PURE__*/ zod.object({
+        stck_bsop_date: /*#__PURE__*/ zod.string(),
+        stck_cntg_hour: /*#__PURE__*/ zod.string(),
+        stck_prpr: /*#__PURE__*/ zod.string(),
+        stck_oprc: /*#__PURE__*/ zod.string(),
+        stck_hgpr: /*#__PURE__*/ zod.string(),
+        stck_lwpr: /*#__PURE__*/ zod.string(),
+        cntg_vol: /*#__PURE__*/ zod.string(),
+        acml_tr_pbmn: /*#__PURE__*/ zod.string(),
+      })
+    ),
+  })
+
+export type DomesticStockInquireTimeDailyChartPriceResponse = zod.input<
+  typeof DomesticStockInquireTimeDailyChartPriceResponse
+>
+export type DomesticStockInquireTimeDailyChartPriceResponseOutput = zod.output<
+  typeof DomesticStockInquireTimeDailyChartPriceResponse
+>
+
+export const DomesticStockInquireIndexPriceResponse = /*#__PURE__*/ zod.object({
+  rt_cd: /*#__PURE__*/ zod.literal("0"),
+  msg_cd: /*#__PURE__*/ zod.string(),
+  msg1: /*#__PURE__*/ zod.string(),
+  output: /*#__PURE__*/ zod.object({
+    bstp_nmix_prpr: /*#__PURE__*/ zod.string(),
+    bstp_nmix_prdy_vrss: /*#__PURE__*/ zod.string(),
+    prdy_vrss_sign: /*#__PURE__*/ zod.string(),
+    bstp_nmix_prdy_ctrt: /*#__PURE__*/ zod.string(),
+    acml_vol: /*#__PURE__*/ zod.string(),
+    prdy_vol: /*#__PURE__*/ zod.string(),
+    acml_tr_pbmn: /*#__PURE__*/ zod.string(),
+    prdy_tr_pbmn: /*#__PURE__*/ zod.string(),
+    bstp_nmix_oprc: /*#__PURE__*/ zod.string(),
+    prdy_nmix_vrss_nmix_oprc: /*#__PURE__*/ zod.string(),
+    oprc_vrss_prpr_sign: /*#__PURE__*/ zod.string(),
+    bstp_nmix_oprc_prdy_ctrt: /*#__PURE__*/ zod.string(),
+    bstp_nmix_hgpr: /*#__PURE__*/ zod.string(),
+    prdy_nmix_vrss_nmix_hgpr: /*#__PURE__*/ zod.string(),
+    hgpr_vrss_prpr_sign: /*#__PURE__*/ zod.string(),
+    bstp_nmix_hgpr_prdy_ctrt: /*#__PURE__*/ zod.string(),
+    bstp_nmix_lwpr: /*#__PURE__*/ zod.string(),
+    prdy_clpr_vrss_lwpr: /*#__PURE__*/ zod.string(),
+    lwpr_vrss_prpr_sign: /*#__PURE__*/ zod.string(),
+    prdy_clpr_vrss_lwpr_rate: /*#__PURE__*/ zod.string(),
+    ascn_issu_cnt: /*#__PURE__*/ zod.string(),
+    uplm_issu_cnt: /*#__PURE__*/ zod.string(),
+    stnr_issu_cnt: /*#__PURE__*/ zod.string(),
+    down_issu_cnt: /*#__PURE__*/ zod.string(),
+    lslm_issu_cnt: /*#__PURE__*/ zod.string(),
+    dryy_bstp_nmix_hgpr: /*#__PURE__*/ zod.string(),
+    dryy_hgpr_vrss_prpr_rate: /*#__PURE__*/ zod.string(),
+    dryy_bstp_nmix_hgpr_date: /*#__PURE__*/ zod.string(),
+    dryy_bstp_nmix_lwpr: /*#__PURE__*/ zod.string(),
+    dryy_lwpr_vrss_prpr_rate: /*#__PURE__*/ zod.string(),
+    dryy_bstp_nmix_lwpr_date: /*#__PURE__*/ zod.string(),
+    total_askp_rsqn: /*#__PURE__*/ zod.string(),
+    total_bidp_rsqn: /*#__PURE__*/ zod.string(),
+    seln_rsqn_rate: /*#__PURE__*/ zod.string(),
+    shnu_rsqn_rate: /*#__PURE__*/ zod.string(),
+    ntby_rsqn: /*#__PURE__*/ zod.string(),
+  }),
+})
+
+export type DomesticStockInquireIndexPriceResponse = zod.input<
+  typeof DomesticStockInquireIndexPriceResponse
+>
+export type DomesticStockInquireIndexPriceResponseOutput = zod.output<
+  typeof DomesticStockInquireIndexPriceResponse
+>
+
+export const DomesticStockInquireInvestorResponse = /*#__PURE__*/ zod.object({
+  rt_cd: /*#__PURE__*/ zod.literal("0"),
+  msg_cd: /*#__PURE__*/ zod.string(),
+  msg1: /*#__PURE__*/ zod.string(),
+  output: /*#__PURE__*/ zod.array(
+    /*#__PURE__*/ zod.object({
+      stck_bsop_date: /*#__PURE__*/ zod.string(),
+      stck_clpr: /*#__PURE__*/ zod.string(),
+      prdy_vrss: /*#__PURE__*/ zod.string(),
+      prdy_vrss_sign: /*#__PURE__*/ zod.string(),
+      prsn_ntby_qty: /*#__PURE__*/ zod.string(),
+      frgn_ntby_qty: /*#__PURE__*/ zod.string(),
+      orgn_ntby_qty: /*#__PURE__*/ zod.string(),
+      prsn_ntby_tr_pbmn: /*#__PURE__*/ zod.string(),
+      frgn_ntby_tr_pbmn: /*#__PURE__*/ zod.string(),
+      orgn_ntby_tr_pbmn: /*#__PURE__*/ zod.string(),
+      prsn_shnu_vol: /*#__PURE__*/ zod.string(),
+      frgn_shnu_vol: /*#__PURE__*/ zod.string(),
+      orgn_shnu_vol: /*#__PURE__*/ zod.string(),
+      prsn_shnu_tr_pbmn: /*#__PURE__*/ zod.string(),
+      frgn_shnu_tr_pbmn: /*#__PURE__*/ zod.string(),
+      orgn_shnu_tr_pbmn: /*#__PURE__*/ zod.string(),
+      prsn_seln_vol: /*#__PURE__*/ zod.string(),
+      frgn_seln_vol: /*#__PURE__*/ zod.string(),
+      orgn_seln_vol: /*#__PURE__*/ zod.string(),
+      prsn_seln_tr_pbmn: /*#__PURE__*/ zod.string(),
+      frgn_seln_tr_pbmn: /*#__PURE__*/ zod.string(),
+      orgn_seln_tr_pbmn: /*#__PURE__*/ zod.string(),
+    })
+  ),
+})
+
+export type DomesticStockInquireInvestorResponse = zod.input<
+  typeof DomesticStockInquireInvestorResponse
+>
+export type DomesticStockInquireInvestorResponseOutput = zod.output<
+  typeof DomesticStockInquireInvestorResponse
+>
+
+export const OverseasPriceInquireTimeIndexChartPriceResponse =
+  /*#__PURE__*/ zod.object({
+    rt_cd: /*#__PURE__*/ zod.literal("0"),
+    msg_cd: /*#__PURE__*/ zod.string(),
+    msg1: /*#__PURE__*/ zod.string(),
+    output1: /*#__PURE__*/ zod.object({
+      ovrs_nmix_prdy_vrss: /*#__PURE__*/ zod.string(),
+      prdy_vrss_sign: /*#__PURE__*/ zod.string(),
+      hts_kor_isnm: /*#__PURE__*/ zod.string(),
+      prdy_ctrt: /*#__PURE__*/ zod.string(),
+      ovrs_nmix_prdy_clpr: /*#__PURE__*/ zod.string(),
+      acml_vol: /*#__PURE__*/ zod.string(),
+      ovrs_nmix_prpr: /*#__PURE__*/ zod.string(),
+      stck_shrn_iscd: /*#__PURE__*/ zod.string(),
+      ovrs_prod_oprc: /*#__PURE__*/ zod.string(),
+      ovrs_prod_hgpr: /*#__PURE__*/ zod.string(),
+      ovrs_prod_lwpr: /*#__PURE__*/ zod.string(),
+    }),
+    output2: /*#__PURE__*/ zod.array(
+      /*#__PURE__*/ zod.object({
+        stck_bsop_date: /*#__PURE__*/ zod.string(),
+        stck_cntg_hour: /*#__PURE__*/ zod.string(),
+        optn_prpr: /*#__PURE__*/ zod.string(),
+        optn_oprc: /*#__PURE__*/ zod.string(),
+        optn_hgpr: /*#__PURE__*/ zod.string(),
+        optn_lwpr: /*#__PURE__*/ zod.string(),
+        cntg_vol: /*#__PURE__*/ zod.string(),
+      })
+    ),
+  })
+
+export type OverseasPriceInquireTimeIndexChartPriceResponse = zod.input<
+  typeof OverseasPriceInquireTimeIndexChartPriceResponse
+>
+export type OverseasPriceInquireTimeIndexChartPriceResponseOutput = zod.output<
+  typeof OverseasPriceInquireTimeIndexChartPriceResponse
+>
+
+export const OverseasStockDailyPriceResponse = /*#__PURE__*/ zod.object({
+  rt_cd: /*#__PURE__*/ zod.literal("0"),
+  msg_cd: /*#__PURE__*/ zod.string(),
+  msg1: /*#__PURE__*/ zod.string(),
+  output1: /*#__PURE__*/ zod.object({
+    rsym: /*#__PURE__*/ zod.string(),
+    zdiv: /*#__PURE__*/ zod.string(),
+    nrec: /*#__PURE__*/ zod.string(),
+  }),
+  output2: /*#__PURE__*/ zod.array(
+    /*#__PURE__*/ zod.object({
+      xymd: /*#__PURE__*/ zod.string(),
+      clos: /*#__PURE__*/ zod.string(),
+      sign: /*#__PURE__*/ zod.string(),
+      diff: /*#__PURE__*/ zod.string(),
+      rate: /*#__PURE__*/ zod.string(),
+      open: /*#__PURE__*/ zod.string(),
+      high: /*#__PURE__*/ zod.string(),
+      low: /*#__PURE__*/ zod.string(),
+      tvol: /*#__PURE__*/ zod.string(),
+      tamt: /*#__PURE__*/ zod.string(),
+      pbid: /*#__PURE__*/ zod.string(),
+      vbid: /*#__PURE__*/ zod.string(),
+      pask: /*#__PURE__*/ zod.string(),
+      vask: /*#__PURE__*/ zod.string(),
+    })
+  ),
+})
+
+export type OverseasStockDailyPriceResponse = zod.input<
+  typeof OverseasStockDailyPriceResponse
+>
+export type OverseasStockDailyPriceResponseOutput = zod.output<
+  typeof OverseasStockDailyPriceResponse
+>
+
+export const OverseasFutureInquirePriceResponse = /*#__PURE__*/ zod.object({
+  rt_cd: /*#__PURE__*/ zod.literal("0"),
+  msg_cd: /*#__PURE__*/ zod.string(),
+  msg1: /*#__PURE__*/ zod.string(),
+  output1: /*#__PURE__*/ zod.optional(
+    /*#__PURE__*/ zod.object({
+      proc_date: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      high_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      proc_time: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      open_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      trst_mgn: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      low_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      last_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      vol: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      prev_diff_flag: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      prev_diff_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      prev_diff_rate: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      bid_qntt: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      bid_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      ask_qntt: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      ask_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      prev_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      exch_cd: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      crc_cd: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      trd_fr_date: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      expr_date: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      trd_to_date: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      remn_cnt: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      last_qntt: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      tot_ask_qntt: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      tot_bid_qntt: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      tick_size: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      open_date: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      open_time: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      close_date: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      close_time: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      sbsnsdate: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+      sttl_price: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+    })
+  ),
+})
+
+export type OverseasFutureInquirePriceResponse = zod.input<
+  typeof OverseasFutureInquirePriceResponse
+>
+export type OverseasFutureInquirePriceResponseOutput = zod.output<
+  typeof OverseasFutureInquirePriceResponse
+>
+
+export const DomesticFutureInquirePriceResponse = /*#__PURE__*/ zod.object({
+  rt_cd: /*#__PURE__*/ zod.literal("0"),
+  msg_cd: /*#__PURE__*/ zod.string(),
+  msg1: /*#__PURE__*/ zod.string(),
+  output1: /*#__PURE__*/ zod.object({
+    hts_kor_isnm: /*#__PURE__*/ zod.string(),
+    futs_prpr: /*#__PURE__*/ zod.string(),
+    futs_prdy_clpr: /*#__PURE__*/ zod.string(),
+    futs_prdy_vrss: /*#__PURE__*/ zod.string(),
+    prdy_vrss_sign: /*#__PURE__*/ zod.string(),
+    futs_prdy_ctrt: /*#__PURE__*/ zod.string(),
+    futs_sdpr: /*#__PURE__*/ zod.string(),
+    futs_last_tr_date: /*#__PURE__*/ zod.string(),
+    acml_vol: /*#__PURE__*/ zod.string(),
+  }),
+  output2: /*#__PURE__*/ zod.optional(
+    /*#__PURE__*/ zod.object({
+      bstp_cls_code: /*#__PURE__*/ zod.string(),
+      hts_kor_isnm: /*#__PURE__*/ zod.string(),
+      bstp_nmix_prpr: /*#__PURE__*/ zod.string(),
+      prdy_vrss_sign: /*#__PURE__*/ zod.string(),
+      bstp_nmix_prdy_vrss: /*#__PURE__*/ zod.string(),
+      bstp_nmix_prdy_ctrt: /*#__PURE__*/ zod.string(),
+    })
+  ),
+  output3: /*#__PURE__*/ zod.optional(
+    /*#__PURE__*/ zod.object({
+      bstp_cls_code: /*#__PURE__*/ zod.string(),
+      hts_kor_isnm: /*#__PURE__*/ zod.string(),
+      bstp_nmix_prpr: /*#__PURE__*/ zod.string(),
+      prdy_vrss_sign: /*#__PURE__*/ zod.string(),
+      bstp_nmix_prdy_vrss: /*#__PURE__*/ zod.string(),
+      bstp_nmix_prdy_ctrt: /*#__PURE__*/ zod.string(),
+    })
+  ),
+})
+
+export type DomesticFutureInquirePriceResponse = zod.input<
+  typeof DomesticFutureInquirePriceResponse
+>
+export type DomesticFutureInquirePriceResponseOutput = zod.output<
+  typeof DomesticFutureInquirePriceResponse
+>
+
+export const DomesticFutureInquireDailyFuopChartPriceResponse =
+  /*#__PURE__*/ zod.object({
+    rt_cd: /*#__PURE__*/ zod.literal("0"),
+    msg_cd: /*#__PURE__*/ zod.string(),
+    msg1: /*#__PURE__*/ zod.string(),
+    output1: /*#__PURE__*/ zod.object({
+      hts_kor_isnm: /*#__PURE__*/ zod.string(),
+      futs_prpr: /*#__PURE__*/ zod.string(),
+      futs_prdy_clpr: /*#__PURE__*/ zod.string(),
+      futs_shrn_iscd: /*#__PURE__*/ zod.string(),
+    }),
+    output2: /*#__PURE__*/ zod.array(
+      /*#__PURE__*/ zod.object({
+        stck_bsop_date: /*#__PURE__*/ zod.string(),
+        futs_oprc: /*#__PURE__*/ zod.string(),
+        futs_hgpr: /*#__PURE__*/ zod.string(),
+        futs_lwpr: /*#__PURE__*/ zod.string(),
+        futs_prpr: /*#__PURE__*/ zod.string(),
+        acml_vol: /*#__PURE__*/ zod.string(),
+        acml_tr_pbmn: /*#__PURE__*/ zod.string(),
+        mod_yn: /*#__PURE__*/ zod.string(),
+      })
+    ),
+  })
+
+export type DomesticFutureInquireDailyFuopChartPriceResponse = zod.input<
+  typeof DomesticFutureInquireDailyFuopChartPriceResponse
+>
+export type DomesticFutureInquireDailyFuopChartPriceResponseOutput = zod.output<
+  typeof DomesticFutureInquireDailyFuopChartPriceResponse
+>
+
+export const DomesticFutureInquireTimeFuopChartPriceResponse =
+  /*#__PURE__*/ zod.object({
+    rt_cd: /*#__PURE__*/ zod.literal("0"),
+    msg_cd: /*#__PURE__*/ zod.string(),
+    msg1: /*#__PURE__*/ zod.string(),
+    output1: /*#__PURE__*/ zod.object({
+      hts_kor_isnm: /*#__PURE__*/ zod.string(),
+      futs_prpr: /*#__PURE__*/ zod.string(),
+      futs_prdy_clpr: /*#__PURE__*/ zod.string(),
+      futs_shrn_iscd: /*#__PURE__*/ zod.string(),
+    }),
+    output2: /*#__PURE__*/ zod.array(
+      /*#__PURE__*/ zod.object({
+        stck_bsop_date: /*#__PURE__*/ zod.string(),
+        stck_cntg_hour: /*#__PURE__*/ zod.string(),
+        futs_oprc: /*#__PURE__*/ zod.string(),
+        futs_hgpr: /*#__PURE__*/ zod.string(),
+        futs_lwpr: /*#__PURE__*/ zod.string(),
+        futs_prpr: /*#__PURE__*/ zod.string(),
+        cntg_vol: /*#__PURE__*/ zod.string(),
+        acml_tr_pbmn: /*#__PURE__*/ zod.string(),
+      })
+    ),
+  })
+
+export type DomesticFutureInquireTimeFuopChartPriceResponse = zod.input<
+  typeof DomesticFutureInquireTimeFuopChartPriceResponse
+>
+export type DomesticFutureInquireTimeFuopChartPriceResponseOutput = zod.output<
+  typeof DomesticFutureInquireTimeFuopChartPriceResponse
+>
 /**
  * @summary 접근토큰발급
  */
@@ -478,6 +835,338 @@ export const DomesticStockChkHoliday200Response = /*#__PURE__*/ zod.union([
 
 export const DomesticStockChkHolidayDefaultResponse = KisRestErrorResponse
 
+/**
+ * @summary 주식일별분봉조회
+ */
+
+export const domesticStockInquireTimeDailyChartPriceQueryFIDINPUTHOUR1RegExp =
+  new RegExp("^[0-9]{6}$")
+export const domesticStockInquireTimeDailyChartPriceQueryFIDINPUTDATE1RegExp =
+  new RegExp("^[0-9]{8}$")
+
+export const DomesticStockInquireTimeDailyChartPriceQueryParams =
+  /*#__PURE__*/ zod.object({
+    FID_COND_MRKT_DIV_CODE: /*#__PURE__*/ zod.enum(["J", "NX", "UN"]),
+    FID_INPUT_ISCD: /*#__PURE__*/ zod
+      .string()
+      .check(/*#__PURE__*/ zod.minLength(1)),
+    FID_INPUT_HOUR_1: /*#__PURE__*/ zod
+      .string()
+      .check(
+        /*#__PURE__*/ zod.regex(
+          domesticStockInquireTimeDailyChartPriceQueryFIDINPUTHOUR1RegExp
+        )
+      ),
+    FID_INPUT_DATE_1: /*#__PURE__*/ zod
+      .string()
+      .check(
+        /*#__PURE__*/ zod.regex(
+          domesticStockInquireTimeDailyChartPriceQueryFIDINPUTDATE1RegExp
+        )
+      ),
+    FID_PW_DATA_INCU_YN: /*#__PURE__*/ zod.enum(["Y", "N"]),
+    FID_FAKE_TICK_INCU_YN: /*#__PURE__*/ zod.literal(""),
+  })
+
+export const DomesticStockInquireTimeDailyChartPriceHeader =
+  /*#__PURE__*/ zod.object({
+    tr_id: /*#__PURE__*/ zod.literal("FHKST03010230"),
+    custtype: /*#__PURE__*/ zod.literal("P"),
+    tr_cont: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+  })
+
+export const DomesticStockInquireTimeDailyChartPrice200Response =
+  /*#__PURE__*/ zod.union([
+    DomesticStockInquireTimeDailyChartPriceResponse,
+    KisRestErrorResponse,
+  ])
+
+export const DomesticStockInquireTimeDailyChartPriceDefaultResponse =
+  KisRestErrorResponse
+
+/**
+ * @summary 국내업종 현재지수
+ */
+
+export const DomesticStockInquireIndexPriceQueryParams =
+  /*#__PURE__*/ zod.object({
+    FID_COND_MRKT_DIV_CODE: /*#__PURE__*/ zod.literal("U"),
+    FID_INPUT_ISCD: /*#__PURE__*/ zod
+      .string()
+      .check(/*#__PURE__*/ zod.minLength(1)),
+  })
+
+export const DomesticStockInquireIndexPriceHeader = /*#__PURE__*/ zod.object({
+  tr_id: /*#__PURE__*/ zod.literal("FHPUP02100000"),
+  custtype: /*#__PURE__*/ zod.literal("P"),
+})
+
+export const DomesticStockInquireIndexPrice200Response =
+  /*#__PURE__*/ zod.union([
+    DomesticStockInquireIndexPriceResponse,
+    KisRestErrorResponse,
+  ])
+
+export const DomesticStockInquireIndexPriceDefaultResponse =
+  KisRestErrorResponse
+
+/**
+ * @summary 주식현재가 투자자
+ */
+
+export const DomesticStockInquireInvestorQueryParams = /*#__PURE__*/ zod.object(
+  {
+    FID_COND_MRKT_DIV_CODE: /*#__PURE__*/ zod.enum(["J", "NX", "UN"]),
+    FID_INPUT_ISCD: /*#__PURE__*/ zod
+      .string()
+      .check(/*#__PURE__*/ zod.minLength(1)),
+  }
+)
+
+export const DomesticStockInquireInvestorHeader = /*#__PURE__*/ zod.object({
+  tr_id: /*#__PURE__*/ zod.literal("FHKST01010900"),
+  custtype: /*#__PURE__*/ zod.literal("P"),
+})
+
+export const DomesticStockInquireInvestor200Response = /*#__PURE__*/ zod.union([
+  DomesticStockInquireInvestorResponse,
+  KisRestErrorResponse,
+])
+
+export const DomesticStockInquireInvestorDefaultResponse = KisRestErrorResponse
+
+/**
+ * @summary 해외지수분봉조회
+ */
+
+export const OverseasPriceInquireTimeIndexChartPriceQueryParams =
+  /*#__PURE__*/ zod.object({
+    FID_COND_MRKT_DIV_CODE: /*#__PURE__*/ zod.enum(["N", "X", "KX"]),
+    FID_INPUT_ISCD: /*#__PURE__*/ zod
+      .string()
+      .check(/*#__PURE__*/ zod.minLength(1)),
+    FID_HOUR_CLS_CODE: /*#__PURE__*/ zod.enum(["0", "1"]),
+    FID_PW_DATA_INCU_YN: /*#__PURE__*/ zod.enum(["Y", "N"]),
+  })
+
+export const OverseasPriceInquireTimeIndexChartPriceHeader =
+  /*#__PURE__*/ zod.object({
+    tr_id: /*#__PURE__*/ zod.literal("FHKST03030200"),
+    custtype: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.literal("P")),
+  })
+
+export const OverseasPriceInquireTimeIndexChartPrice200Response =
+  /*#__PURE__*/ zod.union([
+    OverseasPriceInquireTimeIndexChartPriceResponse,
+    KisRestErrorResponse,
+  ])
+
+export const OverseasPriceInquireTimeIndexChartPriceDefaultResponse =
+  KisRestErrorResponse
+
+/**
+ * @summary 해외주식 기간별시세
+ */
+
+export const overseasStockDailyPriceQueryBYMDRegExp = new RegExp(
+  "^([0-9]{8})?$"
+)
+
+export const OverseasStockDailyPriceQueryParams = /*#__PURE__*/ zod.object({
+  AUTH: /*#__PURE__*/ zod.literal(""),
+  EXCD: /*#__PURE__*/ zod.enum([
+    "HKS",
+    "NYS",
+    "NAS",
+    "AMS",
+    "TSE",
+    "SHS",
+    "SZS",
+    "SHI",
+    "SZI",
+    "HSX",
+    "HNX",
+  ]),
+  SYMB: /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.minLength(1)),
+  GUBN: /*#__PURE__*/ zod.enum(["0", "1", "2"]),
+  BYMD: /*#__PURE__*/ zod
+    .string()
+    .check(/*#__PURE__*/ zod.regex(overseasStockDailyPriceQueryBYMDRegExp)),
+  MODP: /*#__PURE__*/ zod.enum(["0", "1"]),
+  KEYB: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.string()),
+})
+
+export const OverseasStockDailyPriceHeader = /*#__PURE__*/ zod.object({
+  tr_id: /*#__PURE__*/ zod.literal("HHDFS76240000"),
+  custtype: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.literal("P")),
+})
+
+export const OverseasStockDailyPrice200Response = /*#__PURE__*/ zod.union([
+  OverseasStockDailyPriceResponse,
+  KisRestErrorResponse,
+])
+
+export const OverseasStockDailyPriceDefaultResponse = KisRestErrorResponse
+
+/**
+ * @summary 해외선물종목현재가
+ */
+
+export const OverseasFutureInquirePriceQueryParams = /*#__PURE__*/ zod.object({
+  SRS_CD: /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.minLength(1)),
+})
+
+export const OverseasFutureInquirePriceHeader = /*#__PURE__*/ zod.object({
+  tr_id: /*#__PURE__*/ zod.literal("HHDFC55010000"),
+  custtype: /*#__PURE__*/ zod.literal("P"),
+})
+
+export const OverseasFutureInquirePrice200Response = /*#__PURE__*/ zod.union([
+  OverseasFutureInquirePriceResponse,
+  KisRestErrorResponse,
+])
+
+export const OverseasFutureInquirePriceDefaultResponse = KisRestErrorResponse
+
+/**
+ * @summary 선물옵션 시세
+ */
+
+export const DomesticFutureInquirePriceQueryParams = /*#__PURE__*/ zod.object({
+  FID_COND_MRKT_DIV_CODE: /*#__PURE__*/ zod
+    .enum(["F", "O", "JF", "JO", "CF", "CM", "EU"])
+    .check(/*#__PURE__*/ zod.describe("CM은 야간선물, EU는 야간옵션")),
+  FID_INPUT_ISCD: /*#__PURE__*/ zod
+    .string()
+    .check(/*#__PURE__*/ zod.minLength(1)),
+})
+
+export const DomesticFutureInquirePriceHeader = /*#__PURE__*/ zod.object({
+  tr_id: /*#__PURE__*/ zod.literal("FHMIF10000000"),
+  custtype: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.literal("P")),
+})
+
+export const DomesticFutureInquirePrice200Response = /*#__PURE__*/ zod.union([
+  DomesticFutureInquirePriceResponse,
+  KisRestErrorResponse,
+])
+
+export const DomesticFutureInquirePriceDefaultResponse = KisRestErrorResponse
+
+/**
+ * @summary 선물옵션기간별시세(일/주/월/년)
+ */
+
+export const domesticFutureInquireDailyFuopChartPriceQueryFIDINPUTDATE1RegExp =
+  new RegExp("^[0-9]{8}$")
+export const domesticFutureInquireDailyFuopChartPriceQueryFIDINPUTDATE2RegExp =
+  new RegExp("^[0-9]{8}$")
+
+export const DomesticFutureInquireDailyFuopChartPriceQueryParams =
+  /*#__PURE__*/ zod.object({
+    FID_COND_MRKT_DIV_CODE: /*#__PURE__*/ zod
+      .enum(["F", "O", "JF", "JO", "CF", "CM", "EU"])
+      .check(/*#__PURE__*/ zod.describe("CM은 야간선물, EU는 야간옵션")),
+    FID_INPUT_ISCD: /*#__PURE__*/ zod
+      .string()
+      .check(/*#__PURE__*/ zod.minLength(1)),
+    FID_INPUT_DATE_1: /*#__PURE__*/ zod
+      .string()
+      .check(
+        /*#__PURE__*/ zod.regex(
+          domesticFutureInquireDailyFuopChartPriceQueryFIDINPUTDATE1RegExp
+        )
+      ),
+    FID_INPUT_DATE_2: /*#__PURE__*/ zod
+      .string()
+      .check(
+        /*#__PURE__*/ zod.regex(
+          domesticFutureInquireDailyFuopChartPriceQueryFIDINPUTDATE2RegExp
+        )
+      ),
+    FID_PERIOD_DIV_CODE: /*#__PURE__*/ zod.enum(["D", "W", "M", "Y"]),
+  })
+
+export const DomesticFutureInquireDailyFuopChartPriceHeader =
+  /*#__PURE__*/ zod.object({
+    tr_id: /*#__PURE__*/ zod.literal("FHKIF03020100"),
+    custtype: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.literal("P")),
+  })
+
+export const DomesticFutureInquireDailyFuopChartPrice200Response =
+  /*#__PURE__*/ zod.union([
+    DomesticFutureInquireDailyFuopChartPriceResponse,
+    KisRestErrorResponse,
+  ])
+
+export const DomesticFutureInquireDailyFuopChartPriceDefaultResponse =
+  KisRestErrorResponse
+
+/**
+ * @summary 선물옵션 분봉조회
+ */
+
+export const domesticFutureInquireTimeFuopChartPriceQueryFIDHOURCLSCODERegExp =
+  new RegExp("^[0-9]+$")
+export const domesticFutureInquireTimeFuopChartPriceQueryFIDINPUTDATE1RegExp =
+  new RegExp("^([0-9]{8})?$")
+export const domesticFutureInquireTimeFuopChartPriceQueryFIDINPUTHOUR1RegExp =
+  new RegExp("^([0-9]{6})?$")
+
+export const DomesticFutureInquireTimeFuopChartPriceQueryParams =
+  /*#__PURE__*/ zod.object({
+    FID_COND_MRKT_DIV_CODE: /*#__PURE__*/ zod
+      .enum(["F", "O", "JF", "JO", "CF", "CM", "EU"])
+      .check(/*#__PURE__*/ zod.describe("CM은 야간선물, EU는 야간옵션")),
+    FID_INPUT_ISCD: /*#__PURE__*/ zod
+      .string()
+      .check(/*#__PURE__*/ zod.minLength(1)),
+    FID_HOUR_CLS_CODE: /*#__PURE__*/ zod
+      .string()
+      .check(
+        /*#__PURE__*/ zod.regex(
+          domesticFutureInquireTimeFuopChartPriceQueryFIDHOURCLSCODERegExp
+        )
+      )
+      .check(/*#__PURE__*/ zod.describe("초 단위로 지정하는 봉 간격")),
+    FID_PW_DATA_INCU_YN: /*#__PURE__*/ zod.enum(["Y", "N"]),
+    FID_FAKE_TICK_INCU_YN: /*#__PURE__*/ zod.literal("N"),
+    FID_INPUT_DATE_1: /*#__PURE__*/ zod
+      .string()
+      .check(
+        /*#__PURE__*/ zod.regex(
+          domesticFutureInquireTimeFuopChartPriceQueryFIDINPUTDATE1RegExp
+        )
+      ),
+    FID_INPUT_HOUR_1: /*#__PURE__*/ zod
+      .string()
+      .check(
+        /*#__PURE__*/ zod.regex(
+          domesticFutureInquireTimeFuopChartPriceQueryFIDINPUTHOUR1RegExp
+        )
+      )
+      .check(
+        /*#__PURE__*/ zod.describe(
+          "야간선물과 야간옵션은 자정 이후 시각에 24시간을 더해 입력한다."
+        )
+      ),
+  })
+
+export const DomesticFutureInquireTimeFuopChartPriceHeader =
+  /*#__PURE__*/ zod.object({
+    tr_id: /*#__PURE__*/ zod.literal("FHKIF03020200"),
+    custtype: /*#__PURE__*/ zod.literal("P"),
+  })
+
+export const DomesticFutureInquireTimeFuopChartPrice200Response =
+  /*#__PURE__*/ zod.union([
+    DomesticFutureInquireTimeFuopChartPriceResponse,
+    KisRestErrorResponse,
+  ])
+
+export const DomesticFutureInquireTimeFuopChartPriceDefaultResponse =
+  KisRestErrorResponse
+
 const authTokenContract = {
   method: "post",
   path: "/oauth2/tokenP",
@@ -602,6 +1291,209 @@ const domesticStockChkHolidayContract = {
   },
 } as const
 
+const domesticStockInquireTimeDailyChartPriceContract = {
+  method: "get",
+  path: "/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",
+  request: {
+    query: DomesticStockInquireTimeDailyChartPriceQueryParams,
+    headers: DomesticStockInquireTimeDailyChartPriceHeader,
+    fixedHeaders: {
+      tr_id: "FHKST03010230",
+      custtype: "P",
+    },
+  },
+  responses: {
+    "200": {
+      schema: DomesticStockInquireTimeDailyChartPrice200Response,
+      success: DomesticStockInquireTimeDailyChartPriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: DomesticStockInquireTimeDailyChartPriceDefaultResponse,
+    },
+  },
+} as const
+
+const domesticStockInquireIndexPriceContract = {
+  method: "get",
+  path: "/uapi/domestic-stock/v1/quotations/inquire-index-price",
+  request: {
+    query: DomesticStockInquireIndexPriceQueryParams,
+    headers: DomesticStockInquireIndexPriceHeader,
+    fixedHeaders: {
+      tr_id: "FHPUP02100000",
+      custtype: "P",
+    },
+  },
+  responses: {
+    "200": {
+      schema: DomesticStockInquireIndexPrice200Response,
+      success: DomesticStockInquireIndexPriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: DomesticStockInquireIndexPriceDefaultResponse,
+    },
+  },
+} as const
+
+const domesticStockInquireInvestorContract = {
+  method: "get",
+  path: "/uapi/domestic-stock/v1/quotations/inquire-investor",
+  request: {
+    query: DomesticStockInquireInvestorQueryParams,
+    headers: DomesticStockInquireInvestorHeader,
+    fixedHeaders: {
+      tr_id: "FHKST01010900",
+      custtype: "P",
+    },
+  },
+  responses: {
+    "200": {
+      schema: DomesticStockInquireInvestor200Response,
+      success: DomesticStockInquireInvestorResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: DomesticStockInquireInvestorDefaultResponse,
+    },
+  },
+} as const
+
+const overseasPriceInquireTimeIndexChartPriceContract = {
+  method: "get",
+  path: "/uapi/overseas-price/v1/quotations/inquire-time-indexchartprice",
+  request: {
+    query: OverseasPriceInquireTimeIndexChartPriceQueryParams,
+    headers: OverseasPriceInquireTimeIndexChartPriceHeader,
+    fixedHeaders: {
+      tr_id: "FHKST03030200",
+    },
+  },
+  responses: {
+    "200": {
+      schema: OverseasPriceInquireTimeIndexChartPrice200Response,
+      success: OverseasPriceInquireTimeIndexChartPriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: OverseasPriceInquireTimeIndexChartPriceDefaultResponse,
+    },
+  },
+} as const
+
+const overseasStockDailyPriceContract = {
+  method: "get",
+  path: "/uapi/overseas-price/v1/quotations/dailyprice",
+  request: {
+    query: OverseasStockDailyPriceQueryParams,
+    headers: OverseasStockDailyPriceHeader,
+    fixedHeaders: {
+      tr_id: "HHDFS76240000",
+    },
+  },
+  responses: {
+    "200": {
+      schema: OverseasStockDailyPrice200Response,
+      success: OverseasStockDailyPriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: OverseasStockDailyPriceDefaultResponse,
+    },
+  },
+} as const
+
+const overseasFutureInquirePriceContract = {
+  method: "get",
+  path: "/uapi/overseas-futureoption/v1/quotations/inquire-price",
+  request: {
+    query: OverseasFutureInquirePriceQueryParams,
+    headers: OverseasFutureInquirePriceHeader,
+    fixedHeaders: {
+      tr_id: "HHDFC55010000",
+      custtype: "P",
+    },
+  },
+  responses: {
+    "200": {
+      schema: OverseasFutureInquirePrice200Response,
+      success: OverseasFutureInquirePriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: OverseasFutureInquirePriceDefaultResponse,
+    },
+  },
+} as const
+
+const domesticFutureInquirePriceContract = {
+  method: "get",
+  path: "/uapi/domestic-futureoption/v1/quotations/inquire-price",
+  request: {
+    query: DomesticFutureInquirePriceQueryParams,
+    headers: DomesticFutureInquirePriceHeader,
+    fixedHeaders: {
+      tr_id: "FHMIF10000000",
+    },
+  },
+  responses: {
+    "200": {
+      schema: DomesticFutureInquirePrice200Response,
+      success: DomesticFutureInquirePriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: DomesticFutureInquirePriceDefaultResponse,
+    },
+  },
+} as const
+
+const domesticFutureInquireDailyFuopChartPriceContract = {
+  method: "get",
+  path: "/uapi/domestic-futureoption/v1/quotations/inquire-daily-fuopchartprice",
+  request: {
+    query: DomesticFutureInquireDailyFuopChartPriceQueryParams,
+    headers: DomesticFutureInquireDailyFuopChartPriceHeader,
+    fixedHeaders: {
+      tr_id: "FHKIF03020100",
+    },
+  },
+  responses: {
+    "200": {
+      schema: DomesticFutureInquireDailyFuopChartPrice200Response,
+      success: DomesticFutureInquireDailyFuopChartPriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: DomesticFutureInquireDailyFuopChartPriceDefaultResponse,
+    },
+  },
+} as const
+
+const domesticFutureInquireTimeFuopChartPriceContract = {
+  method: "get",
+  path: "/uapi/domestic-futureoption/v1/quotations/inquire-time-fuopchartprice",
+  request: {
+    query: DomesticFutureInquireTimeFuopChartPriceQueryParams,
+    headers: DomesticFutureInquireTimeFuopChartPriceHeader,
+    fixedHeaders: {
+      tr_id: "FHKIF03020200",
+      custtype: "P",
+    },
+  },
+  responses: {
+    "200": {
+      schema: DomesticFutureInquireTimeFuopChartPrice200Response,
+      success: DomesticFutureInquireTimeFuopChartPriceResponse,
+      failures: [KisRestErrorResponse],
+    },
+    default: {
+      schema: DomesticFutureInquireTimeFuopChartPriceDefaultResponse,
+    },
+  },
+} as const
+
 export const rest = {
   authToken: authTokenContract,
   authWsToken: authWsTokenContract,
@@ -610,4 +1502,17 @@ export const rest = {
     domesticStockInquireDailyItemChartPriceContract,
   domesticStockInquireViStatus: domesticStockInquireViStatusContract,
   domesticStockChkHoliday: domesticStockChkHolidayContract,
+  domesticStockInquireTimeDailyChartPrice:
+    domesticStockInquireTimeDailyChartPriceContract,
+  domesticStockInquireIndexPrice: domesticStockInquireIndexPriceContract,
+  domesticStockInquireInvestor: domesticStockInquireInvestorContract,
+  overseasPriceInquireTimeIndexChartPrice:
+    overseasPriceInquireTimeIndexChartPriceContract,
+  overseasStockDailyPrice: overseasStockDailyPriceContract,
+  overseasFutureInquirePrice: overseasFutureInquirePriceContract,
+  domesticFutureInquirePrice: domesticFutureInquirePriceContract,
+  domesticFutureInquireDailyFuopChartPrice:
+    domesticFutureInquireDailyFuopChartPriceContract,
+  domesticFutureInquireTimeFuopChartPrice:
+    domesticFutureInquireTimeFuopChartPriceContract,
 } as const

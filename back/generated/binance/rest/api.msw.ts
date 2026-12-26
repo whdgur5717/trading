@@ -1,6 +1,7 @@
 import type {
   BinanceExchangeInfoResponse,
   BinanceMarkPriceResponse,
+  BinanceMarkPriceKlinesResponse,
 } from "./api"
 
 /**
@@ -39,6 +40,37 @@ export const getBinanceMarkPriceResponseMock = () => [
   { symbol: "SAMSUNGUSDT", markPrice: "140.19821048", time: 1797829960204 },
   { symbol: "SKHYNIXUSDT", markPrice: "942.85384365", time: 1797829960204 },
   { symbol: "BTCUSDT", markPrice: "85000.00000000", time: 1797829960204 },
+]
+
+export const getBinanceMarkPriceKlinesResponseMock = () => [
+  [
+    1798083000000,
+    "137.85",
+    "137.86",
+    "137.42",
+    "137.45",
+    "0",
+    1798083899999,
+    "0",
+    900,
+    "0",
+    "0",
+    "0",
+  ],
+  [
+    1798083900000,
+    "137.45",
+    "138.05",
+    "137.40",
+    "137.99",
+    "0",
+    1798084799999,
+    "0",
+    900,
+    "0",
+    "0",
+    "0",
+  ],
 ]
 
 export const getBinanceExchangeInfoMockHandler = (
@@ -88,7 +120,34 @@ export const getBinanceMarkPriceMockHandler = (
     options
   )
 }
+
+export const getBinanceMarkPriceKlinesMockHandler = (
+  overrideResponse?:
+    | BinanceMarkPriceKlinesResponse
+    | ((
+        info: Parameters<Parameters<typeof http.get>[1]>[0]
+      ) =>
+        | Promise<BinanceMarkPriceKlinesResponse>
+        | BinanceMarkPriceKlinesResponse),
+  options?: RequestHandlerOptions
+) => {
+  return http.get(
+    "*/fapi/v1/markPriceKlines",
+    async (info: Parameters<Parameters<typeof http.get>[1]>[0]) => {
+      return HttpResponse.json(
+        overrideResponse !== undefined
+          ? typeof overrideResponse === "function"
+            ? await overrideResponse(info)
+            : overrideResponse
+          : getBinanceMarkPriceKlinesResponseMock(),
+        { status: 200 }
+      )
+    },
+    options
+  )
+}
 export const getBinanceMock = () => [
   getBinanceExchangeInfoMockHandler(),
   getBinanceMarkPriceMockHandler(),
+  getBinanceMarkPriceKlinesMockHandler(),
 ]

@@ -56,6 +56,30 @@ export const BinanceErrorResponse = /*#__PURE__*/ zod.object({
 
 export type BinanceErrorResponse = zod.input<typeof BinanceErrorResponse>
 export type BinanceErrorResponseOutput = zod.output<typeof BinanceErrorResponse>
+
+export const BinanceMarkPriceKlinesResponse = /*#__PURE__*/ zod.array(
+  /*#__PURE__*/ zod.tuple([
+    /*#__PURE__*/ zod.int().check(/*#__PURE__*/ zod.describe("시작 시각(ms)")),
+    /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("시가")),
+    /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("고가")),
+    /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("저가")),
+    /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("종가")),
+    /*#__PURE__*/ zod.string(),
+    /*#__PURE__*/ zod.int().check(/*#__PURE__*/ zod.describe("종료 시각(ms)")),
+    /*#__PURE__*/ zod.string(),
+    /*#__PURE__*/ zod.int(),
+    /*#__PURE__*/ zod.string(),
+    /*#__PURE__*/ zod.string(),
+    /*#__PURE__*/ zod.string(),
+  ])
+)
+
+export type BinanceMarkPriceKlinesResponse = zod.input<
+  typeof BinanceMarkPriceKlinesResponse
+>
+export type BinanceMarkPriceKlinesResponseOutput = zod.output<
+  typeof BinanceMarkPriceKlinesResponse
+>
 /**
  * @summary USDⓈ-M 선물 종목 정보 조회
  */
@@ -78,6 +102,63 @@ export const BinanceMarkPrice200Response = BinanceMarkPriceResponse
 export const BinanceMarkPrice400Response = BinanceErrorResponse
 
 export const BinanceMarkPriceDefaultResponse = BinanceErrorResponse
+
+/**
+ * @summary USDⓈ-M 선물 표시 가격 캔들 조회
+ */
+
+export const binanceMarkPriceKlinesQueryLimitMax = 1500
+
+export const BinanceMarkPriceKlinesQueryParams = /*#__PURE__*/ zod.object({
+  symbol: /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.minLength(1)),
+  interval: /*#__PURE__*/ zod.enum([
+    "1m",
+    "3m",
+    "5m",
+    "15m",
+    "30m",
+    "1h",
+    "2h",
+    "4h",
+    "6h",
+    "8h",
+    "12h",
+    "1d",
+    "3d",
+    "1w",
+    "1M",
+  ]),
+  startTime: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.int()),
+  endTime: /*#__PURE__*/ zod.optional(/*#__PURE__*/ zod.int()),
+  limit: /*#__PURE__*/ zod.optional(
+    /*#__PURE__*/ zod
+      .int()
+      .check(/*#__PURE__*/ zod.gte(1))
+      .check(/*#__PURE__*/ zod.lte(binanceMarkPriceKlinesQueryLimitMax))
+  ),
+})
+
+export const BinanceMarkPriceKlines200ResponseItem = /*#__PURE__*/ zod.tuple([
+  /*#__PURE__*/ zod.int().check(/*#__PURE__*/ zod.describe("시작 시각(ms)")),
+  /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("시가")),
+  /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("고가")),
+  /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("저가")),
+  /*#__PURE__*/ zod.string().check(/*#__PURE__*/ zod.describe("종가")),
+  /*#__PURE__*/ zod.string(),
+  /*#__PURE__*/ zod.int().check(/*#__PURE__*/ zod.describe("종료 시각(ms)")),
+  /*#__PURE__*/ zod.string(),
+  /*#__PURE__*/ zod.int(),
+  /*#__PURE__*/ zod.string(),
+  /*#__PURE__*/ zod.string(),
+  /*#__PURE__*/ zod.string(),
+])
+export const BinanceMarkPriceKlines200Response = /*#__PURE__*/ zod.array(
+  BinanceMarkPriceKlines200ResponseItem
+)
+
+export const BinanceMarkPriceKlines400Response = BinanceErrorResponse
+
+export const BinanceMarkPriceKlinesDefaultResponse = BinanceErrorResponse
 
 const binanceExchangeInfoContract = {
   method: "get",
@@ -112,7 +193,27 @@ const binanceMarkPriceContract = {
   },
 } as const
 
+const binanceMarkPriceKlinesContract = {
+  method: "get",
+  path: "/fapi/v1/markPriceKlines",
+  request: {
+    query: BinanceMarkPriceKlinesQueryParams,
+  },
+  responses: {
+    "200": {
+      schema: BinanceMarkPriceKlines200Response,
+    },
+    "400": {
+      schema: BinanceMarkPriceKlines400Response,
+    },
+    default: {
+      schema: BinanceMarkPriceKlinesDefaultResponse,
+    },
+  },
+} as const
+
 export const rest = {
   binanceExchangeInfo: binanceExchangeInfoContract,
   binanceMarkPrice: binanceMarkPriceContract,
+  binanceMarkPriceKlines: binanceMarkPriceKlinesContract,
 } as const

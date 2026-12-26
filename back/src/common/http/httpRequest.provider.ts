@@ -32,6 +32,7 @@ export interface HttpRequestOptions {
   headers?: Record<string, string>
   query?: Record<string, string>
   body?: unknown
+  responseType?: "arraybuffer"
   signal?: AbortSignal
   validateStatus?: (status: number) => boolean
 }
@@ -75,6 +76,7 @@ export class HttpRequestProvider {
       },
       params: options.query,
       data: options.body,
+      responseType: options.responseType,
       signal: options.signal,
       validateStatus: options.validateStatus ?? (() => true),
     }

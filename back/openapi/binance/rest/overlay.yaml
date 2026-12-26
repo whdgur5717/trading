@@ -62,3 +62,53 @@ actions:
       example:
         code: -1000
         msg: An unknown error occurred while processing the request.
+
+  - target: $.paths['/fapi/v1/markPriceKlines'].get.responses['200'].content['application/json']
+    update:
+      examples:
+        success:
+          value:
+            - [
+                1798083000000,
+                "137.85",
+                "137.86",
+                "137.42",
+                "137.45",
+                "0",
+                1798083899999,
+                "0",
+                900,
+                "0",
+                "0",
+                "0",
+              ]
+            - [
+                1798083900000,
+                "137.45",
+                "138.05",
+                "137.40",
+                "137.99",
+                "0",
+                1798084799999,
+                "0",
+                900,
+                "0",
+                "0",
+                "0",
+              ]
+        empty:
+          value: []
+
+  - target: $.paths['/fapi/v1/markPriceKlines'].get.responses['400'].content['application/json']
+    update:
+      examples:
+        error/invalid-symbol:
+          value:
+            code: -1121
+            msg: Invalid symbol.
+
+  - target: $.paths['/fapi/v1/markPriceKlines'].get.responses.default.content['application/json']
+    update:
+      example:
+        code: -1000
+        msg: An unknown error occurred while processing the request.

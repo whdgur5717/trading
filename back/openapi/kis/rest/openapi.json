@@ -550,6 +550,939 @@
           }
         }
       }
+    },
+    "/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice": {
+      "get": {
+        "operationId": "domesticStockInquireTimeDailyChartPrice",
+        "summary": "주식일별분봉조회",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "FHKST03010230"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "tr_cont",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "FID_COND_MRKT_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["J", "NX", "UN"]
+            }
+          },
+          {
+            "name": "FID_INPUT_ISCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "FID_INPUT_HOUR_1",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{6}$"
+            }
+          },
+          {
+            "name": "FID_INPUT_DATE_1",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{8}$"
+            }
+          },
+          {
+            "name": "FID_PW_DATA_INCU_YN",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["Y", "N"]
+            }
+          },
+          {
+            "name": "FID_FAKE_TICK_INCU_YN",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "주식일별분봉조회 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/DomesticStockInquireTimeDailyChartPriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DomesticStockInquireTimeDailyChartPriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/domestic-stock/v1/quotations/inquire-index-price": {
+      "get": {
+        "operationId": "domesticStockInquireIndexPrice",
+        "summary": "국내업종 현재지수",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "FHPUP02100000"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "FID_COND_MRKT_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "U"
+            }
+          },
+          {
+            "name": "FID_INPUT_ISCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "국내업종 현재지수 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/DomesticStockInquireIndexPriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DomesticStockInquireIndexPriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/domestic-stock/v1/quotations/inquire-investor": {
+      "get": {
+        "operationId": "domesticStockInquireInvestor",
+        "summary": "주식현재가 투자자",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "FHKST01010900"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "FID_COND_MRKT_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["J", "NX", "UN"]
+            }
+          },
+          {
+            "name": "FID_INPUT_ISCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "주식현재가 투자자 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/DomesticStockInquireInvestorResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DomesticStockInquireInvestorResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/overseas-price/v1/quotations/inquire-time-indexchartprice": {
+      "get": {
+        "operationId": "overseasPriceInquireTimeIndexChartPrice",
+        "summary": "해외지수분봉조회",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "FHKST03030200"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "FID_COND_MRKT_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["N", "X", "KX"]
+            }
+          },
+          {
+            "name": "FID_INPUT_ISCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "FID_HOUR_CLS_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["0", "1"]
+            }
+          },
+          {
+            "name": "FID_PW_DATA_INCU_YN",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["Y", "N"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "해외지수분봉조회 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/OverseasPriceInquireTimeIndexChartPriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/OverseasPriceInquireTimeIndexChartPriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/overseas-price/v1/quotations/dailyprice": {
+      "get": {
+        "operationId": "overseasStockDailyPrice",
+        "summary": "해외주식 기간별시세",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "HHDFS76240000"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "AUTH",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": ""
+            }
+          },
+          {
+            "name": "EXCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HKS",
+                "NYS",
+                "NAS",
+                "AMS",
+                "TSE",
+                "SHS",
+                "SZS",
+                "SHI",
+                "SZI",
+                "HSX",
+                "HNX"
+              ]
+            }
+          },
+          {
+            "name": "SYMB",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "GUBN",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["0", "1", "2"]
+            }
+          },
+          {
+            "name": "BYMD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9]{8})?$"
+            }
+          },
+          {
+            "name": "MODP",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["0", "1"]
+            }
+          },
+          {
+            "name": "KEYB",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "해외주식 기간별시세 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/OverseasStockDailyPriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/OverseasStockDailyPriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/overseas-futureoption/v1/quotations/inquire-price": {
+      "get": {
+        "operationId": "overseasFutureInquirePrice",
+        "summary": "해외선물종목현재가",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "HHDFC55010000"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "SRS_CD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "해외선물종목현재가 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/OverseasFutureInquirePriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/OverseasFutureInquirePriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/domestic-futureoption/v1/quotations/inquire-price": {
+      "get": {
+        "operationId": "domesticFutureInquirePrice",
+        "summary": "선물옵션 시세",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "FHMIF10000000"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "FID_COND_MRKT_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["F", "O", "JF", "JO", "CF", "CM", "EU"],
+              "description": "CM은 야간선물, EU는 야간옵션"
+            }
+          },
+          {
+            "name": "FID_INPUT_ISCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "선물옵션 시세 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/DomesticFutureInquirePriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DomesticFutureInquirePriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/domestic-futureoption/v1/quotations/inquire-daily-fuopchartprice": {
+      "get": {
+        "operationId": "domesticFutureInquireDailyFuopChartPrice",
+        "summary": "선물옵션기간별시세(일/주/월/년)",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "FHKIF03020100"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "FID_COND_MRKT_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["F", "O", "JF", "JO", "CF", "CM", "EU"],
+              "description": "CM은 야간선물, EU는 야간옵션"
+            }
+          },
+          {
+            "name": "FID_INPUT_ISCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "FID_INPUT_DATE_1",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{8}$"
+            }
+          },
+          {
+            "name": "FID_INPUT_DATE_2",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{8}$"
+            }
+          },
+          {
+            "name": "FID_PERIOD_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["D", "W", "M", "Y"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "선물옵션기간별시세(일/주/월/년) 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/DomesticFutureInquireDailyFuopChartPriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DomesticFutureInquireDailyFuopChartPriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uapi/domestic-futureoption/v1/quotations/inquire-time-fuopchartprice": {
+      "get": {
+        "operationId": "domesticFutureInquireTimeFuopChartPrice",
+        "summary": "선물옵션 분봉조회",
+        "security": [
+          {
+            "BearerAuth": [],
+            "AppKey": [],
+            "AppSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tr_id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "FHKIF03020200"
+            }
+          },
+          {
+            "name": "custtype",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "P"
+            }
+          },
+          {
+            "name": "FID_COND_MRKT_DIV_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["F", "O", "JF", "JO", "CF", "CM", "EU"],
+              "description": "CM은 야간선물, EU는 야간옵션"
+            }
+          },
+          {
+            "name": "FID_INPUT_ISCD",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "FID_HOUR_CLS_CODE",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$",
+              "description": "초 단위로 지정하는 봉 간격"
+            }
+          },
+          {
+            "name": "FID_PW_DATA_INCU_YN",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["Y", "N"]
+            }
+          },
+          {
+            "name": "FID_FAKE_TICK_INCU_YN",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "N"
+            }
+          },
+          {
+            "name": "FID_INPUT_DATE_1",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9]{8})?$"
+            }
+          },
+          {
+            "name": "FID_INPUT_HOUR_1",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9]{6})?$",
+              "description": "야간선물과 야간옵션은 자정 이후 시각에 24시간을 더해 입력한다."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "선물옵션 분봉조회 응답",
+            "x-success-schema": {
+              "$ref": "#/components/schemas/DomesticFutureInquireTimeFuopChartPriceResponse"
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DomesticFutureInquireTimeFuopChartPriceResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/KisRestErrorResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "KIS REST 오류 응답",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KisRestErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1094,6 +2027,578 @@
                   "type": "string",
                   "enum": ["Y", "N"]
                 }
+              }
+            }
+          }
+        }
+      },
+      "DomesticStockInquireTimeDailyChartPriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output1", "output2"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output1": {
+            "type": "object",
+            "required": [
+              "prdy_vrss",
+              "prdy_vrss_sign",
+              "prdy_ctrt",
+              "stck_prdy_clpr",
+              "acml_vol",
+              "acml_tr_pbmn",
+              "hts_kor_isnm",
+              "stck_prpr"
+            ],
+            "properties": {
+              "prdy_vrss": { "type": "string" },
+              "prdy_vrss_sign": { "type": "string" },
+              "prdy_ctrt": { "type": "string" },
+              "stck_prdy_clpr": { "type": "string" },
+              "acml_vol": { "type": "string" },
+              "acml_tr_pbmn": { "type": "string" },
+              "hts_kor_isnm": { "type": "string" },
+              "stck_prpr": { "type": "string" }
+            }
+          },
+          "output2": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "stck_bsop_date",
+                "stck_cntg_hour",
+                "stck_prpr",
+                "stck_oprc",
+                "stck_hgpr",
+                "stck_lwpr",
+                "cntg_vol",
+                "acml_tr_pbmn"
+              ],
+              "properties": {
+                "stck_bsop_date": { "type": "string" },
+                "stck_cntg_hour": { "type": "string" },
+                "stck_prpr": { "type": "string" },
+                "stck_oprc": { "type": "string" },
+                "stck_hgpr": { "type": "string" },
+                "stck_lwpr": { "type": "string" },
+                "cntg_vol": { "type": "string" },
+                "acml_tr_pbmn": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "DomesticStockInquireIndexPriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output": {
+            "type": "object",
+            "required": [
+              "bstp_nmix_prpr",
+              "bstp_nmix_prdy_vrss",
+              "prdy_vrss_sign",
+              "bstp_nmix_prdy_ctrt",
+              "acml_vol",
+              "prdy_vol",
+              "acml_tr_pbmn",
+              "prdy_tr_pbmn",
+              "bstp_nmix_oprc",
+              "prdy_nmix_vrss_nmix_oprc",
+              "oprc_vrss_prpr_sign",
+              "bstp_nmix_oprc_prdy_ctrt",
+              "bstp_nmix_hgpr",
+              "prdy_nmix_vrss_nmix_hgpr",
+              "hgpr_vrss_prpr_sign",
+              "bstp_nmix_hgpr_prdy_ctrt",
+              "bstp_nmix_lwpr",
+              "prdy_clpr_vrss_lwpr",
+              "lwpr_vrss_prpr_sign",
+              "prdy_clpr_vrss_lwpr_rate",
+              "ascn_issu_cnt",
+              "uplm_issu_cnt",
+              "stnr_issu_cnt",
+              "down_issu_cnt",
+              "lslm_issu_cnt",
+              "dryy_bstp_nmix_hgpr",
+              "dryy_hgpr_vrss_prpr_rate",
+              "dryy_bstp_nmix_hgpr_date",
+              "dryy_bstp_nmix_lwpr",
+              "dryy_lwpr_vrss_prpr_rate",
+              "dryy_bstp_nmix_lwpr_date",
+              "total_askp_rsqn",
+              "total_bidp_rsqn",
+              "seln_rsqn_rate",
+              "shnu_rsqn_rate",
+              "ntby_rsqn"
+            ],
+            "properties": {
+              "bstp_nmix_prpr": { "type": "string" },
+              "bstp_nmix_prdy_vrss": { "type": "string" },
+              "prdy_vrss_sign": { "type": "string" },
+              "bstp_nmix_prdy_ctrt": { "type": "string" },
+              "acml_vol": { "type": "string" },
+              "prdy_vol": { "type": "string" },
+              "acml_tr_pbmn": { "type": "string" },
+              "prdy_tr_pbmn": { "type": "string" },
+              "bstp_nmix_oprc": { "type": "string" },
+              "prdy_nmix_vrss_nmix_oprc": { "type": "string" },
+              "oprc_vrss_prpr_sign": { "type": "string" },
+              "bstp_nmix_oprc_prdy_ctrt": { "type": "string" },
+              "bstp_nmix_hgpr": { "type": "string" },
+              "prdy_nmix_vrss_nmix_hgpr": { "type": "string" },
+              "hgpr_vrss_prpr_sign": { "type": "string" },
+              "bstp_nmix_hgpr_prdy_ctrt": { "type": "string" },
+              "bstp_nmix_lwpr": { "type": "string" },
+              "prdy_clpr_vrss_lwpr": { "type": "string" },
+              "lwpr_vrss_prpr_sign": { "type": "string" },
+              "prdy_clpr_vrss_lwpr_rate": { "type": "string" },
+              "ascn_issu_cnt": { "type": "string" },
+              "uplm_issu_cnt": { "type": "string" },
+              "stnr_issu_cnt": { "type": "string" },
+              "down_issu_cnt": { "type": "string" },
+              "lslm_issu_cnt": { "type": "string" },
+              "dryy_bstp_nmix_hgpr": { "type": "string" },
+              "dryy_hgpr_vrss_prpr_rate": { "type": "string" },
+              "dryy_bstp_nmix_hgpr_date": { "type": "string" },
+              "dryy_bstp_nmix_lwpr": { "type": "string" },
+              "dryy_lwpr_vrss_prpr_rate": { "type": "string" },
+              "dryy_bstp_nmix_lwpr_date": { "type": "string" },
+              "total_askp_rsqn": { "type": "string" },
+              "total_bidp_rsqn": { "type": "string" },
+              "seln_rsqn_rate": { "type": "string" },
+              "shnu_rsqn_rate": { "type": "string" },
+              "ntby_rsqn": { "type": "string" }
+            }
+          }
+        }
+      },
+      "DomesticStockInquireInvestorResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "stck_bsop_date",
+                "stck_clpr",
+                "prdy_vrss",
+                "prdy_vrss_sign",
+                "prsn_ntby_qty",
+                "frgn_ntby_qty",
+                "orgn_ntby_qty",
+                "prsn_ntby_tr_pbmn",
+                "frgn_ntby_tr_pbmn",
+                "orgn_ntby_tr_pbmn",
+                "prsn_shnu_vol",
+                "frgn_shnu_vol",
+                "orgn_shnu_vol",
+                "prsn_shnu_tr_pbmn",
+                "frgn_shnu_tr_pbmn",
+                "orgn_shnu_tr_pbmn",
+                "prsn_seln_vol",
+                "frgn_seln_vol",
+                "orgn_seln_vol",
+                "prsn_seln_tr_pbmn",
+                "frgn_seln_tr_pbmn",
+                "orgn_seln_tr_pbmn"
+              ],
+              "properties": {
+                "stck_bsop_date": { "type": "string" },
+                "stck_clpr": { "type": "string" },
+                "prdy_vrss": { "type": "string" },
+                "prdy_vrss_sign": { "type": "string" },
+                "prsn_ntby_qty": { "type": "string" },
+                "frgn_ntby_qty": { "type": "string" },
+                "orgn_ntby_qty": { "type": "string" },
+                "prsn_ntby_tr_pbmn": { "type": "string" },
+                "frgn_ntby_tr_pbmn": { "type": "string" },
+                "orgn_ntby_tr_pbmn": { "type": "string" },
+                "prsn_shnu_vol": { "type": "string" },
+                "frgn_shnu_vol": { "type": "string" },
+                "orgn_shnu_vol": { "type": "string" },
+                "prsn_shnu_tr_pbmn": { "type": "string" },
+                "frgn_shnu_tr_pbmn": { "type": "string" },
+                "orgn_shnu_tr_pbmn": { "type": "string" },
+                "prsn_seln_vol": { "type": "string" },
+                "frgn_seln_vol": { "type": "string" },
+                "orgn_seln_vol": { "type": "string" },
+                "prsn_seln_tr_pbmn": { "type": "string" },
+                "frgn_seln_tr_pbmn": { "type": "string" },
+                "orgn_seln_tr_pbmn": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "OverseasPriceInquireTimeIndexChartPriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output1", "output2"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output1": {
+            "type": "object",
+            "required": [
+              "ovrs_nmix_prdy_vrss",
+              "prdy_vrss_sign",
+              "hts_kor_isnm",
+              "prdy_ctrt",
+              "ovrs_nmix_prdy_clpr",
+              "acml_vol",
+              "ovrs_nmix_prpr",
+              "stck_shrn_iscd",
+              "ovrs_prod_oprc",
+              "ovrs_prod_hgpr",
+              "ovrs_prod_lwpr"
+            ],
+            "properties": {
+              "ovrs_nmix_prdy_vrss": { "type": "string" },
+              "prdy_vrss_sign": { "type": "string" },
+              "hts_kor_isnm": { "type": "string" },
+              "prdy_ctrt": { "type": "string" },
+              "ovrs_nmix_prdy_clpr": { "type": "string" },
+              "acml_vol": { "type": "string" },
+              "ovrs_nmix_prpr": { "type": "string" },
+              "stck_shrn_iscd": { "type": "string" },
+              "ovrs_prod_oprc": { "type": "string" },
+              "ovrs_prod_hgpr": { "type": "string" },
+              "ovrs_prod_lwpr": { "type": "string" }
+            }
+          },
+          "output2": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "stck_bsop_date",
+                "stck_cntg_hour",
+                "optn_prpr",
+                "optn_oprc",
+                "optn_hgpr",
+                "optn_lwpr",
+                "cntg_vol"
+              ],
+              "properties": {
+                "stck_bsop_date": { "type": "string" },
+                "stck_cntg_hour": { "type": "string" },
+                "optn_prpr": { "type": "string" },
+                "optn_oprc": { "type": "string" },
+                "optn_hgpr": { "type": "string" },
+                "optn_lwpr": { "type": "string" },
+                "cntg_vol": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "OverseasStockDailyPriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output1", "output2"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output1": {
+            "type": "object",
+            "required": ["rsym", "zdiv", "nrec"],
+            "properties": {
+              "rsym": { "type": "string" },
+              "zdiv": { "type": "string" },
+              "nrec": { "type": "string" }
+            }
+          },
+          "output2": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "xymd",
+                "clos",
+                "sign",
+                "diff",
+                "rate",
+                "open",
+                "high",
+                "low",
+                "tvol",
+                "tamt",
+                "pbid",
+                "vbid",
+                "pask",
+                "vask"
+              ],
+              "properties": {
+                "xymd": { "type": "string" },
+                "clos": { "type": "string" },
+                "sign": { "type": "string" },
+                "diff": { "type": "string" },
+                "rate": { "type": "string" },
+                "open": { "type": "string" },
+                "high": { "type": "string" },
+                "low": { "type": "string" },
+                "tvol": { "type": "string" },
+                "tamt": { "type": "string" },
+                "pbid": { "type": "string" },
+                "vbid": { "type": "string" },
+                "pask": { "type": "string" },
+                "vask": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "OverseasFutureInquirePriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output1": {
+            "type": "object",
+            "properties": {
+              "proc_date": { "type": "string" },
+              "high_price": { "type": "string" },
+              "proc_time": { "type": "string" },
+              "open_price": { "type": "string" },
+              "trst_mgn": { "type": "string" },
+              "low_price": { "type": "string" },
+              "last_price": { "type": "string" },
+              "vol": { "type": "string" },
+              "prev_diff_flag": { "type": "string" },
+              "prev_diff_price": { "type": "string" },
+              "prev_diff_rate": { "type": "string" },
+              "bid_qntt": { "type": "string" },
+              "bid_price": { "type": "string" },
+              "ask_qntt": { "type": "string" },
+              "ask_price": { "type": "string" },
+              "prev_price": { "type": "string" },
+              "exch_cd": { "type": "string" },
+              "crc_cd": { "type": "string" },
+              "trd_fr_date": { "type": "string" },
+              "expr_date": { "type": "string" },
+              "trd_to_date": { "type": "string" },
+              "remn_cnt": { "type": "string" },
+              "last_qntt": { "type": "string" },
+              "tot_ask_qntt": { "type": "string" },
+              "tot_bid_qntt": { "type": "string" },
+              "tick_size": { "type": "string" },
+              "open_date": { "type": "string" },
+              "open_time": { "type": "string" },
+              "close_date": { "type": "string" },
+              "close_time": { "type": "string" },
+              "sbsnsdate": { "type": "string" },
+              "sttl_price": { "type": "string" }
+            }
+          }
+        }
+      },
+      "DomesticFutureInquirePriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output1"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output1": {
+            "type": "object",
+            "required": [
+              "hts_kor_isnm",
+              "futs_prpr",
+              "futs_prdy_clpr",
+              "futs_prdy_vrss",
+              "prdy_vrss_sign",
+              "futs_prdy_ctrt",
+              "futs_sdpr",
+              "futs_last_tr_date",
+              "acml_vol"
+            ],
+            "properties": {
+              "hts_kor_isnm": { "type": "string" },
+              "futs_prpr": { "type": "string" },
+              "futs_prdy_clpr": { "type": "string" },
+              "futs_prdy_vrss": { "type": "string" },
+              "prdy_vrss_sign": { "type": "string" },
+              "futs_prdy_ctrt": { "type": "string" },
+              "futs_sdpr": { "type": "string" },
+              "futs_last_tr_date": { "type": "string" },
+              "acml_vol": { "type": "string" }
+            }
+          },
+          "output2": {
+            "type": "object",
+            "required": [
+              "bstp_cls_code",
+              "hts_kor_isnm",
+              "bstp_nmix_prpr",
+              "prdy_vrss_sign",
+              "bstp_nmix_prdy_vrss",
+              "bstp_nmix_prdy_ctrt"
+            ],
+            "properties": {
+              "bstp_cls_code": { "type": "string" },
+              "hts_kor_isnm": { "type": "string" },
+              "bstp_nmix_prpr": { "type": "string" },
+              "prdy_vrss_sign": { "type": "string" },
+              "bstp_nmix_prdy_vrss": { "type": "string" },
+              "bstp_nmix_prdy_ctrt": { "type": "string" }
+            }
+          },
+          "output3": {
+            "type": "object",
+            "required": [
+              "bstp_cls_code",
+              "hts_kor_isnm",
+              "bstp_nmix_prpr",
+              "prdy_vrss_sign",
+              "bstp_nmix_prdy_vrss",
+              "bstp_nmix_prdy_ctrt"
+            ],
+            "properties": {
+              "bstp_cls_code": { "type": "string" },
+              "hts_kor_isnm": { "type": "string" },
+              "bstp_nmix_prpr": { "type": "string" },
+              "prdy_vrss_sign": { "type": "string" },
+              "bstp_nmix_prdy_vrss": { "type": "string" },
+              "bstp_nmix_prdy_ctrt": { "type": "string" }
+            }
+          }
+        }
+      },
+      "DomesticFutureInquireDailyFuopChartPriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output1", "output2"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output1": {
+            "type": "object",
+            "required": [
+              "hts_kor_isnm",
+              "futs_prpr",
+              "futs_prdy_clpr",
+              "futs_shrn_iscd"
+            ],
+            "properties": {
+              "hts_kor_isnm": { "type": "string" },
+              "futs_prpr": { "type": "string" },
+              "futs_prdy_clpr": { "type": "string" },
+              "futs_shrn_iscd": { "type": "string" }
+            }
+          },
+          "output2": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "stck_bsop_date",
+                "futs_oprc",
+                "futs_hgpr",
+                "futs_lwpr",
+                "futs_prpr",
+                "acml_vol",
+                "acml_tr_pbmn",
+                "mod_yn"
+              ],
+              "properties": {
+                "stck_bsop_date": { "type": "string" },
+                "futs_oprc": { "type": "string" },
+                "futs_hgpr": { "type": "string" },
+                "futs_lwpr": { "type": "string" },
+                "futs_prpr": { "type": "string" },
+                "acml_vol": { "type": "string" },
+                "acml_tr_pbmn": { "type": "string" },
+                "mod_yn": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "DomesticFutureInquireTimeFuopChartPriceResponse": {
+        "type": "object",
+        "required": ["rt_cd", "msg_cd", "msg1", "output1", "output2"],
+        "properties": {
+          "rt_cd": {
+            "type": "string",
+            "const": "0"
+          },
+          "msg_cd": { "type": "string" },
+          "msg1": { "type": "string" },
+          "output1": {
+            "type": "object",
+            "required": [
+              "hts_kor_isnm",
+              "futs_prpr",
+              "futs_prdy_clpr",
+              "futs_shrn_iscd"
+            ],
+            "properties": {
+              "hts_kor_isnm": { "type": "string" },
+              "futs_prpr": { "type": "string" },
+              "futs_prdy_clpr": { "type": "string" },
+              "futs_shrn_iscd": { "type": "string" }
+            }
+          },
+          "output2": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "stck_bsop_date",
+                "stck_cntg_hour",
+                "futs_oprc",
+                "futs_hgpr",
+                "futs_lwpr",
+                "futs_prpr",
+                "cntg_vol",
+                "acml_tr_pbmn"
+              ],
+              "properties": {
+                "stck_bsop_date": { "type": "string" },
+                "stck_cntg_hour": { "type": "string" },
+                "futs_oprc": { "type": "string" },
+                "futs_hgpr": { "type": "string" },
+                "futs_lwpr": { "type": "string" },
+                "futs_prpr": { "type": "string" },
+                "cntg_vol": { "type": "string" },
+                "acml_tr_pbmn": { "type": "string" }
               }
             }
           }

@@ -1,6 +1,14 @@
 import { readFile } from "node:fs/promises"
 import { NestFactory } from "@nestjs/core"
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest"
 import { configureApp } from "../../src/bootstrap/app-bootstrap"
 import { MockModule } from "../../src/mock/mock.module"
 import { MockRuntime } from "../../src/mock/mock.runtime"
@@ -299,6 +307,88 @@ describe("OpenAPI API requests", () => {
       )
     })
   }
+})
+
+describe("거래소별 장 상태 조회", () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it("넥스트레이드 프리마켓이 끝난 뒤에도 한국거래소의 시가 단일가는 진행 중이다", async () => {
+    vi.setSystemTime(new Date("2026-12-23T08:55:00+09:00"))
+    const krx = await fetch(appUrl + "/markets/KRX/status")
+    const nxt = await fetch(appUrl + "/markets/NXT/status")
+
+    expect(krx.status).toBe(200)
+    expect(await krx.json()).toEqual({
+      success: true,
+      data: { kind: "OPEN", statuses: ["시가단일가"], isHoliday: false },
+    })
+    expect(nxt.status).toBe(200)
+    expect(await nxt.json()).toEqual({
+      success: true,
+      data: { kind: "BREAK", statuses: ["프리마켓종료"], isHoliday: false },
+    })
+  })
+
+  it("국내장이 마감된 뒤 자정이 지나면 연말 휴장일로 바뀐다", async () => {
+    vi.setSystemTime(new Date("2026-12-30T23:59:59+09:00"))
+    const before = await fetch(appUrl + "/markets/KRX/status")
+    expect(await before.json()).toEqual({
+      success: true,
+      data: { kind: "CLOSED", statuses: ["장마감"], isHoliday: false },
+    })
+
+    vi.setSystemTime(new Date("2026-12-31T00:00:00+09:00"))
+    const after = await fetch(appUrl + "/markets/KRX/status")
+    expect(await after.json()).toEqual({
+      success: true,
+      data: { kind: "CLOSED", statuses: ["장마감"], isHoliday: true },
+    })
+  })
+
+  it("국내 연말 휴장일에는 두 거래소 모두 장마감이고 미국 데이마켓은 열린다", async () => {
+    vi.setSystemTime(new Date("2026-12-31T12:00:00+09:00"))
+    for (const venue of ["KRX", "NXT"]) {
+      const response = await fetch(appUrl + `/markets/${venue}/status`)
+      expect(await response.json()).toEqual({
+        success: true,
+        data: { kind: "CLOSED", statuses: ["장마감"], isHoliday: true },
+      })
+    }
+
+    const us = await fetch(appUrl + "/markets/US/status")
+    expect(await us.json()).toEqual({
+      success: true,
+      data: { kind: "OPEN", statuses: ["데이마켓"], isHoliday: false },
+    })
+  })
+
+  it("미국 프리마켓이 끝난 뒤 다시 조회하면 정규장으로 바뀐다", async () => {
+    vi.setSystemTime(new Date("2026-12-28T23:29:59+09:00"))
+    const before = await fetch(appUrl + "/markets/US/status")
+    expect(await before.json()).toEqual({
+      success: true,
+      data: { kind: "OPEN", statuses: ["프리마켓"], isHoliday: false },
+    })
+
+    vi.setSystemTime(new Date("2026-12-28T23:30:00+09:00"))
+    const after = await fetch(appUrl + "/markets/US/status")
+    expect(await after.json()).toEqual({
+      success: true,
+      data: { kind: "OPEN", statuses: ["정규장"], isHoliday: false },
+    })
+  })
+
+  it("지원하지 않는 거래소를 조회하면 잘못된 요청으로 안내한다", async () => {
+    const response = await fetch(appUrl + "/markets/UNKNOWN/status")
+
+    expect(response.status).toBe(400)
+    expect(await response.json()).toMatchObject({
+      success: false,
+      error: { type: "common.invalid_request", status: 400 },
+    })
+  })
 })
 
 describe("투자금액 조회", () => {

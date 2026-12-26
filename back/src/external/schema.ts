@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 export const externalProviderSchema = z
-  .enum(["kis", "fsc", "opendart"])
+  .enum(["kis", "fsc", "opendart", "binance", "hyperliquid"])
   .meta({ example: "kis" })
 
 export const stockSymbolSchema = z
@@ -125,6 +125,126 @@ export type MarketDayQuery = z.output<typeof marketDayQuerySchema>
 export type Price = z.output<typeof priceSchema>
 export type Candle = z.output<typeof candleSchema>
 export type MarketDay = z.output<typeof marketDaySchema>
+
+export type IntradayCandlesQuery = PriceQuery & {
+  date: TradingDate
+  time: string
+}
+
+export interface NightFutureDailyQuery {
+  symbol: string
+  from: TradingDate
+  to: TradingDate
+}
+
+export interface NightFutureIntradayQuery {
+  symbol: string
+  tradingDate: TradingDate
+  time: string
+}
+
+export const nightFuturePriceSchema = z.strictObject({
+  currentPrice: z.number().positive(),
+  basePrice: z.number().positive().nullable(),
+  previousClose: z.number().positive().nullable(),
+  changePrice: z.number().nullable(),
+  changeRate: z.number().nullable(),
+  volume: z.number().int().nonnegative().nullable(),
+  lastTradingDate: z.iso.date(),
+})
+
+export const nightFutureIntradayCandleSchema = candleSchema
+  .omit({ date: true })
+  .extend({
+    tradingDate: z.iso.date(),
+    time: z.iso.time({ precision: 0 }),
+    afterMidnight: z.boolean(),
+  })
+
+export interface OverseasIndexQuery {
+  symbol: string
+  market: "index" | "currency" | "krw"
+  session: "regular" | "extended"
+}
+
+export interface OverseasDailyPricesQuery {
+  exchange: "NASDAQ" | "NYSE" | "AMEX"
+  symbol: string
+  before?: TradingDate
+}
+
+export interface OverseasFutureQuery {
+  symbol: string
+  priceExponent: number
+}
+
+export const intradayCandleSchema = candleSchema.extend({
+  date: z.iso.date(),
+  time: z.iso.time({ precision: 0 }),
+})
+
+export const indexPriceSchema = z.strictObject({
+  currentPrice: z.number().positive(),
+  changePrice: z.number(),
+  changeRate: z.number(),
+})
+
+export const investorTradingSchema = z.strictObject({
+  date: z.iso.date(),
+  foreignNetQuantity: z.number().int().nullable(),
+  institutionalNetQuantity: z.number().int().nullable(),
+})
+
+export const overseasIndexSchema = z.strictObject({
+  currentPrice: z.number().positive(),
+  previousClose: z.number().positive().nullable(),
+  changeRate: z.number().nullable(),
+  candles: z.array(
+    z.strictObject({
+      date: z.iso.date(),
+      time: z.iso.time({ precision: 0 }),
+      closePrice: z.number().positive(),
+    })
+  ),
+})
+
+export const overseasDailyPriceSchema = z.strictObject({
+  date: z.iso.date(),
+  closePrice: z.number().positive(),
+  changeRate: z.number().nullable(),
+})
+
+export const overseasFuturePriceSchema = z.strictObject({
+  date: z.iso.date().nullable(),
+  time: z.iso.time({ precision: 0 }).nullable(),
+  currentPrice: z.number(),
+  previousClose: z.number().nullable(),
+  changeRate: z.number().nullable(),
+})
+
+export const markPriceSchema = z.strictObject({
+  symbol: z.string().min(1),
+  markPrice: z.number().positive(),
+  observedAtMs: z.number().int().nonnegative().nullable(),
+})
+
+export type MarkPrice = z.output<typeof markPriceSchema>
+
+export const markPriceCandleSchema = z.strictObject({
+  openTimeMs: z.number().int().nonnegative(),
+  closeTimeMs: z.number().int().nonnegative(),
+  openPrice: z.number().positive(),
+  highPrice: z.number().positive(),
+  lowPrice: z.number().positive(),
+  closePrice: z.number().positive(),
+})
+
+export interface MarkPriceCandlesQuery {
+  symbol: "005930" | "000660"
+  interval: "1m" | "5m" | "15m"
+  startTimeMs: number
+  endTimeMs: number
+}
 
 export const dailyStockPriceSchema = z.strictObject({
   date: tradingDateSchema,

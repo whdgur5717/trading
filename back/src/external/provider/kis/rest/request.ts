@@ -21,15 +21,16 @@ export class KisRestRequest {
     private readonly config: ConfigService
   ) {}
 
-  async get<TSchema extends z.ZodType>(
+  async get<TQuery extends z.core.$ZodType, TSchema extends z.ZodType>(
     api: {
       method: "get"
       path: string
       request: {
         fixedHeaders: Record<string, string>
+        query: TQuery
       }
     },
-    query: Record<string, string>,
+    query: z.input<TQuery> & Record<string, string>,
     schema: TSchema,
     options: KisRestQueueOptions = {}
   ): Promise<Result<z.output<TSchema>, ExternalProviderError>> {
