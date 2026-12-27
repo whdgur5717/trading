@@ -62,13 +62,6 @@ export async function checkCapacity(cluster: string, tasks: TaskDefinition[]) {
 }
 
 export async function checkAlarms(service: Service) {
-  const pauses = service.deploymentConfiguration?.lifecycleHooks?.filter(
-    (h) => h.targetType === "PAUSE"
-  )
-  assert.deepEqual(
-    pauses?.map((h) => h.lifecycleStages),
-    [["PRE_PRODUCTION_TRAFFIC_SHIFT"]]
-  )
   const names = service.deploymentConfiguration?.alarms?.alarmNames
   assert(names?.length, "No rollback alarms configured")
   const { MetricAlarms } = await new CloudWatch().describeAlarms({
@@ -124,6 +117,15 @@ export async function deployService(
     service: name,
     taskDefinition: target,
     desiredCount: 1,
+    deploymentConfiguration: {
+      lifecycleHooks: [
+        {
+          targetType: "PAUSE",
+          lifecycleStages: ["PRE_PRODUCTION_TRAFFIC_SHIFT"],
+          timeoutConfiguration: { timeoutInMinutes: 5, action: "ROLLBACK" },
+        },
+      ],
+    },
   })
   const arn = await deploymentArn(cluster, name, target)
   let decision: "CONTINUE" | "ROLLBACK" | undefined
