@@ -1,0 +1,9 @@
+name: trading
+runtime:
+  name: nodejs
+  options:
+    typescript: false
+    packagemanager: pnpm
+main: index.ts
+config:
+  aws:region: ap-northeast-2

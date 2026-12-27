@@ -2,141 +2,122 @@ name: Deploy
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: production
   cancel-in-progress: false
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-      pull-requests: read
+env:
+  AWS_REGION: ap-northeast-2
 
+jobs:
+  prepare:
+    uses: ./.github/workflows/infrastructure.yml
+
+  changes:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    outputs:
+      front: ${{ steps.changes.outputs.front }}
+      back: ${{ steps.changes.outputs.back }}
+      plan: ${{ steps.changes.outputs.plan }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 10.28.0
-
-      - name: Setup Node
-        uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Prepare turbo cache directory
-        run: mkdir -p .turbo
-
-      - name: Cache turbo build setup
-        uses: actions/cache@v5
+      - run: pnpm install
+      - uses: aws-actions/configure-aws-credentials@v6.1.0
         with:
-          path: .turbo
-          key: ${{ runner.os }}-turbo-${{ github.sha }}
-          restore-keys: |
-            ${{ runner.os }}-turbo-
-
-      - name: Lint workspace
-        run: pnpm lint
-
-      - name: Build workspace
+          role-to-assume: ${{ fromJSON(needs.prepare.outputs.github).build }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: changes
         env:
-          APP_ORIGIN: ${{ vars.APP_ORIGIN }}
-          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
-          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
-        run: pnpm build
+          RELEASE_PARAMETER: ${{ fromJSON(needs.prepare.outputs.github).releaseParameter }}
+        run: node infra/release/changes.ts
 
-      - name: Write affected deployment targets
+  front:
+    needs: [prepare, changes]
+    if: needs.changes.outputs.front == 'true'
+    runs-on: ubuntu-24.04
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/build-image
+        id: image
         env:
-          TURBO_SCM_BASE: ${{ github.event.before }}
-          TURBO_SCM_HEAD: ${{ github.sha }}
-        run: pnpm exec turbo query affected --packages back front --base "$TURBO_SCM_BASE" --head "$TURBO_SCM_HEAD" --no-color --no-update-notifier > .turbo/affected.json
-
-      - name: Detect affected deployment targets
-        id: affected
-        uses: actions/github-script@v8
+          FRONT_BUILD_ENV: |
+            APP_ORIGIN=${{ vars.APP_ORIGIN }}
+            NEXT_PUBLIC_POSTHOG_HOST=${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
+            NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
         with:
-          script: |
-            const { readFileSync } = require("node:fs")
+          service: front
+          repository: ${{ fromJSON(needs.prepare.outputs.github).repositories.front }}
+          role: ${{ fromJSON(needs.prepare.outputs.github).build }}
+          secret-envs: front_env=FRONT_BUILD_ENV
 
-            const output = readFileSync(".turbo/affected.json", "utf8")
-            const items = JSON.parse(output).data.affectedPackages.items
-            const packages = items.map(({ name }) => name)
-            const { owner, repo } = context.repo
-            const { data: pullRequests } =
-              await github.rest.repos.listPullRequestsAssociatedWithCommit({
-                owner,
-                repo,
-                commit_sha: context.sha,
-              })
-            const pullRequest = pullRequests.find(({ merged_at }) => merged_at)
-            let labels = []
-
-            if (pullRequest) {
-              const { data } = await github.rest.issues.listLabelsOnIssue({
-                owner,
-                repo,
-                issue_number: pullRequest.number,
-                per_page: 100,
-              })
-              labels = data.map(({ name }) => name)
-            }
-
-            core.info(`affected packages: ${packages.join(", ") || "none"}`)
-            core.info(
-              `deploy labels: ${
-                labels.filter((label) => label.startsWith("deploy:")).join(", ") ||
-                "none"
-              }`,
-            )
-            core.setOutput(
-              "back",
-              String(
-                packages.includes("back") ||
-                  labels.includes("deploy:all") ||
-                  labels.includes("deploy:back"),
-              ),
-            )
-            core.setOutput(
-              "front",
-              String(
-                packages.includes("front") ||
-                  labels.includes("deploy:all") ||
-                  labels.includes("deploy:front"),
-              ),
-            )
-            core.setOutput("packages", JSON.stringify(packages))
-
-      - name: Deploy affected back
-        if: steps.affected.outputs.back == 'true'
-        uses: ./.github/actions/deploy-back
+  back:
+    needs: [prepare, changes]
+    if: needs.changes.outputs.back == 'true'
+    runs-on: ubuntu-24.04
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/build-image
+        id: image
         with:
-          aws-region: ${{ vars.AWS_REGION }}
-          aws-deploy-role-arn: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          ecr-registry: ${{ vars.ECR_REGISTRY }}
-          ecr-back-repository: ${{ vars.ECR_BACK_REPOSITORY }}
-          codedeploy-artifact-bucket: ${{ vars.CODEDEPLOY_ARTIFACT_BUCKET }}
-          codedeploy-application-name: ${{ vars.CODEDEPLOY_APPLICATION_NAME }}
-          codedeploy-deployment-group-name: ${{ vars.CODEDEPLOY_DEPLOYMENT_GROUP_NAME }}
+          service: back
+          repository: ${{ fromJSON(needs.prepare.outputs.github).repositories.back }}
+          role: ${{ fromJSON(needs.prepare.outputs.github).build }}
 
-      - name: Deploy affected front Worker
-        if: steps.affected.outputs.front == 'true'
-        uses: ./.github/actions/deploy-front
+  initialize:
+    needs: [prepare, front, back]
+    if: ${{ !fromJSON(needs.prepare.outputs.github).deploy }}
+    uses: ./.github/workflows/infrastructure.yml
+    with:
+      front-image: ${{ needs.front.outputs.image }}
+      back-image: ${{ needs.back.outputs.image }}
+
+  deploy:
+    needs: [prepare, changes, front, back, initialize]
+    if: >-
+      !cancelled() && !failure() &&
+      (needs.front.result == 'success' || needs.back.result == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: production
+    env:
+      ROLES: ${{ needs.initialize.outputs.github || needs.prepare.outputs.github }}
+    steps:
+      - uses: actions/checkout@v6
         with:
-          cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install
+      - run: pnpm --dir front exec playwright install --with-deps chromium
+      - uses: aws-actions/configure-aws-credentials@v6.1.0
+        with:
+          role-to-assume: ${{ fromJSON(env.ROLES).deploy }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Deploy, test and verify the serving versions
+        env:
+          RELEASE_PARAMETER: ${{ fromJSON(env.ROLES).releaseParameter }}
+          RELEASE_PLAN: ${{ needs.changes.outputs.plan }}
+          FRONT_IMAGE: ${{ needs.front.outputs.image }}
+          BACK_IMAGE: ${{ needs.back.outputs.image }}
+        run: node infra/release/deploy.ts

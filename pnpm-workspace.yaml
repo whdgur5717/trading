@@ -1,6 +1,7 @@
 packages:
   - "back"
   - "front"
+  - "infra"
   - "packages/api-client"
 
 ignoredBuiltDependencies:

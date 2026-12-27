@@ -1,9 +1,15 @@
+import { backendHeaders } from "@/server/backend-headers"
 import { captureException } from "@sentry/core"
 import ky from "ky"
 import type { ZodError } from "zod"
 
-export const apiBaseUrl =
-  typeof window === "undefined" ? `${process.env.APP_ORIGIN}/api` : "/api"
+const internal =
+  typeof window === "undefined" && process.env.TRADING_ECS === "1"
+export const apiBaseUrl = internal
+  ? process.env.API_BASE_URL!
+  : typeof window === "undefined"
+    ? `${process.env.APP_ORIGIN}/api`
+    : "/api"
 
 type ApiSchemaErrorParams = {
   status: number
@@ -41,7 +47,21 @@ export class ApiUnexpectedStatusError extends Error {
 export const api = ky.create({
   prefix: apiBaseUrl,
   throwHttpErrors: false,
+  ...(internal && {
+    redirect: "error" as const,
+  }),
   hooks: {
+    beforeRequest: [
+      async ({ request }) => {
+        if (typeof window !== "undefined" || !internal) return
+        const { headers } = await import("next/headers")
+        const upstream = backendHeaders(
+          await headers(),
+          process.env.BACKEND_SERVICE_TOKEN!
+        )
+        upstream.forEach((value, key) => request.headers.set(key, value))
+      },
+    ],
     afterResponse: [
       ({ request, response }) => {
         if (response.status >= 500) {

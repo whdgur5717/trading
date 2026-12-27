@@ -7,3 +7,7 @@ dist
 dist-mock
 .turbo
 deploy/codedeploy/image-uri.txt
+.pulumi/
+infra/Pulumi.*.yaml*
+infra/Pulumi.*.yml*
+infra/Pulumi.*.json*

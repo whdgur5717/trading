@@ -1,0 +1,26 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	@probe {
+		remote_ip 127.0.0.1
+		path /_ingress/health
+	}
+	respond @probe 200
+	reverse_proxy front:3000 {
+		header_up X-Forwarded-Proto https
+		header_up -X-Amzn-Ecs-Blue-Green-Test
+		header_up -X-Release-Preview
+		header_up -X-Release-Probe
+	}
+}
+
+# 앱 호스트의 SSM 포트 포워딩으로만 접근한다.
+:8081 {
+	@front header X-Release-Preview front
+	request_header @front X-Amzn-Ecs-Blue-Green-Test true
+	reverse_proxy front:3000
+}

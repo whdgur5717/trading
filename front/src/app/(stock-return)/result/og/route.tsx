@@ -43,8 +43,12 @@ export async function GET(request: NextRequest) {
           .catch(() => null)
       : null
 
+  const origin =
+    process.env.TRADING_ECS === "1"
+      ? `http://127.0.0.1:${process.env.PORT}`
+      : request.url
   const fontData = await fetch(
-    new URL("/fonts/pretendard/Pretendard-ExtraBold.woff", request.url)
+    new URL("/fonts/pretendard/Pretendard-ExtraBold.woff", origin)
   ).then((response) => response.arrayBuffer())
 
   return new ImageResponse(

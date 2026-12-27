@@ -1,0 +1,40 @@
+name: Build ECS image
+description: Publish a linux/arm64 image and return its immutable digest.
+inputs:
+  service:
+    description: front or back
+    required: true
+  repository:
+    description: ECR repository URL
+    required: true
+  role:
+    description: AWS role for ECR publishing
+    required: true
+  secret-envs:
+    description: Environment variables to mount as files during the build
+    required: false
+outputs:
+  image:
+    description: Immutable ECR image reference
+    value: ${{ inputs.repository }}@${{ steps.build.outputs.digest }}
+runs:
+  using: composite
+  steps:
+    - uses: aws-actions/configure-aws-credentials@v6.1.0
+      with:
+        role-to-assume: ${{ inputs.role }}
+        aws-region: ${{ env.AWS_REGION }}
+    - uses: aws-actions/amazon-ecr-login@v2
+    - uses: docker/setup-qemu-action@v3
+      with:
+        platforms: arm64
+    - uses: docker/setup-buildx-action@v3
+    - uses: docker/build-push-action@v6
+      id: build
+      with:
+        context: .
+        file: ${{ inputs.service }}/Dockerfile
+        platforms: linux/arm64
+        push: true
+        tags: ${{ inputs.repository }}:${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        secret-envs: ${{ inputs.secret-envs }}
