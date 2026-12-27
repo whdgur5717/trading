@@ -27,6 +27,7 @@
     "clsx": "^2.1.1",
     "culori": "^4.0.2",
     "es-toolkit": "^1.46.1",
+    "iron-session": "9.1.1",
     "ky": "^2.0.2",
     "lightweight-charts": "^5.2.0",
     "lightweight-charts-react-wrapper": "^2.1.1",

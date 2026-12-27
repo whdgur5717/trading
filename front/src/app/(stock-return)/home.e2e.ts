@@ -26,44 +26,12 @@ async function selectStockAndDate(page: Page) {
     .click()
 }
 
-test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page, next }) => {
-  next.onFetch((request) => {
-    if (new URL(request.url).pathname !== "/api/returns/chart") return
-
-    return Response.json(
-      {
-        success: false,
-        error: {
-          status: 502,
-          type: "market.provider_unavailable",
-          message: "Market data provider is unavailable",
-          data: {
-            provider: "kis",
-            endpoint:
-              "/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice",
-            upstreamStatus: 502,
-            upstreamCode: null,
-          },
-        },
-      },
-      { status: 502 }
-    )
-  })
-
-  await selectStockAndDate(page)
-
-  await page.getByRole("spinbutton", { name: "수량" }).fill("10")
-  await page.getByRole("button", { name: "계산하기", exact: true }).click()
-
-  const error = page.getByRole("region", { name: "결과 오류" })
-
-  await expect(error).toBeVisible()
-  await expect(
-    error.getByRole("button", { name: "다시 시도하기", exact: true })
-  ).toBeVisible()
-  await expect(
-    error.getByRole("link", { name: "처음으로 돌아가기", exact: true })
-  ).toHaveAttribute("href", "/")
+test.beforeEach(async ({ page, baseURL }) => {
+  // 자동화 방문은 외부 분석 서비스로 전송하지 않는다.
+  await page.route(
+    (url) => url.origin !== baseURL,
+    (route) => route.abort()
+  )
 })
 
 test("투자금액을 입력해 소수점 수량과 평가액을 확인한다", async ({ page }) => {

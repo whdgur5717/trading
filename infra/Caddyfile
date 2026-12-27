@@ -1,0 +1,21 @@
+{
+	admin off
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$SITE} {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	reverse_proxy {$FRONT_INGRESS} {
+		header_up -X-Amzn-Ecs-Blue-Green-Test
+		header_up -X-Release-Preview
+		header_up -X-Release-Probe
+		header_up -Authorization
+	}
+}

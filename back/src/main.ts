@@ -7,6 +7,7 @@ import { NestExpressApplication } from "@nestjs/platform-express"
 import { SwaggerModule, type OpenAPIObject } from "@nestjs/swagger"
 import { AppModule } from "./app.module"
 import { configureApp } from "./bootstrap/app-bootstrap"
+import { ServiceGuard } from "./bootstrap/service.guard"
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -17,6 +18,12 @@ async function bootstrap() {
   const config = app.get(ConfigService)
 
   configureApp(app)
+  if (
+    process.env.TRADING_ECS === "1" ||
+    process.env.AWS_EXECUTION_ENV === "AWS_ECS_EC2"
+  ) {
+    app.useGlobalGuards(new ServiceGuard(process.env.BACKEND_SERVICE_TOKEN))
+  }
 
   if (process.env.NODE_ENV !== "production") {
     const { createOpenApiDocument } = (await import(
