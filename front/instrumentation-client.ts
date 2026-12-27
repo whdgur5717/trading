@@ -27,7 +27,6 @@ if (process.env.NODE_ENV === "production" && posthogToken && posthogHost) {
   posthog.init(posthogToken, {
     api_host: posthogHost,
     defaults: "2026-08-30",
-    disable_session_recording: true,
   })
 }
 
