@@ -68,12 +68,6 @@ function release(
             deployments: [{}],
             deploymentConfiguration: {
               alarms: { alarmNames: ["5xx"] },
-              lifecycleHooks: [
-                {
-                  targetType: "PAUSE",
-                  lifecycleStages: ["PRE_PRODUCTION_TRAFFIC_SHIFT"],
-                },
-              ],
             },
           })),
         }
@@ -132,6 +126,15 @@ function release(
           ],
         }
       case "UpdateServiceCommand":
+        if (input.taskDefinition) {
+          assert.deepEqual(input.deploymentConfiguration.lifecycleHooks, [
+            {
+              targetType: "PAUSE",
+              lifecycleStages: ["PRE_PRODUCTION_TRAFFIC_SHIFT"],
+              timeoutConfiguration: { timeoutInMinutes: 5, action: "ROLLBACK" },
+            },
+          ])
+        }
         counts[input.service] = input.desiredCount
         current = input
         decision = undefined

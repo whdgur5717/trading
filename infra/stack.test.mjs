@@ -181,17 +181,12 @@ test("프론트와 백엔드는 각 컨테이너의 /health를 검사한다", ()
   }
 })
 
-test("두 앱은 항상 전환 전 승인을 기다리고 5분이 지나면 복구한다", () => {
+test("서비스 최초 생성 시 전환 승인을 기다리지 않고 정상 상태에 도달해야 한다", () => {
   for (const name of ["front", "back-a", "back-b"]) {
     const app = find("Service", name)
     assert.equal(app.waitForSteadyState, true)
-    assert.deepEqual(app.deploymentConfiguration.lifecycleHooks, [
-      {
-        targetType: "PAUSE",
-        lifecycleStages: ["PRE_PRODUCTION_TRAFFIC_SHIFT"],
-        timeoutConfiguration: { action: "ROLLBACK", timeoutInMinutes: "5" },
-      },
-    ])
+    assert.equal(app.deploymentConfiguration.lifecycleHooks, undefined)
+    assert.equal(app.deploymentConfiguration.bakeTimeInMinutes, "5")
     assert.equal(
       find("TaskDefinition", name === "front" ? "front" : "back").skipDestroy,
       true

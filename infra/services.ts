@@ -230,16 +230,6 @@ export function createServices({
         deploymentConfiguration: {
           strategy: "BLUE_GREEN",
           bakeTimeInMinutes: "5",
-          lifecycleHooks: [
-            {
-              targetType: "PAUSE",
-              lifecycleStages: ["PRE_PRODUCTION_TRAFFIC_SHIFT"],
-              timeoutConfiguration: {
-                timeoutInMinutes: "5",
-                action: "ROLLBACK",
-              },
-            },
-          ],
         },
         deploymentCircuitBreaker: { enable: true, rollback: true },
         alarms: {
@@ -264,8 +254,12 @@ export function createServices({
       },
       {
         dependsOn: dependencies,
-        // 최초 생성 후 실행 중인 리비전은 ECS 배포가 관리한다.
-        ignoreChanges: ["taskDefinition", "desiredCount"],
+        // 첫 버전이 준비된 뒤부터 배포 작업이 전환 승인과 실행 버전을 관리한다.
+        ignoreChanges: [
+          "taskDefinition",
+          "desiredCount",
+          "deploymentConfiguration.lifecycleHooks",
+        ],
         customTimeouts: { create: "30m", update: "30m" },
       }
     )
