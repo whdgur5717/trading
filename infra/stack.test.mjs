@@ -159,6 +159,15 @@ test("서비스별 메모리 상한은 Service Connect 프록시를 포함한 �
   assert.equal(find("TaskDefinition", "caddy").memory, "120")
 })
 
+test("세 컨테이너의 권한 설정은 ECS가 반환하는 빈 추가 권한 목록과 일치한다", () => {
+  for (const name of ["front", "back", "caddy"]) {
+    assert.deepEqual(container(name).linuxParameters.capabilities, {
+      add: [],
+      drop: ["ALL"],
+    })
+  }
+})
+
 test("신구 프론트와 백엔드가 함께 떠도 앱 서버의 CPU와 메모리 예약 한도를 넘지 않는다", () => {
   const front = Number(find("TaskDefinition", "front").cpu)
   const back = Number(find("TaskDefinition", "back").cpu)

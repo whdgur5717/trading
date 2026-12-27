@@ -120,7 +120,7 @@ export function createServices({
       secrets: secrets[name],
       linuxParameters: {
         initProcessEnabled: true,
-        capabilities: { drop: ["ALL"] },
+        capabilities: { add: [], drop: ["ALL"] },
         ...container.linuxParameters,
       },
       logConfiguration: {
