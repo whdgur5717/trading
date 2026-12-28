@@ -15,6 +15,7 @@ function setup(t) {
     PUBLIC_SUBNET_ID: "subnet-test",
     APP_ORIGIN: "https://app.example.org",
     GITHUB_REPOSITORY: "example/demo",
+    CLOUDFLARE_ZONE_ID: "test-zone",
     APP_SUBNET_CIDR: "192.0.2.0/24",
     APP_PRIVATE_IP: "192.0.2.35",
     FRONT_IMAGE: "",
@@ -89,6 +90,7 @@ test("코드가 같아도 배포 환경의 네트워크 설정이 바뀌면 다�
   const stack = setup(t)
   await applyInfrastructure(stack)
   assert.equal(stack.last.config["trading:domain"].value, "app.example.org")
+  assert.equal(stack.last.config["trading:zoneId"].value, "test-zone")
   assert.equal(stack.last.config["trading:repository"].value, "example/demo")
   process.env.APP_PRIVATE_IP = "192.0.2.36"
   await applyInfrastructure(stack)

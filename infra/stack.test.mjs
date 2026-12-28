@@ -7,7 +7,7 @@ const resources = []
 await pulumi.runtime.setMocks(
   {
     newResource({ type, name, inputs, id }) {
-      resources.push({ type, name, inputs })
+      resources.push({ type, name, inputs, id })
       return {
         id: id || name + "-id",
         state: {
@@ -21,6 +21,12 @@ await pulumi.runtime.setMocks(
       }
     },
     call({ token, inputs }) {
+      if (token.endsWith(":getDnsRecords")) {
+        assert.equal(inputs.zoneId, "test-zone")
+        assert.deepEqual(inputs.name, { exact: "app.example.org" })
+        assert.equal(inputs.type, "A")
+        return { results: [{ id: "existing-record", type: "A" }] }
+      }
       if (token.endsWith(":getInternetGateway")) {
         assert.deepEqual(inputs.filters, [
           { name: "attachment.vpc-id", values: ["vpc-test"] },
@@ -44,6 +50,7 @@ pulumi.runtime.setAllConfig({
   "aws:region": "ap-northeast-2",
   "trading:publicSubnetId": "subnet-test",
   "trading:domain": "app.example.org",
+  "trading:zoneId": "test-zone",
   "trading:repository": "example/demo",
   "trading:appSubnetCidr": "192.0.2.0/24",
   "trading:appPrivateIp": "192.0.2.35",
@@ -85,8 +92,21 @@ test("두 서버가 각각 공인 IPv4를 사용하고 앱 서버는 인터넷 �
   assert.ok(edge.userData.includes("APP_IP=" + host.privateIp + "\n"))
 })
 
-test("기본 배포는 DNS를 그대로 두고 외부에는 Caddy의 HTTPS 포트만 연다", () => {
-  assert.equal(byType("DnsRecord").length, 0)
+test("기존 A 레코드 하나를 가져와 프록시 없이 앞단 서버의 고정 IP에 연결한다", () => {
+  const records = byType("DnsRecord")
+  assert.equal(records.length, 1)
+  assert.equal(records[0].id, "test-zone/existing-record")
+  assert.deepEqual(records[0].inputs, {
+    zoneId: "test-zone",
+    name: "app.example.org",
+    type: "A",
+    content: "192.0.2.1",
+    proxied: false,
+    ttl: 1,
+  })
+})
+
+test("외부에는 Caddy의 HTTPS 포트만 연다", () => {
   assert.equal(find("SecurityGroup", "edge").ingress.length, 1)
   const exposed = byType("SecurityGroup").flatMap(({ name, inputs }) =>
     inputs.ingress
