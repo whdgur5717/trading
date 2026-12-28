@@ -169,6 +169,8 @@ export function createServices({
             ? [{ name: "HOST", value: "0.0.0.0" }]
             : [
                 { name: "HOSTNAME", value: "0.0.0.0" },
+                // Node가 상위 ECS 태스크 한도를 감지하지 못한다. 프록시와 힙 외 메모리도 같은 한도를 쓴다.
+                { name: "NODE_OPTIONS", value: "--max-old-space-size=160" },
                 { name: "APP_ORIGIN", value: `https://${domain}` },
                 { name: "API_BASE_URL", value: "http://back-a:4000" },
               ]),
