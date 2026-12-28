@@ -3,7 +3,7 @@ import { issueVisit } from "@/server/visit"
 
 export async function proxy(request: NextRequest) {
   const response = NextResponse.next()
-  if (process.env.TRADING_ECS === "1" && request.method === "GET") {
+  if (request.method === "GET") {
     await issueVisit(response)
   }
   return response

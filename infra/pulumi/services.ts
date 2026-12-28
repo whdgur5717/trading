@@ -164,9 +164,11 @@ export function createServices({
           { name: "PORT", value: "8080" },
           { name: "NODE_ENV", value: "production" },
           { name: "RELEASE_ID", value: initialCommit },
-          { name: "TRADING_ECS", value: "1" },
           ...(isBack
-            ? [{ name: "HOST", value: "0.0.0.0" }]
+            ? [
+                { name: "TRADING_ECS", value: "1" },
+                { name: "HOST", value: "0.0.0.0" },
+              ]
             : [
                 { name: "HOSTNAME", value: "0.0.0.0" },
                 // Node가 상위 ECS 태스크 한도를 감지하지 못한다. 프록시와 힙 외 메모리도 같은 한도를 쓴다.

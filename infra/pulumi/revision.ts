@@ -6,10 +6,12 @@ export function infrastructureRevision() {
   const root = new URL("./", import.meta.url)
   const files = readdirSync(root)
     .filter((name) =>
-      /\.ts$|Caddyfile$|\.sh$|^(Pulumi.yaml|package.json)$/.test(name)
+      /\.ts$|Caddyfile$|\.sh$|^(Pulumi\.yaml|cloudwatch-agent\.json)$/.test(
+        name
+      )
     )
     .sort()
-  files.push("../deploy/aws/cloudwatch-agent.json")
+  files.push("../package.json")
   const hash = createHash("sha256")
   for (const file of files) {
     hash

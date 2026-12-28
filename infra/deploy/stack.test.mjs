@@ -1,10 +1,17 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { infrastructureRevision } from "../revision.ts"
-import { applyInfrastructure } from "./infrastructure.ts"
+import { infrastructureRevision } from "../pulumi/revision.ts"
+import { prepare, initialize } from "./stack.ts"
 
 const commit = "c".repeat(40)
 const digest = "sha256:" + "a".repeat(64)
+
+const repositories = { front: "front", back: "back" }
+const images = {
+  frontImage: "front@" + digest,
+  backImage: "back@" + digest,
+  commit,
+}
 
 function setup(t) {
   const before = { ...process.env }
@@ -40,7 +47,7 @@ function setup(t) {
         ? { build: "build", deploy: "deploy", releaseParameter: "/release" }
         : { build: "build" }
       stack.outputsFromLastRun = {
-        github: { value: github },
+        github: { value: { ...github, repositories } },
         revision: { value: infrastructureRevision() },
       }
       return { outputs: stack.outputsFromLastRun }
@@ -51,49 +58,69 @@ function setup(t) {
 
 test("저장소와 권한을 먼저 만들고 최초 빌드 후에만 서비스를 생성한다", async (t) => {
   const stack = setup(t)
-  assert.deepEqual(await applyInfrastructure(stack), { build: "build" })
-  process.env.FRONT_IMAGE = "front@" + digest
-  process.env.BACK_IMAGE = "back@" + digest
-  assert.equal((await applyInfrastructure(stack)).deploy, "deploy")
+  process.env.FRONT_IMAGE = images.frontImage
+  process.env.BACK_IMAGE = images.backImage
+  assert.deepEqual(await prepare(stack), {
+    buildRole: "build",
+    repositories,
+    requiresInitialization: true,
+  })
+  const ready = await initialize(images, stack)
+  assert.equal(ready.requiresInitialization, false)
+  assert.equal(ready.deployRole, "deploy")
+  await assert.rejects(initialize(images, stack), /already provisioned/)
   assert.equal(stack.last.config["trading:initialCommit"].value, commit)
   assert.equal(stack.last.config["trading:frontDigest"].value, digest)
   assert.equal(stack.last.config["trading:backDigest"].value, digest)
 
   process.env.FRONT_IMAGE = process.env.BACK_IMAGE = ""
   process.env.GITHUB_SHA = "a".repeat(40)
-  assert.equal((await applyInfrastructure(stack)).deploy, "deploy")
+  assert.deepEqual(await prepare(stack), ready)
   assert.equal(stack.up.mock.callCount(), 2)
   stack.outputsFromLastRun.revision.value = "older"
-  await applyInfrastructure(stack)
+  await prepare(stack)
   assert.equal(stack.up.mock.callCount(), 3)
   assert.equal(stack.last.config["trading:initialCommit"].value, commit)
 })
 
 test("한쪽 이미지가 빠지면 초기 구성을 적용하지 않는다", async (t) => {
   const stack = setup(t)
-  process.env.FRONT_IMAGE = "front@" + digest
-  await assert.rejects(applyInfrastructure(stack))
-  assert.equal(stack.up.mock.callCount(), 0)
+  await prepare(stack)
+  await assert.rejects(initialize({ ...images, backImage: "" }, stack), /match/)
+  await assert.rejects(
+    initialize({ ...images, frontImage: "invalid" }, stack),
+    /match/
+  )
+  assert.equal(stack.up.mock.callCount(), 1)
 })
 
 test("이전 인프라 적용이 실패했다면 같은 코드여도 재시도하고 실패를 전달한다", async (t) => {
   const stack = setup(t)
-  await applyInfrastructure(stack)
+  await prepare(stack)
   stack.last.result = "failed"
   stack.up.mock.mockImplementation(async () => {
     throw new Error("Access denied")
   })
-  await assert.rejects(applyInfrastructure(stack), /Access denied/)
+  await assert.rejects(prepare(stack), /Access denied/)
 })
 
 test("코드가 같아도 배포 환경의 네트워크 설정이 바뀌면 다시 적용한다", async (t) => {
   const stack = setup(t)
-  await applyInfrastructure(stack)
+  await prepare(stack)
   assert.equal(stack.last.config["trading:domain"].value, "app.example.org")
   assert.equal(stack.last.config["trading:zoneId"].value, "test-zone")
   assert.equal(stack.last.config["trading:repository"].value, "example/demo")
   process.env.APP_PRIVATE_IP = "192.0.2.36"
-  await applyInfrastructure(stack)
+  await prepare(stack)
   assert.equal(stack.up.mock.callCount(), 2)
   assert.equal(stack.last.config["trading:appPrivateIp"].value, "192.0.2.36")
+})
+
+test("빌드 환경이 준비되기 전에 서비스 생성을 거부한다", async (t) => {
+  const stack = setup(t)
+  await assert.rejects(
+    initialize(images, stack),
+    /Prepare the deployment first/
+  )
+  assert.equal(stack.up.mock.callCount(), 0)
 })

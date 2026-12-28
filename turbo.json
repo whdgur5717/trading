@@ -4,7 +4,7 @@
     "front#build": {
       "env": ["APP_ORIGIN"],
       "dependsOn": ["type-check"],
-      "outputs": [".open-next/**", "!.open-next/**/node_modules/**"]
+      "outputs": [".next/**", "!.next/cache/**"]
     },
     "back#build": {
       "dependsOn": ["type-check"],

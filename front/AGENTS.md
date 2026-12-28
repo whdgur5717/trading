@@ -43,14 +43,12 @@ front/
 - HTTP client는 `src/queries/api.ts`의 `api` 인스턴스를 사용한다.
 - 프록시 라우트는 `src/app/api/[...path]/route.ts`다.
 - 브라우저 호출 URL은 `/api`다.
-- 서버 렌더링 호출 URL은 `${APP_ORIGIN}/api`다.
-- 프록시 대상 URL은 `API_BASE_URL`이다.
+- 서버 렌더링과 프록시는 `API_BASE_URL`로 백엔드를 직접 호출한다.
 - API 에러는 아래 순서로 확인한다.
   1. 호출 위치가 브라우저인지 서버인지 확인한다.
-  2. 서버 호출이면 `APP_ORIGIN`을 확인한다.
-  3. 프록시 대상인 `API_BASE_URL`을 확인한다.
-  4. 프록시 라우트 응답과 백엔드 원 응답을 확인한다.
-  5. 백엔드 오류 응답이 타입 있는 실패값으로 변환되는지 확인한다.
+  2. 서버 호출과 프록시의 `API_BASE_URL`을 확인한다.
+  3. 프록시 라우트 응답과 백엔드 원 응답을 확인한다.
+  4. 백엔드 오류 응답이 타입 있는 실패값으로 변환되는지 확인한다.
 - 생성 API는 `src/queries/generated/index.ts`에서 import한다.
 - 생성 API는 성공과 예상 실패를 `neverthrow` 결과로 반환한다.
 - API 실패를 처리할 때는 생성된 실패값을 유지하고, 일반 `Error`나 문자열로 바꾸지

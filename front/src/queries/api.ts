@@ -3,13 +3,8 @@ import { captureException } from "@sentry/core"
 import ky from "ky"
 import type { ZodError } from "zod"
 
-const internal =
-  typeof window === "undefined" && process.env.TRADING_ECS === "1"
-export const apiBaseUrl = internal
-  ? process.env.API_BASE_URL!
-  : typeof window === "undefined"
-    ? `${process.env.APP_ORIGIN}/api`
-    : "/api"
+const internal = typeof window === "undefined"
+export const apiBaseUrl = internal ? process.env.API_BASE_URL! : "/api"
 
 type ApiSchemaErrorParams = {
   status: number
@@ -53,7 +48,7 @@ export const api = ky.create({
   hooks: {
     beforeRequest: [
       async ({ request }) => {
-        if (typeof window !== "undefined" || !internal) return
+        if (typeof window !== "undefined") return
         const { headers } = await import("next/headers")
         const upstream = backendHeaders(
           await headers(),

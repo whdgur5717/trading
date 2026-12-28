@@ -18,8 +18,6 @@ front/.env.*
 back/.env
 front/.env
 front/.dev.vars*
-front/.open-next
-front/.wrangler
 front/.next
 
 .DS_Store

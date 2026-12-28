@@ -15,7 +15,6 @@
     "out/**",
     "build/**",
     "dist/**",
-    ".open-next/**",
     "node_modules/**",
     "next-env.d.ts"
   ],

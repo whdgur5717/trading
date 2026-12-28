@@ -7,7 +7,7 @@
   },
   "scripts": {
     "type-check": "tsc --noEmit",
-    "test": "node --test stack.test.mjs release/*.test.mjs",
+    "test": "node --test pulumi/*.test.mjs deploy/*.test.mjs",
     "lint": "oxlint --deny-warnings"
   },
   "dependencies": {

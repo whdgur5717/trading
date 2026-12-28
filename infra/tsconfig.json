@@ -10,5 +10,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["*.ts", "release/*.ts"]
+  "include": ["pulumi/*.ts", "deploy/*.ts"]
 }

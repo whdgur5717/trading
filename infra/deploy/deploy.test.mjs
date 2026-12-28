@@ -2,8 +2,8 @@ import timers from "node:timers/promises"
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { CloudWatch } from "@aws-sdk/client-cloudwatch"
-import { infrastructureRevision } from "../revision.ts"
-import { deploy } from "./deploy.ts"
+import { infrastructureRevision } from "../pulumi/revision.ts"
+import { deploy, verifyInitial } from "./deploy.ts"
 import { ecs, production, ssm } from "./production.ts"
 
 const old = { front: "f1", back: "b1", slot: "back-a" }
@@ -15,16 +15,17 @@ function release(
 ) {
   const image = "repo@sha256:" + "b".repeat(64)
   const before = { ...process.env }
-  Object.assign(process.env, {
-    RELEASE_PARAMETER: "/release",
-    RELEASE_PLAN: JSON.stringify({
+  process.env.RELEASE_PARAMETER = "/release"
+  const release = {
+    planned: {
       live: baseline,
       builds: [front && "front", back && "back"].filter(Boolean),
-    }),
-    FRONT_IMAGE: front ? image : "",
-    BACK_IMAGE: back ? image : "",
-    GITHUB_SHA: "v2",
-  })
+    },
+    frontImage: front ? image : "",
+    backImage: back ? image : "",
+    commit: "v2",
+    runId: "test-run",
+  }
   t.after(() => {
     process.env = before
   })
@@ -215,30 +216,31 @@ function release(
         throw new Error(constructor.name)
     }
   })
-  const run = () =>
-    deploy({
-      forward: () => () => {},
-      verifyRoute: async (version) => {
-        if (failure === "unreachable" && version.slot === "back-b")
-          throw new Error("Backend unreachable")
-        if (failure === "route" && current?.service === "front")
-          throw new Error("Wrong version")
-        events.push(`live ${version.front} ${version.back} ${version.slot}`)
-      },
-      testPreview: async (version, preview) => {
-        events.push(
-          `test ${preview ?? "live"} ${version.front} ${version.back} ${version.slot}`
-        )
-        if (failure === "test") throw new Error("Smoke test failed")
-      },
-    })
-  return { run, events }
+  const route = {
+    forward: () => () => {},
+    verifyRoute: async (version) => {
+      if (failure === "unreachable" && version.slot === "back-b")
+        throw new Error("Backend unreachable")
+      if (failure === "route" && current?.service === "front")
+        throw new Error("Wrong version")
+      events.push(`live ${version.front} ${version.back} ${version.slot}`)
+    },
+    testPreview: async (version, preview) => {
+      events.push(
+        `test ${preview ?? "live"} ${version.front} ${version.back} ${version.slot}`
+      )
+      if (failure === "test") throw new Error("Smoke test failed")
+    },
+  }
+  const run = () => deploy(release, route)
+  return { run, events, route, release }
 }
 
 test("최초 생성된 두 앱을 다시 배포하지 않고 운영 경로를 검사한다", async (t) => {
-  const { run, events } = release(t, { baseline: { ...next, slot: "back-a" } })
-  process.env.RELEASE_PLAN = JSON.stringify({ builds: ["front", "back"] })
-  await run()
+  const { route, events } = release(t, {
+    baseline: { ...next, slot: "back-a" },
+  })
+  await verifyInitial("v2", route)
   assert.deepEqual(events, ["test live v2 v2 back-a"])
 })
 
@@ -375,8 +377,15 @@ test("전환 후 백엔드에 연결할 수 없으면 진행 중인 배포를 �
   ])
 })
 test("공동 배포에서 빌드 결과가 누락되면 한쪽만 전환하지 않는다", async (t) => {
-  const { run, events } = release(t)
-  process.env.BACK_IMAGE = ""
+  const { run, events, release: input } = release(t)
+  input.backImage = ""
   await assert.rejects(run, /Back image does not match plan/)
+  assert.deepEqual(events, [])
+})
+
+test("운영 버전 정보가 누락된 교체 요청을 최초 배포로 처리하지 않는다", async (t) => {
+  const { run, events, release: input } = release(t)
+  delete input.planned.live
+  await assert.rejects(run, /Missing production baseline/)
   assert.deepEqual(events, [])
 })
