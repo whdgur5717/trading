@@ -155,6 +155,11 @@ test("앱 서버는 외부에 HTTPS와 한국투자증권 포트만 열고 동�
 
 test("서비스별 메모리 상한은 Service Connect 프록시를 포함한 태스크 단위로 설정한다", () => {
   assert.equal(find("TaskDefinition", "front").memory, "360")
+  assert.equal(
+    container("front").environment.find((e) => e.name === "NODE_OPTIONS")
+      ?.value,
+    "--max-old-space-size=160"
+  )
   assert.equal(find("TaskDefinition", "back").memory, "300")
   assert.equal(find("TaskDefinition", "caddy").memory, "120")
 })
