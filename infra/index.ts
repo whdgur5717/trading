@@ -17,12 +17,11 @@ const name = `${project}-${stack}`
 const digest = { pattern: /^sha256:[a-f0-9]{64}$/ }
 const frontDigest = config.get("frontDigest", digest)
 const backDigest = config.get("backDigest", digest)
-const dnsMode = config.get("dnsMode")
 
 if (aws.config.requireRegion() !== "ap-northeast-2") {
   throw new Error("운영 서버는 서울 리전에만 생성합니다.")
 }
-if ((!frontDigest || !backDigest) && (frontDigest || backDigest || dnsMode)) {
+if (Boolean(frontDigest) !== Boolean(backDigest)) {
   throw new Error("서비스 배포에는 frontDigest와 backDigest가 모두 필요합니다.")
 }
 
@@ -63,9 +62,12 @@ if (frontDigest && backDigest) {
 
   edgeIp = network.address.publicIp
   const ready = [network.proxy, services.ingress]
-  const records = dnsMode
-    ? await configureDns(domain, config, edgeIp, ready)
-    : []
+  const record = await configureDns(
+    domain,
+    config.require("zoneId"),
+    edgeIp,
+    ready
+  )
   const release = new aws.ssm.Parameter(
     "release",
     {
@@ -79,7 +81,7 @@ if (frontDigest && backDigest) {
         back: services.back.arn,
       }),
     },
-    { dependsOn: [...ready, ...records] }
+    { dependsOn: [record] }
   )
   roles = githubRoles({ host, services, release })
 } else {

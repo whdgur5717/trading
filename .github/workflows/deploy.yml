@@ -40,10 +40,12 @@ jobs:
           role-to-assume: ${{ secrets.AWS_INFRA_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - id: stack
-        name: Apply AWS infrastructure
+        name: Apply infrastructure
         env:
           PULUMI_BACKEND_URL: s3://${{ vars.CODEDEPLOY_ARTIFACT_BUCKET }}/pulumi?region=ap-northeast-2
           PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_DNS_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
           APP_ORIGIN: ${{ vars.APP_ORIGIN }}
           PUBLIC_SUBNET_ID: ${{ secrets.PUBLIC_SUBNET_ID }}
           APP_SUBNET_CIDR: ${{ secrets.APP_SUBNET_CIDR }}

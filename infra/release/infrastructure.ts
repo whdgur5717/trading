@@ -6,6 +6,7 @@ import { infrastructureRevision } from "../revision.ts"
 export async function applyInfrastructure(stack: Stack) {
   const {
     APP_ORIGIN,
+    CLOUDFLARE_ZONE_ID,
     GITHUB_REPOSITORY,
     PUBLIC_SUBNET_ID,
     APP_SUBNET_CIDR,
@@ -15,6 +16,7 @@ export async function applyInfrastructure(stack: Stack) {
     GITHUB_SHA,
   } = process.env
   assert(APP_ORIGIN && GITHUB_REPOSITORY, "Missing app origin or repository")
+  assert(CLOUDFLARE_ZONE_ID, "Missing Cloudflare zone ID")
   assert(
     PUBLIC_SUBNET_ID && APP_SUBNET_CIDR && APP_PRIVATE_IP,
     "Missing network configuration"
@@ -23,6 +25,7 @@ export async function applyInfrastructure(stack: Stack) {
   assert.equal(origin.protocol, "https:")
   const settings = {
     domain: { value: origin.hostname },
+    zoneId: { value: CLOUDFLARE_ZONE_ID },
     repository: { value: GITHUB_REPOSITORY },
     publicSubnetId: { value: PUBLIC_SUBNET_ID },
     appSubnetCidr: { value: APP_SUBNET_CIDR },
