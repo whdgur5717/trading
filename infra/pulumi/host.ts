@@ -31,7 +31,7 @@ export function createHost(
     }),
   })
   const agentConfig = readFileSync(
-    new URL("../deploy/aws/cloudwatch-agent.json", import.meta.url),
+    new URL("./cloudwatch-agent.json", import.meta.url),
     "utf8"
   )
   const ami = aws.ssm.getParameterOutput({

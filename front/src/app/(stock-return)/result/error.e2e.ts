@@ -2,7 +2,7 @@ import { expect, test } from "next/experimental/testmode/playwright"
 
 test("서버 오류가 발생하면 다시 시도할 수 있다", async ({ page, next }) => {
   next.onFetch((request) => {
-    if (new URL(request.url).pathname !== "/api/returns/chart") return
+    if (new URL(request.url).pathname !== "/returns/chart") return
 
     return Response.json(
       {

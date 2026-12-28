@@ -6,8 +6,7 @@ node_modules
 dist
 dist-mock
 .turbo
-deploy/codedeploy/image-uri.txt
 .pulumi/
-infra/Pulumi.*.yaml*
-infra/Pulumi.*.yml*
-infra/Pulumi.*.json*
+infra/pulumi/Pulumi.*.yaml*
+infra/pulumi/Pulumi.*.yml*
+infra/pulumi/Pulumi.*.json*

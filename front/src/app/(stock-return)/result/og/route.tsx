@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { RETURNS_CONTROLLER_CHART } from "@/queries/generated"
 import { ImageResponse } from "next/og"
 import type { NextRequest } from "next/server"
@@ -43,13 +45,9 @@ export async function GET(request: NextRequest) {
           .catch(() => null)
       : null
 
-  const origin =
-    process.env.TRADING_ECS === "1"
-      ? `http://127.0.0.1:${process.env.PORT}`
-      : request.url
-  const fontData = await fetch(
-    new URL("/fonts/pretendard/Pretendard-ExtraBold.woff", origin)
-  ).then((response) => response.arrayBuffer())
+  const fontData = await readFile(
+    join(process.cwd(), "public/fonts/pretendard/Pretendard-ExtraBold.woff")
+  )
 
   return new ImageResponse(
     <div

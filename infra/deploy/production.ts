@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { ECS, type TaskDefinition } from "@aws-sdk/client-ecs"
 import { SSM } from "@aws-sdk/client-ssm"
-import { infrastructureRevision } from "../revision.ts"
+import { infrastructureRevision } from "../pulumi/revision.ts"
 
 export const ecs = new ECS()
 export const ssm = new SSM()

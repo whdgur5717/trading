@@ -1,8 +1,10 @@
 import { resolve } from "node:path"
-import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
 import type { NextConfig } from "next"
 
-if (process.env.TRADING_ECS !== "1") initOpenNextCloudflareForDev()
+if (process.env.NODE_ENV === "development") {
+  process.env.VISIT_PASSWORD ??= crypto.randomUUID()
+  process.env.BACKEND_SERVICE_TOKEN ??= "local"
+}
 
 const nextConfig: NextConfig = {
   output: "standalone",

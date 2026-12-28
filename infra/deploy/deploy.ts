@@ -34,41 +34,50 @@ async function retire(cluster: string, slot: Slot) {
   assert.equal(services?.[0].runningCount, 0)
 }
 
-export async function deploy({ forward, testPreview, verifyRoute } = route) {
-  const { FRONT_IMAGE, BACK_IMAGE, RELEASE_PLAN, GITHUB_SHA } = process.env
-  assert(GITHUB_SHA && RELEASE_PLAN)
-  const planned = JSON.parse(RELEASE_PLAN)
+export async function verifyInitial(
+  commit: string,
+  { forward, testPreview } = route
+) {
+  const { config, live } = await production()
+  assert.deepEqual(live, { front: commit, back: commit, slot: "back-a" })
+  const close = forward(config.host)
+  try {
+    await testPreview(live)
+  } finally {
+    close()
+  }
+}
+
+type Release = {
+  frontImage?: string
+  backImage?: string
+  commit: string
+  runId: string
+  planned: { live: Versions; builds: string[] }
+}
+
+export async function deploy(
+  { frontImage, backImage, commit, runId, planned }: Release,
+  { forward, testPreview, verifyRoute } = route
+) {
+  assert(planned.live, "Missing production baseline")
   assert.equal(
-    !!FRONT_IMAGE,
+    !!frontImage,
     planned.builds.includes("front"),
     "Front image does not match plan"
   )
   assert.equal(
-    !!BACK_IMAGE,
+    !!backImage,
     planned.builds.includes("back"),
     "Back image does not match plan"
   )
   const { config, service, live, spare, pending } = await production()
-  if (!planned.live) {
-    assert.deepEqual(live, {
-      front: GITHUB_SHA,
-      back: GITHUB_SHA,
-      slot: "back-a",
-    })
-    const close = forward(config.host)
-    try {
-      await testPreview(live)
-    } finally {
-      close()
-    }
-    return
-  }
   assert.deepEqual(live, planned.live, "Production changed during the build")
   const { target, joint, preview } = plan(
     live,
-    GITHUB_SHA,
-    !!FRONT_IMAGE,
-    !!BACK_IMAGE
+    commit,
+    !!frontImage,
+    !!backImage
   )
   const { cluster } = config
   for (const name of ["front", live.slot, spare]) {
@@ -85,13 +94,13 @@ export async function deploy({ forward, testPreview, verifyRoute } = route) {
   const close = forward(config.host)
   try {
     await verifyRoute(live)
-    if (FRONT_IMAGE) await checkAlarms(service("front"))
-    if (BACK_IMAGE) await checkAlarms(service(target.slot))
-    const front = FRONT_IMAGE
-      ? await register(config.front, FRONT_IMAGE, GITHUB_SHA, target.slot)
+    if (frontImage) await checkAlarms(service("front"))
+    if (backImage) await checkAlarms(service(target.slot))
+    const front = frontImage
+      ? await register(config.front, frontImage, commit, target.slot)
       : undefined
-    const back = BACK_IMAGE
-      ? await register(config.back, BACK_IMAGE, GITHUB_SHA)
+    const back = backImage
+      ? await register(config.back, backImage, commit)
       : undefined
     await checkCapacity(
       cluster,
@@ -103,7 +112,7 @@ export async function deploy({ forward, testPreview, verifyRoute } = route) {
       Name: pending,
       Type: "String",
       Overwrite: false,
-      Value: JSON.stringify({ live, target, run: process.env.GITHUB_RUN_ID }),
+      Value: JSON.stringify({ live, target, run: runId }),
     })
 
     const inspect = () => testPreview(target, preview)
@@ -133,5 +142,3 @@ export async function deploy({ forward, testPreview, verifyRoute } = route) {
     close()
   }
 }
-
-if (import.meta.main) await deploy()

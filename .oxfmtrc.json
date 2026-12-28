@@ -16,7 +16,6 @@
     "**/out/**",
     "**/build/**",
     "**/coverage/**",
-    "**/templates/**",
-    "**/.open-next/**"
+    "**/templates/**"
   ]
 }

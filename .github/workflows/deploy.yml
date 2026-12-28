@@ -21,8 +21,10 @@ jobs:
     environment: infrastructure
     timeout-minutes: 60
     outputs:
-      github: ${{ steps.stack.outputs.github }}
-    steps: &apply-infrastructure
+      environment: ${{ steps.stack.outputs.environment }}
+    env:
+      INFRA_COMMAND: prepare
+    steps: &infrastructure
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -40,7 +42,7 @@ jobs:
           role-to-assume: ${{ secrets.AWS_INFRA_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - id: stack
-        name: Apply infrastructure
+        name: Run infrastructure command
         env:
           PULUMI_BACKEND_URL: s3://${{ vars.CODEDEPLOY_ARTIFACT_BUCKET }}/pulumi?region=ap-northeast-2
           PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
@@ -50,7 +52,7 @@ jobs:
           PUBLIC_SUBNET_ID: ${{ secrets.PUBLIC_SUBNET_ID }}
           APP_SUBNET_CIDR: ${{ secrets.APP_SUBNET_CIDR }}
           APP_PRIVATE_IP: ${{ secrets.APP_PRIVATE_IP }}
-        run: node infra/release/infrastructure.ts
+        run: node infra/deploy/index.ts "$INFRA_COMMAND"
 
   changes:
     needs: prepare
@@ -71,12 +73,12 @@ jobs:
       - run: pnpm install
       - uses: aws-actions/configure-aws-credentials@v6.1.0
         with:
-          role-to-assume: ${{ fromJSON(needs.prepare.outputs.github).build }}
+          role-to-assume: ${{ fromJSON(needs.prepare.outputs.environment).buildRole }}
           aws-region: ${{ env.AWS_REGION }}
       - id: changes
         env:
-          RELEASE_PARAMETER: ${{ fromJSON(needs.prepare.outputs.github).releaseParameter }}
-        run: node infra/release/changes.ts
+          RELEASE_PARAMETER: ${{ fromJSON(needs.prepare.outputs.environment).releaseParameter }}
+        run: node infra/deploy/index.ts changes
 
   front:
     needs: [prepare, changes]
@@ -95,8 +97,8 @@ jobs:
             NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
         with:
           service: front
-          repository: ${{ fromJSON(needs.prepare.outputs.github).repositories.front }}
-          role: ${{ fromJSON(needs.prepare.outputs.github).build }}
+          repository: ${{ fromJSON(needs.prepare.outputs.environment).repositories.front }}
+          role: ${{ fromJSON(needs.prepare.outputs.environment).buildRole }}
           secret-envs: front_env=FRONT_BUILD_ENV
 
   back:
@@ -111,21 +113,22 @@ jobs:
         id: image
         with:
           service: back
-          repository: ${{ fromJSON(needs.prepare.outputs.github).repositories.back }}
-          role: ${{ fromJSON(needs.prepare.outputs.github).build }}
+          repository: ${{ fromJSON(needs.prepare.outputs.environment).repositories.back }}
+          role: ${{ fromJSON(needs.prepare.outputs.environment).buildRole }}
 
   initialize:
     needs: [prepare, front, back]
-    if: ${{ !fromJSON(needs.prepare.outputs.github).deploy }}
+    if: ${{ fromJSON(needs.prepare.outputs.environment).requiresInitialization }}
     runs-on: ubuntu-24.04
     environment: infrastructure
     timeout-minutes: 60
     env:
+      INFRA_COMMAND: initialize
       FRONT_IMAGE: ${{ needs.front.outputs.image }}
       BACK_IMAGE: ${{ needs.back.outputs.image }}
     outputs:
-      github: ${{ steps.stack.outputs.github }}
-    steps: *apply-infrastructure
+      environment: ${{ steps.stack.outputs.environment }}
+    steps: *infrastructure
 
   deploy:
     needs: [prepare, changes, front, back, initialize]
@@ -136,7 +139,7 @@ jobs:
     timeout-minutes: 60
     environment: production
     env:
-      ROLES: ${{ needs.initialize.outputs.github || needs.prepare.outputs.github }}
+      DEPLOYMENT: ${{ needs.initialize.outputs.environment || needs.prepare.outputs.environment }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -150,12 +153,18 @@ jobs:
       - run: pnpm --dir front exec playwright install --with-deps chromium
       - uses: aws-actions/configure-aws-credentials@v6.1.0
         with:
-          role-to-assume: ${{ fromJSON(env.ROLES).deploy }}
+          role-to-assume: ${{ fromJSON(env.DEPLOYMENT).deployRole }}
           aws-region: ${{ env.AWS_REGION }}
-      - name: Deploy, test and verify the serving versions
+      - name: Verify initial services
+        if: needs.initialize.result == 'success'
         env:
-          RELEASE_PARAMETER: ${{ fromJSON(env.ROLES).releaseParameter }}
+          RELEASE_PARAMETER: ${{ fromJSON(env.DEPLOYMENT).releaseParameter }}
+        run: node infra/deploy/index.ts verify-initial
+      - name: Deploy and verify changed services
+        if: needs.initialize.result == 'skipped'
+        env:
+          RELEASE_PARAMETER: ${{ fromJSON(env.DEPLOYMENT).releaseParameter }}
           RELEASE_PLAN: ${{ needs.changes.outputs.plan }}
           FRONT_IMAGE: ${{ needs.front.outputs.image }}
           BACK_IMAGE: ${{ needs.back.outputs.image }}
-        run: node infra/release/deploy.ts
+        run: node infra/deploy/index.ts deploy

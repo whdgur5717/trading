@@ -2,10 +2,7 @@ import { backendHeaders } from "@/server/backend-headers"
 
 export async function GET(request: Request) {
   const headers = { "Cache-Control": "no-store" }
-  if (
-    process.env.TRADING_ECS !== "1" ||
-    !request.headers.has("X-Release-Probe")
-  ) {
+  if (!request.headers.has("X-Release-Probe")) {
     return new Response("OK", { headers })
   }
 
