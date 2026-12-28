@@ -8,10 +8,8 @@
 
 @theme inline {
   --font-sans:
-    var(--font-pretendard), "Pretendard Variable", Pretendard, -apple-system,
-    BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
-    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
 @theme {
@@ -47,30 +45,30 @@
 
   --text-display: 2.75rem;
   --text-display--line-height: 1.02;
-  --text-display--font-weight: 820;
+  --text-display--font-weight: 800;
   --text-display--letter-spacing: 0;
   --text-headline: 2rem;
   --text-headline--line-height: 1.08;
-  --text-headline--font-weight: 760;
+  --text-headline--font-weight: 800;
   --text-headline--letter-spacing: 0;
   --text-title: 1.25rem;
   --text-title--line-height: 1.18;
-  --text-title--font-weight: 720;
+  --text-title--font-weight: 700;
   --text-title--letter-spacing: 0;
   --text-body: 1rem;
   --text-body--line-height: 1.55;
-  --text-body--font-weight: 450;
+  --text-body--font-weight: 400;
   --text-body--letter-spacing: 0;
   --text-label: 0.875rem;
   --text-label--line-height: 1.28;
-  --text-label--font-weight: 680;
+  --text-label--font-weight: 700;
   --text-label--letter-spacing: 0;
 
-  --font-weight-body: 450;
-  --font-weight-label: 680;
-  --font-weight-title: 720;
-  --font-weight-headline: 760;
-  --font-weight-display: 820;
+  --font-weight-body: 400;
+  --font-weight-label: 700;
+  --font-weight-title: 700;
+  --font-weight-headline: 800;
+  --font-weight-display: 800;
 
   --radius-xs: 4px;
   --radius-sm: 6px;
