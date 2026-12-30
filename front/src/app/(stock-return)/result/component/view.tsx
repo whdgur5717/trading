@@ -8,6 +8,7 @@ import {
   type PriceTrendData,
 } from "@/components/priceTrendChart"
 import { StatusIndicator } from "@/components/status-indicator"
+import { josa } from "es-hangul"
 import { useMemo } from "react"
 
 import { numberFormatter } from "../../components/formatter"
@@ -110,7 +111,7 @@ export function ResultView({ result }: ResultViewProps) {
           <span className="font-semibold text-primary">
             {result.stock.name}
           </span>
-          를 샀다면
+          {josa.pick(result.stock.name, "을/를")} 샀다면
         </p>
         <ResultCardValue profit={profit} rate={rate} />
       </div>
